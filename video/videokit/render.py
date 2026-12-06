@@ -130,7 +130,8 @@ def main():
             os.path.join(folder, "results.png"))
         module.cost_card(run, curve, axis).save(
             os.path.join(folder, "cost.png"))
-        print("still results, cost")
+        module.end_card(run).save(os.path.join(folder, "end.png"))
+        print("still results, cost, end")
         print(folder)
         return
 
@@ -154,15 +155,24 @@ def main():
             print(f"  {index}", flush=True)
 
     index = 0
+    hook_last = None
     for k in range(module.HOOK_FRAMES):
         if hook in module.ANIMATED_HOOKS:
             progress = int(round(20 * min(1.0, k / (module.HOOK_FRAMES - 4))))
             frame = module.make_hook_frame(run, hook, progress)
         else:
             frame = module.make_hook(run, hook)
-        emit(module.fade(frame, k), index)
+        hook_last = module.fade(frame, k)
+        emit(hook_last, index)
         index += 1
 
+    # The animated hooks land on their payoff on the last frame; hold it long
+    # enough to read before the hard cut into the chart.
+    for _ in range(getattr(module, "HOOK_HOLD", 0)):
+        emit(hook_last, index)
+        index += 1
+
+    last = None
     for i in range(len(rows)):
         t, eq, done = rows[i]
         w, pf, avg = (
@@ -170,11 +180,17 @@ def main():
             or (None, None, None)
         )
         native = Image.open(run.frames[i]).convert("RGB")
-        frame = module.compose_chart(
+        last = module.compose_chart(
             run, native, eq, done, t, i / (len(rows) - 1),
             w, pf, avg, curve[: i + 1], len(rows), axis,
         ).convert("RGB")
-        emit(frame, index)
+        emit(last, index)
+        index += 1
+
+    # Hold the closing frame: the last trade lands one frame before the card,
+    # so without this the HUD never visibly reaches the final numbers.
+    for _ in range(module.HOLD_FRAMES):
+        emit(last, index)
         index += 1
 
     results = module.results_card(run, curve, axis)
@@ -185,6 +201,11 @@ def main():
     cost = module.cost_card(run, curve, axis)
     for k in range(module.COST_FRAMES):
         emit(module.fade(cost, k), index)
+        index += 1
+
+    end = module.end_card(run)
+    for k in range(module.END_FRAMES):
+        emit(module.fade(end, k), index)
         index += 1
 
     proc.stdin.close()

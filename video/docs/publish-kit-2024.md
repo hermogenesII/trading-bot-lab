@@ -177,4 +177,6 @@ edge.
 | Preview page | `preview_frames/final.html` |
 | Frozen run | `lab/bots/TrendRiderBot/repro/2024-eurusd-h1/` |
 
-All are 1080×1920, 1080×1350 or 1920×1080, 24 fps, 51.83 s, no audio.
+All are 1080×1920, 1080×1350 or 1920×1080, 24 fps, 56.5 s, no audio. Every cut
+ends on the same card: `github.com/hermogenesII/trading-bot-lab`, the run's
+result, and "not financial advice".

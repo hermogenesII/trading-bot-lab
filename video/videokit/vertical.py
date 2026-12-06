@@ -8,23 +8,30 @@ from dataclasses import dataclass
 
 from PIL import Image, ImageDraw
 
-from . import equity, stats, theme, widgets
+from . import chart, equity, stats, theme, widgets
 
 W, H = 1080, 1920
 FPS = 24
 HOOK_FRAMES = 36
+HOOK_HOLD = 8
 RESULT_FRAMES = 72
 COST_FRAMES = 96
+HOLD_FRAMES = 20
+END_FRAMES = 84
 
-CROP_W = 1450
-CROP_H = 798
+# The plot area of a 2744x848 capture ends at the price axis border. Cropping
+# there drops the axis column and its pipette subscripts; chart.band erases the
+# measure bracket, the quick-trade widget and the bot's HUD that sit inside it.
+CROP_X = 444
+CROP_W = 2184
+CROP_H = 782
 BAND_Y = 380
 BAND_H = round(CROP_H * W / CROP_W)
 
 PX_PER_BAR = 4.33
 BARS_PER_DAY = 24.0
 
-EQ_CHART = (120, 1090, 1010, 1520)
+EQ_CHART = (120, 880, 1010, 1520)
 EQ_RESULTS = (120, 1090, 1010, 1490)
 EQ_COST = (120, 1130, 1010, 1520)
 
@@ -98,7 +105,7 @@ def compose_chart(run, native, eq, done, t, frac, wr, pf, avg,
                 f"avg {sign}\u20ac{abs(avg):,.2f}")
     d.text((56, 324), line, font=theme.regular(17), fill=theme.MUTED)
 
-    band = native.crop((native.width - CROP_W, 0, native.width, CROP_H))
+    band = chart.band(native, CROP_X, CROP_W, CROP_H)
     band = band.resize((W, BAND_H), Image.LANCZOS)
     img.paste(band, (0, BAND_Y))
     d.line((0, BAND_Y - 1, W, BAND_Y - 1), fill=theme.LINE, width=1)
@@ -112,8 +119,8 @@ def compose_chart(run, native, eq, done, t, frac, wr, pf, avg,
         d.text((x, BAND_Y + BAND_H + 18), when.strftime("%d %b"),
                font=theme.regular(15), fill=(120, 130, 145), anchor=anchor)
 
-    d.text((56, 1032), "EQUITY CURVE", font=theme.bold(17), fill=theme.MUTED)
-    d.text((1024, 1034), "realized balance", font=theme.regular(14),
+    d.text((56, 840), "EQUITY CURVE", font=theme.bold(19), fill=theme.MUTED)
+    d.text((1024, 842), "realized balance", font=theme.regular(16),
            fill=(120, 130, 145), anchor="ra")
     equity.draw(img, curve, total, EQ_CHART, axis.lo, axis.hi, axis.ticks,
                 axis.months, equity.VERTICAL)
@@ -258,6 +265,38 @@ def cost_card(run, curve, axis):
 
     d.text((56, 1580), run.short_footer, font=theme.regular(16),
            fill=(120, 130, 145))
+    return img
+
+
+# ---------------------------------------------------------------- end card
+
+def end_card(run):
+    """Where to check the numbers. Sending people here is the point."""
+    img = new_card()
+    d = ImageDraw.Draw(img)
+    widgets.eyebrow(d, "DEMO BACKTEST  \u00b7  NO REAL MONEY")
+
+    d.text((50, 520), "CHECK", font=theme.bold(150), fill=theme.TEXT)
+    d.text((50, 680), "THE RUN", font=theme.bold(150), fill=theme.ORANGE)
+
+    d.line((56, 890, 1024, 890), fill=theme.LINE, width=1)
+    d.text((56, 928), "Source, settings and every trade:",
+           font=theme.regular(27), fill=theme.MUTED)
+    d.text((56, 972), theme.REPO, font=theme.bold(34), fill=theme.TEXT)
+
+    d.line((56, 1054, 1024, 1054), fill=theme.LINE, width=1)
+    d.text((56, 1092),
+           f"{run.strategy_label}  {theme.DOT}  {run.instrument} "
+           f"{run.timeframe}  {theme.DOT}  {run.year}",
+           font=theme.regular(21), fill=theme.MUTED)
+    d.text((56, 1136),
+           f"{theme.signed_eur(run.net)}  {theme.DOT}  {run.trade_count} trades"
+           f"  {theme.DOT}  PF {run.profit_factor:.2f}",
+           font=theme.bold(23),
+           fill=theme.RED if run.net < 0 else theme.GREEN)
+
+    d.text((56, 1620), "Not financial advice.", font=theme.regular(18),
+           fill=theme.DIM)
     return img
 
 
@@ -433,7 +472,7 @@ def hook_cut(run, count=20):
     def yy(value):
         return y1 - (y1 - y0) * (value - vmin) / (vmax - vmin)
 
-    d.text((56, 660), "BALANCE", font=theme.bold(15), fill=(92, 104, 120))
+    d.text((56, 690), "BALANCE", font=theme.bold(15), fill=(92, 104, 120))
 
     step = stats.nice_step((vmax - vmin) / 4)
     level = run.starting_capital - step / 2
@@ -485,7 +524,7 @@ def hook_cut(run, count=20):
         d = ImageDraw.Draw(img)
         d.line(drawn, fill=(34, 197, 94, 255), width=8, joint="curve")
 
-    d.text((54, 678), theme.eur(tip_value), font=theme.bold(40),
+    d.text((54, 708), theme.eur(tip_value), font=theme.bold(40),
            fill=theme.TEXT)
 
     if progress >= 0.95:

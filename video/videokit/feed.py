@@ -10,24 +10,30 @@ from dataclasses import dataclass
 
 from PIL import Image, ImageDraw
 
-from . import equity, stats, theme, widgets
+from . import chart, equity, stats, theme, widgets
 
 W, H = 1080, 1350
 FPS = 24
 HOOK_FRAMES = 36
+HOOK_HOLD = 8
 RESULT_FRAMES = 72
 COST_FRAMES = 96
+HOLD_FRAMES = 20
+END_FRAMES = 84
 
-# Wider crop than 9:16: more bars, less height, so the band fits a 4:5 frame.
-CROP_W = 1700
-CROP_H = 798
+# Same plot-area crop as 9:16. A narrower crop leaves the candles in a band a
+# third of the height, because the capture's price scale covers the whole
+# window rather than the part the crop keeps.
+CROP_X = 444
+CROP_W = 2184
+CROP_H = 782
 BAND_Y = 316
 BAND_H = round(CROP_H * W / CROP_W)
 
 PX_PER_BAR = 4.33
 BARS_PER_DAY = 24.0
 
-EQ_CHART = (120, 904, 1010, 1150)
+EQ_CHART = (120, 806, 1010, 1150)
 EQ_RESULTS = (120, 786, 1010, 1060)
 EQ_COST = (120, 856, 1010, 1130)
 
@@ -101,7 +107,7 @@ def compose_chart(run, native, eq, done, t, frac, wr, pf, avg,
                 f"avg {sign}\u20ac{abs(avg):,.2f}")
     d.text((56, 262), line, font=theme.regular(16), fill=theme.MUTED)
 
-    band = native.crop((native.width - CROP_W, 0, native.width, CROP_H))
+    band = chart.band(native, CROP_X, CROP_W, CROP_H)
     band = band.resize((W, BAND_H), Image.LANCZOS)
     img.paste(band, (0, BAND_Y))
     d.line((0, BAND_Y - 1, W, BAND_Y - 1), fill=theme.LINE, width=1)
@@ -115,8 +121,8 @@ def compose_chart(run, native, eq, done, t, frac, wr, pf, avg,
         d.text((x, BAND_Y + BAND_H + 16), when.strftime("%d %b"),
                font=theme.regular(14), fill=(120, 130, 145), anchor=anchor)
 
-    d.text((56, 878), "EQUITY CURVE", font=theme.bold(16), fill=theme.MUTED)
-    d.text((1024, 880), "realized balance", font=theme.regular(13),
+    d.text((56, 770), "EQUITY CURVE", font=theme.bold(18), fill=theme.MUTED)
+    d.text((1024, 772), "realized balance", font=theme.regular(15),
            fill=(120, 130, 145), anchor="ra")
     equity.draw(img, curve, total, EQ_CHART, axis.lo, axis.hi, axis.ticks,
                 axis.months, equity.VERTICAL)
@@ -261,6 +267,39 @@ def cost_card(run, curve, axis):
 
     d.text((56, 1186), run.short_footer, font=theme.regular(15),
            fill=(120, 130, 145))
+    return img
+
+
+# ---------------------------------------------------------------- end card
+
+def end_card(run):
+    """Where to check the numbers. Sending people here is the point."""
+    img = new_card()
+    d = ImageDraw.Draw(img)
+    widgets.eyebrow(d, "DEMO BACKTEST  \u00b7  NO REAL MONEY",
+                    bar_y=250, text_y=280)
+
+    d.text((50, 400), "CHECK", font=theme.bold(104), fill=theme.TEXT)
+    d.text((50, 512), "THE RUN", font=theme.bold(104), fill=theme.ORANGE)
+
+    d.line((56, 668, 1024, 668), fill=theme.LINE, width=1)
+    d.text((56, 700), "Source, settings and every trade:",
+           font=theme.regular(24), fill=theme.MUTED)
+    d.text((56, 740), theme.REPO, font=theme.bold(31), fill=theme.TEXT)
+
+    d.line((56, 810, 1024, 810), fill=theme.LINE, width=1)
+    d.text((56, 844),
+           f"{run.strategy_label}  {theme.DOT}  {run.instrument} "
+           f"{run.timeframe}  {theme.DOT}  {run.year}",
+           font=theme.regular(19), fill=theme.MUTED)
+    d.text((56, 882),
+           f"{theme.signed_eur(run.net)}  {theme.DOT}  {run.trade_count} trades"
+           f"  {theme.DOT}  PF {run.profit_factor:.2f}",
+           font=theme.bold(21),
+           fill=theme.RED if run.net < 0 else theme.GREEN)
+
+    d.text((56, 1180), "Not financial advice.", font=theme.regular(17),
+           fill=theme.DIM)
     return img
 
 

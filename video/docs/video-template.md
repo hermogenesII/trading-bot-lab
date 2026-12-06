@@ -118,9 +118,14 @@ Hook `f` is the chosen primary. It needs an **early** high-water mark: the
 renderer warns if the peak lands after 60% of the period, because a peak at
 the end has nothing to cut.
 
-The 4:5 feed layout is a compact redesign, not a crop: a wider chart band, a
-3-column stat grid, and its own hook geometry. It supports the three hooks that
-carry the story (`a`, `c`, `f`); add others in `videokit/feed.py` if needed.
+The 4:5 feed layout is a compact redesign, not a crop: a 3-column stat grid and
+its own hook geometry, over the same chart band as 9:16. It supports the three
+hooks that carry the story (`a`, `c`, `f`); add others in `videokit/feed.py` if
+needed.
+
+Every cut ends on the same card: the repo URL, the run's headline result and a
+"not financial advice" line. The URL is `theme.REPO`, so it is edited in one
+place.
 
 ---
 
@@ -164,7 +169,17 @@ decoded frames are bit-identical. The frame content is exact.
 
 - **Capture geometry is fixed.** Crops assume the 2744×848 cTrader capture and
   ~4.33 px/bar. A different window size needs new crop constants in
-  `videokit/vertical.py` / `videokit/wide.py`, not new copy code.
+  `videokit/vertical.py` / `videokit/feed.py` / `videokit/wide.py`, not new copy
+  code.
+- **Chrome is removed by colour, not by re-capture.** `videokit/chart.py` crops
+  to the plot border (dropping the price axis and its pipette subscripts) and
+  erases the measure bracket, the quick-trade widget and the bot's own HUD. The
+  masks key on flat grey/white glyphs, so they assume cTrader's dark theme. A
+  different theme means re-measuring the rectangles at the top of that file.
+- **The crop is wide on purpose.** cTrader scales the y-axis to the whole
+  capture window, not to the part a narrow crop keeps. A ~1,450 px 9:16 crop
+  left the candles in a third of the band; 2,184 px keeps ~73% fill. Widening
+  further pulls in the left-side order panel.
 - **Frames are not frozen.** They are too large for the repro folder; the run
   folder stores numbers, the capture folder stores frames.
 - **Data revisions are real.** Spotware M1 history can change between runs.

@@ -26,7 +26,7 @@ class EquityStyle:
     month_offset: int = 4
 
 
-VERTICAL = EquityStyle(min_points=1)
+VERTICAL = EquityStyle(min_points=1, label_size=17, month_size=16, dot=13)
 
 WIDE = EquityStyle(
     glow=8,

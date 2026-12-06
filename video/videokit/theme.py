@@ -49,6 +49,9 @@ DOT = "\u00b7"
 DASH = "\u2014"
 ARROW = "\u2192"
 
+# Where a viewer checks the numbers. Shown on the end card of every cut.
+REPO = "github.com/hermogenesII/trading-bot-lab"
+
 
 def eur(value, dec=2):
     return f"\u20ac{value:,.{dec}f}"
