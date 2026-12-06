@@ -17,7 +17,7 @@ trading-bot-lab/
 
 | Episode | Where |
 |---|---|
-| 20/50 EMA Cross · EUR/USD 2024 | [YouTube](TODO-youtube-url) · [Facebook](TODO-facebook-url) |
+| 20/50 EMA Cross · EUR/USD 2024 | Publishing soon — links will be added here |
 
 Videos live on YouTube and Facebook, not in this repo. Each one links back here
 so the run behind it can be checked. Index of every episode:

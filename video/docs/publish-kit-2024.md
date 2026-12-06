@@ -3,8 +3,8 @@
 All numbers below are read from `lab/bots/TrendRiderBot/repro/2024-eurusd-h1/`. If the run is
 re-frozen, re-render and update this file from `summary.json` — do not hand-type.
 
-**Published:** YouTube — TODO · Facebook — TODO · record it in
-[`../published.md`](../published.md).
+**Published:** not yet — record the URLs here and in
+[`../published.md`](../published.md) when it goes live.
 
 ---
 

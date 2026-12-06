@@ -9,7 +9,10 @@ is gitignored. What is stored here is the evidence — the frozen run, its
 
 | # | Episode | Run | YouTube | Facebook | Published |
 |---|---|---|---|---|---|
-| 01 | 20/50 EMA Cross · EUR/USD H1 · 2024 | [`lab/bots/TrendRiderBot/repro/2024-eurusd-h1/`](../lab/bots/TrendRiderBot/repro/2024-eurusd-h1/) | TODO | TODO | — |
+| 01 | 20/50 EMA Cross · EUR/USD H1 · 2024 | [`lab/bots/TrendRiderBot/repro/2024-eurusd-h1/`](../lab/bots/TrendRiderBot/repro/2024-eurusd-h1/) | — | — | — |
+
+Links are filled in when an episode goes live, together with the README Watch
+table.
 
 ## Before posting
 
