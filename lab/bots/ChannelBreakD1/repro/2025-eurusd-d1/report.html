@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html data-app-version="4.8.2">
+    <head>
+        <title>Historical Replay Report | cTrader</title>
+
+        <meta name="title" content="Historical Replay Report | cTrader">
+        <meta name="description" content="Backtesting report of a cBot from cTrader Algo: equity, trade statistics, parameters, used symbols, positions, orders, history.">
+
+        <meta name="author" content="Spotware Systems Ltd">
+
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+
+        <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+        <meta http-equiv="Content-Security-Policy" content="default-src * 'self' 'unsafe-eval' 'unsafe-inline' data: https: http: gap: ws: wss: blob: filesystem: file:">
+        <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <meta name="format-detection" content="telephone=no">
+
+        <style type="text/css" data-fela-rehydration="58" data-fela-type="KEYFRAME">@-webkit-keyframes spinner-k1{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}@-moz-keyframes spinner-k1{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}@keyframes spinner-k1{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}@-webkit-keyframes spinner-k2{0%{transform:rotate(0deg)}100%{transform:rotate(-360deg)}}@-moz-keyframes spinner-k2{0%{transform:rotate(0deg)}100%{transform:rotate(-360deg)}}@keyframes spinner-k2{0%{transform:rotate(0deg)}100%{transform:rotate(-360deg)}}</style><style type="text/css" data-fela-rehydration="58" data-fela-type="RULE">.spinner-a{position:absolute}.spinner-b{margin-left:auto}.spinner-c{margin-bottom:auto}.spinner-d{margin-right:auto}.spinner-e{margin-top:auto}.spinner-f{top:0}.spinner-g{bottom:0}.spinner-h{left:0}.spinner-i{right:0}.spinner-j{width:50px}.spinner-k{height:50px}.spinner-l{display:flex}.spinner-m{z-index:200}.spinner-n:before{content:""}.spinner-o:before{position:absolute}.spinner-p:before{border-style:solid}.spinner-q:before{border-top-left-radius:50%}.spinner-r:before{border-top-right-radius:50%}.spinner-s:before{border-bottom-right-radius:50%}.spinner-t:before{border-bottom-left-radius:50%}.spinner-u:before{display:inline-block}.spinner-v:before{box-sizing:border-box}.spinner-w:before{border-width:7px}.spinner-x:before{border-top-color:transparent}.spinner-y:before{border-left-color:transparent}.spinner-z:before{margin-top:7px}.spinner-ab:before{margin-right:7px}.spinner-ac:before{margin-bottom:7px}.spinner-ae:before{margin-left:7px}.spinner-af:before{width:calc(100% - 14px)}.spinner-ag:before{height:calc(100% - 14px)}.spinner-ah:before{border-right-color:#e75731}.spinner-ai:before{border-bottom-color:#e75731}.spinner-aj:before{animation-iteration-count:infinite}.spinner-ak:before{animation-timing-function:linear}.spinner-al:before{animation-duration:0.6s}.spinner-am:before{animation-name:spinner-k2}.spinner-an:after{content:""}.spinner-ao:after{position:absolute}.spinner-ap:after{border-style:solid}.spinner-aq:after{border-top-left-radius:50%}.spinner-ar:after{border-top-right-radius:50%}.spinner-as:after{border-bottom-right-radius:50%}.spinner-at:after{border-bottom-left-radius:50%}.spinner-au:after{display:inline-block}.spinner-av:after{box-sizing:border-box}.spinner-aw:after{border-width:7px}.spinner-ax:after{border-top-color:transparent}.spinner-ay:after{border-left-color:transparent}.spinner-az:after{width:100%}.spinner-ba:after{height:100%}.spinner-bb:after{border-right-color:rgba(36, 150, 73, 0.9)}.spinner-bc:after{border-bottom-color:rgba(36, 150, 73, 0.9)}.spinner-bd:after{animation-iteration-count:infinite}.spinner-be:after{animation-timing-function:linear}.spinner-bf:after{animation-duration:0.9s}.spinner-bg:after{animation-name:spinner-k1}</style>
+
+        <style>
+            html {
+                height: 100%;
+            }
+
+            body {
+                height: 100%;
+                margin: 0;
+                padding: 0;
+                overflow: hidden;
+                background-color: #292929;
+            }
+
+            #root {
+                width: 100%;
+                height: 100%;
+            }
+        </style>
+
+        <!-- startBacktestingReport -->
+        <script type="application/json" id="backtesting-report">{
+  "main": {
+    "utcOffset": 0,
+    "language": "en",
+    "depositAsset": "EUR",
+    "depositAssetDigits": 2,
+    "period": "D1",
+    "symbol": "EURUSD",
+    "brokerTitle": "Spotware",
+    "cBotName": "ChannelBreakD1",
+    "roi": -4.07,
+    "netProfit": -407.09,
+    "startingCapital": 10000,
+    "endingEquity": 9592.909999999998,
+    "endingBalance": 9586.179999999998,
+    "testingPeriod": {
+      "duration": "11m 30d",
+      "startDate": 1735689600000,
+      "endDate": 1767139200000,
+      "formatted": "11m 30d (01/01/2025 - 31/12/2025)"
+    },
+    "accountType": "hedging",
+    "accountLeverage": 100,
+    "data": {
+      "type": "m1BarsFromServer",
+      "isCustom": false,
+      "customName": null
+    },
+    "spread": {
+      "type": "fixed",
+      "min": null,
+      "max": null,
+      "value": 0.3
+    },
+    "commissions": {
+      "type": "usdPerMillionUsdVolume",
+      "value": 30,
+      "applyCommissionAutomatically": false
+    },
+    "theme": "dark",
+    "titleKind": "backtesting",
+    "authorNickName": "hermogenesmagsinoii",
+    "authorLink": null,
+    "cBotLink": null,
+    "embedded": false
+  },
+  "equity": {
+    "points": [
+      {
+        "balance": 10000,
+        "minEquity": 10000,
+        "maxEquity": 10000,
+        "timestamp": 1735689600000
+      },
+      {
+        "balance": 9903.91,
+        "minEquity": 9912.97,
+        "maxEquity": 9999.4,
+        "timestamp": 1736162580000
+      },
+      {
+        "balance": 9772.1,
+        "minEquity": 9772.1,
+        "maxEquity": 9928.89,
+        "timestamp": 1738533660000
+      },
+      {
+        "balance": 9820.98,
+        "minEquity": 9761.960000000001,
+        "maxEquity": 9958.5,
+        "timestamp": 1743022860000
+      },
+      {
+        "balance": 9906.199999999999,
+        "minEquity": 9731.98,
+        "maxEquity": 10067.88,
+        "timestamp": 1746133260000
+      },
+      {
+        "balance": 9821.859999999999,
+        "minEquity": 9822.759999999998,
+        "maxEquity": 9906.199999999999,
+        "timestamp": 1747648980000
+      },
+      {
+        "balance": 9849.189999999999,
+        "minEquity": 9778.539999999999,
+        "maxEquity": 9983.489999999998,
+        "timestamp": 1752613260000
+      },
+      {
+        "balance": 9757.989999999998,
+        "minEquity": 9758.649999999998,
+        "maxEquity": 9926.589999999998,
+        "timestamp": 1755076620000
+      },
+      {
+        "balance": 9619.329999999998,
+        "minEquity": 9620.879999999997,
+        "maxEquity": 9832.719999999998,
+        "timestamp": 1759938780000
+      },
+      {
+        "balance": 9586.179999999998,
+        "minEquity": 9547.369999999999,
+        "maxEquity": 9721.589999999998,
+        "timestamp": 1764799260000
+      },
+      {
+        "balance": 9586.179999999998,
+        "minEquity": 9575.789999999999,
+        "maxEquity": 9672.669999999998,
+        "timestamp": 1767216540000
+      }
+    ],
+    "maxBalanceDrawdownPercent": 4.138200000000015,
+    "maxEquityDrawdownPercent": 5.170005999276911,
+    "maxBalanceDrawdownAbsolute": 413.8200000000015,
+    "maxEquityDrawdownAbsolute": 520.5100000000002
+  },
+  "tradeStatistics": {
+    "netProfit": {
+      "all": -413.82,
+      "long": -109.04,
+      "short": -304.78
+    },
+    "profitFactor": {
+      "all": 0.28,
+      "long": 0.6,
+      "short": 0
+    },
+    "commissions": {
+      "all": -3.48,
+      "long": -1.92,
+      "short": -1.56
+    },
+    "swaps": {
+      "all": -175.89,
+      "long": -170.64,
+      "short": -5.25
+    },
+    "totalTrades": {
+      "all": 9,
+      "long": 5,
+      "short": 4
+    },
+    "winningTrades": {
+      "all": 3,
+      "long": 3,
+      "short": 0
+    },
+    "maxConsecutiveWinningTrades": {
+      "all": 2,
+      "long": 3,
+      "short": 0
+    },
+    "largestWinningTrade": {
+      "all": 85.22,
+      "long": 85.22,
+      "short": 0
+    },
+    "losingTrades": {
+      "all": 6,
+      "long": 2,
+      "short": 4
+    },
+    "maxConsecutiveLosingTrades": {
+      "all": 3,
+      "long": 1,
+      "short": 4
+    },
+    "largestLosingTrade": {
+      "all": -138.66,
+      "long": -138.66,
+      "short": -96.09
+    },
+    "averageTrade": {
+      "all": -45.98,
+      "long": -21.81,
+      "short": -76.19
+    }
+  },
+  "usedSymbols": [
+    {
+      "symbol": "EURUSD",
+      "period": "D1",
+      "swapTime": "21:30",
+      "baseAsset": "EUR",
+      "baseAssetDigits": 2,
+      "quoteAsset": "USD",
+      "quoteAssetDigits": 2,
+      "commissions": {
+        "type": "usdPerMillionUsdVolume",
+        "value": 30,
+        "applyCommissionAutomatically": false
+      },
+      "swapLong": -2.445,
+      "swapShort": -0.105,
+      "threeDaySwaps": "wednesday",
+      "weekendSwaps": false,
+      "swapPeriods": 24,
+      "gracePeriods": 0,
+      "digits": 5,
+      "lotSize": 100000,
+      "stepVolume": 1000,
+      "pipPosition": 4,
+      "swapCalculationType": "pips"
+    }
+  ],
+  "positions": {
+    "columns": [
+      "symbol",
+      "quantity",
+      "volume",
+      "direction",
+      "entryPrice",
+      "tp",
+      "sl",
+      "commissions",
+      "closingCommissions",
+      "swaps",
+      "created",
+      "label",
+      "comment",
+      "pips",
+      "gross",
+      "net"
+    ],
+    "items": [
+      {
+        "id": 10,
+        "created": 1765404060000,
+        "quantity": 0.1,
+        "volume": 10000,
+        "entryPrice": 1.16942,
+        "tp": null,
+        "sl": 1.1587699999999999,
+        "commissions": -0.3,
+        "closingCommissions": -0.3,
+        "swaps": -37.45999999999999,
+        "pips": 52.599999999999994,
+        "gross": 44.79,
+        "net": 6.730000000000013,
+        "label": "ChannelBreakD1",
+        "comment": null,
+        "symbol": "EURUSD",
+        "direction": "buy"
+      }
+    ],
+    "marginUsed": 100,
+    "freeMargin": 9492.909999999998,
+    "marginLevel": 9593.21,
+    "unrealizedNet": 6.730000000000011,
+    "unrealizedGross": 44.79
+  },
+  "orders": {
+    "columns": [
+      "direction",
+      "orderType",
+      "created",
+      "symbol",
+      "quantity",
+      "submittedPrice",
+      "volume",
+      "limitRange",
+      "distance",
+      "currentPrice",
+      "expiryDate",
+      "tp",
+      "sl",
+      "comment",
+      "label"
+    ],
+    "items": []
+  },
+  "history": {
+    "columns": [
+      "symbol",
+      "quantity",
+      "volume",
+      "direction",
+      "entryPrice",
+      "closePrice",
+      "net",
+      "gross",
+      "balance"
+    ],
+    "items": [
+      {
+        "symbol": "EURUSD",
+        "direction": "sell",
+        "id": 2,
+        "net": -96.09,
+        "gross": -95.61,
+        "entryTime": 1735855440000,
+        "closeTime": 1736162580000,
+        "entryPrice": 1.02548,
+        "closePrice": 1.04152,
+        "commissions": -0.42,
+        "swaps": -0.06,
+        "volume": 7000,
+        "label": "ChannelBreakD1",
+        "comment": null,
+        "balance": 9903.91,
+        "quantity": 0.07,
+        "pips": -160.39999999999998,
+        "balanceDrawdownPercent": 0,
+        "equityDrawdownPercent": 0.8643518611116696,
+        "balanceDrawdownAbsolute": 0,
+        "equityDrawdownAbsolute": 86.43000000000029
+      },
+      {
+        "symbol": "EURUSD",
+        "direction": "buy",
+        "id": 4,
+        "net": -131.81,
+        "gross": -123.95,
+        "entryTime": 1737928980000,
+        "closeTime": 1738533660000,
+        "entryPrice": 1.04804,
+        "closePrice": 1.02378,
+        "commissions": -0.36,
+        "swaps": -7.5,
+        "volume": 6000,
+        "label": "ChannelBreakD1",
+        "comment": null,
+        "balance": 9772.1,
+        "quantity": 0.06,
+        "pips": -242.6,
+        "balanceDrawdownPercent": 0.960900000000001,
+        "equityDrawdownPercent": 2.273136388183284,
+        "balanceDrawdownAbsolute": 96.09000000000015,
+        "equityDrawdownAbsolute": 227.29999999999927
+      },
+      {
+        "symbol": "EURUSD",
+        "direction": "buy",
+        "id": 6,
+        "net": 48.879999999999995,
+        "gross": 79.93,
+        "entryTime": 1741125660000,
+        "closeTime": 1743022860000,
+        "entryPrice": 1.06192,
+        "closePrice": 1.07533,
+        "commissions": -0.42,
+        "swaps": -30.63000000000001,
+        "volume": 7000,
+        "label": "ChannelBreakD1",
+        "comment": null,
+        "balance": 9820.98,
+        "quantity": 0.07,
+        "pips": 134.1,
+        "balanceDrawdownPercent": 2.279,
+        "equityDrawdownPercent": 2.37454247254834,
+        "balanceDrawdownAbsolute": 227.89999999999964,
+        "equityDrawdownAbsolute": 237.4399999999987
+      },
+      {
+        "symbol": "EURUSD",
+        "direction": "buy",
+        "id": 8,
+        "net": 85.22,
+        "gross": 120.58,
+        "entryTime": 1743714180000,
+        "closeTime": 1746133260000,
+        "entryPrice": 1.10495,
+        "closePrice": 1.12855,
+        "commissions": -0.36,
+        "swaps": -35,
+        "volume": 6000,
+        "label": "ChannelBreakD1",
+        "comment": null,
+        "balance": 9906.199999999999,
+        "quantity": 0.06,
+        "pips": 235.99999999999997,
+        "balanceDrawdownPercent": 1.7902,
+        "equityDrawdownPercent": 2.6743604616276984,
+        "balanceDrawdownAbsolute": 179.02000000000044,
+        "equityDrawdownAbsolute": 267.4200000000001
+      },
+      {
+        "symbol": "EURUSD",
+        "direction": "sell",
+        "id": 10,
+        "net": -84.34,
+        "gross": -83.75,
+        "entryTime": 1747083660000,
+        "closeTime": 1747648980000,
+        "entryPrice": 1.10857,
+        "closePrice": 1.12824,
+        "commissions": -0.3,
+        "swaps": -0.29,
+        "volume": 5000,
+        "label": "ChannelBreakD1",
+        "comment": null,
+        "balance": 9821.859999999999,
+        "quantity": 0.05,
+        "pips": -196.7,
+        "balanceDrawdownPercent": 0.938000000000011,
+        "equityDrawdownPercent": 2.4346734367116096,
+        "balanceDrawdownAbsolute": 93.80000000000109,
+        "equityDrawdownAbsolute": 245.1200000000008
+      },
+      {
+        "symbol": "EURUSD",
+        "direction": "buy",
+        "id": 12,
+        "net": 27.33,
+        "gross": 81.44,
+        "entryTime": 1748898300000,
+        "closeTime": 1752613260000,
+        "entryPrice": 1.14375,
+        "closePrice": 1.15969,
+        "commissions": -0.36,
+        "swaps": -53.75,
+        "volume": 6000,
+        "label": "ChannelBreakD1",
+        "comment": null,
+        "balance": 9849.189999999999,
+        "quantity": 0.06,
+        "pips": 159.39999999999998,
+        "balanceDrawdownPercent": 1.78140000000001,
+        "equityDrawdownPercent": 2.873892020961714,
+        "balanceDrawdownAbsolute": 178.14000000000124,
+        "equityDrawdownAbsolute": 289.34000000000015
+      },
+      {
+        "symbol": "EURUSD",
+        "direction": "sell",
+        "id": 14,
+        "net": -91.19999999999999,
+        "gross": -90.07,
+        "entryTime": 1753822860000,
+        "closeTime": 1755076620000,
+        "entryPrice": 1.15451,
+        "closePrice": 1.17214,
+        "commissions": -0.36,
+        "swaps": -0.7700000000000001,
+        "volume": 6000,
+        "label": "ChannelBreakD1",
+        "comment": null,
+        "balance": 9757.989999999998,
+        "quantity": 0.06,
+        "pips": -176.29999999999998,
+        "balanceDrawdownPercent": 1.50810000000001,
+        "equityDrawdownPercent": 3.0714509906753102,
+        "balanceDrawdownAbsolute": 150.8100000000013,
+        "equityDrawdownAbsolute": 309.2300000000014
+      },
+      {
+        "symbol": "EURUSD",
+        "direction": "buy",
+        "id": 16,
+        "net": -138.66000000000003,
+        "gross": -94.48,
+        "entryTime": 1757365260000,
+        "closeTime": 1759938780000,
+        "entryPrice": 1.17633,
+        "closePrice": 1.16048,
+        "commissions": -0.42,
+        "swaps": -43.76000000000001,
+        "volume": 7000,
+        "label": "ChannelBreakD1",
+        "comment": null,
+        "balance": 9619.329999999998,
+        "quantity": 0.07,
+        "pips": -158.5,
+        "balanceDrawdownPercent": 2.42010000000002,
+        "equityDrawdownPercent": 4.439862215282679,
+        "balanceDrawdownAbsolute": 242.01000000000204,
+        "equityDrawdownAbsolute": 447.0000000000018
+      },
+      {
+        "symbol": "EURUSD",
+        "direction": "sell",
+        "id": 18,
+        "net": -33.15,
+        "gross": -28.54,
+        "entryTime": 1759957260000,
+        "closeTime": 1764799260000,
+        "entryPrice": 1.1624,
+        "closePrice": 1.16659,
+        "commissions": -0.48,
+        "swaps": -4.129999999999998,
+        "volume": 8000,
+        "label": "ChannelBreakD1",
+        "comment": null,
+        "balance": 9586.179999999998,
+        "quantity": 0.08,
+        "pips": -41.9,
+        "balanceDrawdownPercent": 3.8067000000000197,
+        "equityDrawdownPercent": 5.170005999276911,
+        "balanceDrawdownAbsolute": 380.6700000000019,
+        "equityDrawdownAbsolute": 520.5100000000002
+      }
+    ]
+  }
+}</script>
+        <!-- endBacktestingReport -->
+    </head>
+    <body>
+        <div class="spinner-a spinner-b spinner-c spinner-d spinner-e spinner-f spinner-g spinner-h spinner-i spinner-j spinner-k spinner-l spinner-m spinner-n spinner-o spinner-p spinner-q spinner-r spinner-s spinner-t spinner-u spinner-v spinner-w spinner-x spinner-y spinner-z spinner-ab spinner-ac spinner-ae spinner-af spinner-ag spinner-ah spinner-ai spinner-aj spinner-ak spinner-al spinner-am spinner-an spinner-ao spinner-ap spinner-aq spinner-ar spinner-as spinner-at spinner-au spinner-av spinner-aw spinner-ax spinner-ay spinner-az spinner-ba spinner-bb spinner-bc spinner-bd spinner-be spinner-bf spinner-bg waitingIndicator" data-test-id="loader"></div>
+        <div id="root"></div>
+
+            <script id="init" defer src="https://backtesting.ctrader.com/v5.0.0/bundle/index-31bd62a5e13b796fd66a.js"></script>
+
+        <script type="text/javascript" id="app-init">
+            var script = document.getElementById('init');
+            script.onload = () => {
+                initApp('root');
+
+                script.remove();
+                document.getElementById('app-init').remove();
+            }
+        </script>
+    </body>
+</html>

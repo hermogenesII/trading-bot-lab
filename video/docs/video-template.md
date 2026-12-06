@@ -1,0 +1,184 @@
+# Video template — one run folder in, one video out
+
+The renderer is now data-driven. A video is a **frozen run** plus an optional
+**presentation file**. There is no per-video Python.
+
+```bash
+cd video
+
+# 9:16 (primary)
+python3 videokit/render.py --run ../lab/bots/TrendRiderBot/repro/2024-eurusd-h1 --aspect 9:16 --hook f
+
+# 16:9 companion
+python3 videokit/render.py --run ../lab/bots/TrendRiderBot/repro/2024-eurusd-h1 --aspect 16:9 --hook f
+
+# 4:5 feed portrait
+python3 videokit/render.py --run ../lab/bots/TrendRiderBot/repro/2024-eurusd-h1 --aspect 4:5 --hook f
+
+# stills only, for review
+python3 videokit/render.py --run ../lab/bots/TrendRiderBot/repro/2024-eurusd-h1 --aspect 9:16 --hook f --stills
+```
+
+Output defaults to `<brand>_<year>_<aspect>[_cut].mp4` into `out/` at the repo root,
+so the commands above write `trendrider_2024_9x16_cut.mp4`,
+`trendrider_2024_16x9_cut.mp4` and `trendrider_2024_4x5_cut.mp4`.
+
+---
+
+## The contract
+
+A run folder must contain the freezer's output:
+
+| File | Used for |
+|---|---|
+| `summary.json` | every headline number (net, ROI, trades, win rate, PF, DD, fees, long/short, spread, commission) |
+| `trades.csv` | the equity path per trade, the loss streak, the peak date, monthly P&L |
+| `report.html` | the frame-by-frame equity curve (the only place it exists) |
+| `parameters.cbotset` | EMA periods, ATR, R:R, risk — so the settings line is never typed |
+| `video.json` | presentation only: brand, label, instrument spelling, hook |
+| frames | cleaned `frame_*.png`, from `video.json:frames`, `./frames/`, or the default capture folder |
+
+Nothing else. If a value is not in one of those files, it does not go in the
+video.
+
+### `video.json`
+
+```json
+{
+  "brand": "TrendRider",
+  "strategy_label": "20/50 EMA CROSS",
+  "poster_title": "EMA CROSS",
+  "instrument": "EUR/USD",
+  "demo_label": "DEMO",
+  "source_label": "Spotware",
+  "hook": "f",
+  "frames": "~/TrendRiderCaptures_clean",
+  "verdict": {
+    "cost_line": "Fees made it worse \u2014 they didn't cause it."
+  }
+}
+```
+
+Every field is optional. Defaults come from the run:
+
+| Field | Default |
+|---|---|
+| `brand` | `STRATEGY` |
+| `strategy_label` | `<fast>/<slow> EMA CROSS` from `parameters.cbotset` |
+| `poster_title` | `strategy_label` |
+| `instrument` | `EURUSD` → `EUR/USD` |
+| `demo_label` | `DEMO` |
+| `source_label` | `Spotware` |
+| `hook` | `f` for 16:9, `a` for 9:16 |
+| `frames` | `./frames/`, then `~/TrendRiderCaptures_clean` |
+| `verdict.cost_line` | the default cost sentence |
+
+`video.json` is copy and spelling, not result data. It is listed in
+`SHA256SUMS` when present, but the numbers still come from the frozen report.
+
+---
+
+## What is derived, not typed
+
+| Card element | Derived from |
+|---|---|
+| `−€240.38`, `−24.0%` | `summary.net`, `summary.roi_pct` |
+| `114 trades · 29.8% · PF 0.67` | `summary` |
+| `20 long trades lost in a row` | longest losing run of `buy` trades in `trades.csv` |
+| `23 Jan → 2 May` | close dates of the first and last trade in that run |
+| `3 / 12` green months | monthly P&L from `trades.csv` |
+| `€75` fees, `33%`, `€0.66 / trade` | `summary.fees`, `summary.net`, trade count |
+| `€148 before costs → €223 after` | `summary.gross_before_costs`, `summary.net` |
+| `0.3 pip spread · €30/M` | `summary.spread`, `summary.commission_model` |
+| `ATR(14)×1.5 · 2:1 · 1%` | `parameters.cbotset` |
+| equity axis ticks | padded min/max of the balance series |
+| month labels | calendar months of the testing period |
+
+Two consequences:
+
+- A re-freeze with revised data changes **every** number automatically. No
+  string editing.
+- If a run has no long losing streak, the streak cards and the cut hook adapt
+  instead of printing a false claim.
+
+---
+
+## Hooks
+
+| Key | Idea | 9:16 | 16:9 | 4:5 |
+|---|---|---|---|---|
+| `a` | result first, then the streak | ✅ | ✅ | ✅ |
+| `b` | January peak, then the streak | ✅ | — | — |
+| `c` | giant streak count | ✅ | — | ✅ |
+| `d` | name + year only | ✅ | — | — |
+| `e` | poster | ✅ | — | — |
+| `f` | real path to the high-water mark, then a hard cut | ✅ | ✅ | ✅ |
+
+Hook `f` is the chosen primary. It needs an **early** high-water mark: the
+renderer warns if the peak lands after 60% of the period, because a peak at
+the end has nothing to cut.
+
+The 4:5 feed layout is a compact redesign, not a crop: a wider chart band, a
+3-column stat grid, and its own hook geometry. It supports the three hooks that
+carry the story (`a`, `c`, `f`); add others in `videokit/feed.py` if needed.
+
+---
+
+## Adding the next video
+
+1. Freeze the run into `repro/<year>-<symbol>-<timeframe>/` (or a bot folder
+   under `lab/`).
+2. Clean the capture frames into a folder, then either put them in
+   `<run>/frames/` or set `"frames"` in `video.json`.
+3. Add `video.json` if the brand or instrument spelling differs.
+4. Render each aspect you need (9:16, 16:9, 4:5).
+5. Check the stills before publishing.
+
+No new renderer, no duplicated coordinates, no typed numbers.
+
+---
+
+## Verification of the refactor
+
+The template was accepted only after a pixel comparison against the old
+renderers on the frozen 2024 run. That comparison used the 2026-12-05 freeze;
+the run was re-captured on 2026-12-06, so the parity below is a record of the
+refactor, not of the current numbers.
+
+| Check | Result |
+|---|---|
+| All 1,040 chart frames, 9:16 | 0 differing pixels |
+| All 1,040 chart frames, 16:9 | 0 differing pixels |
+| Hooks `a`–`e`, 9:16 | 0 differing pixels |
+| Hook `f`, both aspects, progress 0–20 | 0 differing pixels |
+| Results and cost cards, both aspects | 0 differing pixels |
+| Full 9:16 encode vs old encode | PSNR 61.8 dB, SSIM 0.99989 |
+
+The tiny full-encode difference is x264 threading noise: the old renderer and
+the new renderer produce the same residual against each other, and their first
+decoded frames are bit-identical. The frame content is exact.
+
+---
+
+## Known limits
+
+- **Capture geometry is fixed.** Crops assume the 2744×848 cTrader capture and
+  ~4.33 px/bar. A different window size needs new crop constants in
+  `videokit/vertical.py` / `videokit/wide.py`, not new copy code.
+- **Frames are not frozen.** They are too large for the repro folder; the run
+  folder stores numbers, the capture folder stores frames.
+- **Data revisions are real.** Spotware M1 history can change between runs.
+  Publish one pinned run and say so.
+- **Cost framing branches on sign.** A losing run gets "where the loss came
+  from"; a winning run gets "where the gain went". The copy is not written for
+  a break-even run.
+- **`report.html` is required** for the equity curve. A folder with only
+  `summary.json` and `trades.csv` is not enough to render.
+
+---
+
+## Old tools
+
+`tools/make_vertical_full.py`, `tools/make_wide_full.py` and
+`tools/make_hook_variants.py` are kept as the reference implementation and for
+the pixel comparison above. They are not the path for new videos.

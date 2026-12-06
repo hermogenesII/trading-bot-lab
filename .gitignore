@@ -1,0 +1,17 @@
+# generated output — rebuild with video/videokit
+/out/
+
+# python / os
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+
+# secrets
+.env
+.env.*
+*.key
+*.pem

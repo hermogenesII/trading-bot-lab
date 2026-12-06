@@ -1,0 +1,133 @@
+# Candidate menu
+
+This is a menu, not a queue. The lab is not committed to any one family, and no family
+gets a pass because it is popular. Pick one per session, pre-register it, and try to
+falsify it.
+
+## How to choose
+
+1. **Check the account constraint first.** At $50 with a 0.01-lot floor, most normal-risk
+   swing bots are uninvestable. See `first-experiment.md` before choosing.
+2. **Prefer the cheapest falsification.** A one-pair, one-year test that can kill the idea
+   is better than a six-month engineering project.
+3. **Prefer lower frequency when costs are the killer.** Fixed cost per trade hurts fast
+   systems more than slow ones.
+4. **Keep the parameter count small.** Two or three is a test; ten is a curve-fit.
+5. **If gross is negative, stop.** Costs did not cause the loss, and tuning the entry will
+   not fix a missing edge.
+6. **One in-sample period, one out-of-sample period.** The verdict comes from the second.
+
+## What the lab has already tried
+
+The first six screens are in `index.md`: TrendRider, ChannelBreakD1, TrendPullbackH4,
+SessionRangeBreakH1 (EURUSD and GBPUSD) and MeanRevEURGBP. Five of six had negative gross
+before costs; the one positive gross (TrendPullbackH4) was smaller than its swap bill.
+`review.md` explains the common failure: edge size versus cost, one pair, one year.
+
+The seventh test was not another one-off indicator rule. `TrendBasketD1` ran a
+time-series momentum basket on ten pairs over ten years, with the verdict on the
+aggregate. It was **rejected**: 689 trades, aggregate gross −€2,463.27, net −€5,836.21,
+PF 0.614, 1/10 positive years. Breadth did not rescue the rule. See `review.md` §8 before
+proposing the next experiment: the open families are cost-aware mean reversion, carry,
+and cross-sectional momentum, each of which needs a pre-registered basket rather than
+another single-pair screen.
+
+## The menu
+
+| # | Family | Core hypothesis | Typical market / TF | Why it might work | Main failure mode | Cost sensitivity |
+|---|---|---|---|---|---|---|
+| 1 | Channel breakout | Prices continue after clearing a multi-day extreme | EURUSD, USDJPY / D1, H4 | Trend/breakout survives costs better in retail studies; low frequency | Whipsaw in ranges; false breaks | Low–medium |
+| 2 | Trend pullback | In a trend, a pullback to value resumes | EURUSD, XAUUSD / H4, D1 | Better entry price than a breakout; fewer chase entries | Misses runaway moves; more rules | Medium |
+| 3 | Mean reversion | Short-term extremes revert in a range | EURUSD, EURGBP / H1, H4 | High win rate; mean reversion is common in FX crosses | Trend days; small average win eaten by costs | High |
+| 4 | Session range breakout | The Asian range breaks in London/NY direction | EURUSD, GBPUSD / M15, H1 | Time-of-day structure; clear stop | News spikes; spread; session/timezone handling | Medium–high |
+| 5 | Volatility contraction | A quiet range resolves into a trend | EURUSD, XAUUSD / D1 | Asymmetry: small stop, large expansion | Rare setups; small sample; false expansion | Low |
+| 6 | Cross-sectional momentum | Rank a basket; long strong, short weak | 8–20 FX pairs / D1, W1 | Diversification; academic support | Needs a multi-symbol engine, correlation and rebalancing costs | Medium |
+| 7 | Carry / swap study | Interest differentials pay over time | High-yield vs low-yield pairs / W1 | Structural return | Retail swap is usually negative both sides; crashes | High (it is the cost) |
+| 8 | Negative controls | What does "no edge" look like? | Same as the test | Calibrates the result; catches fake edges | They can look good in a trend and blow up later | Varies |
+| 9 | Time-series momentum basket | A pair that trended over the past N days keeps trending; breadth and time make the sample | 8–12 FX pairs / D1 | The edge is measured across regimes, not one year; D1 moves are large versus cost | Correlated drawdowns; swap on long holds; needs a basket harness | Low–medium |
+
+### 1. Channel breakout
+
+Entry when the close clears the N-day high/low; exit on the opposite channel or an ATR
+stop. Low trade count, few parameters, easy to audit. The honest question is not "does
+breakout work?" but "does this pair, on this timeframe, in this period, pay for its
+whipsaws?"
+
+### 2. Trend pullback
+
+A trend filter (e.g. price above a slow EMA) plus a pullback trigger (e.g. close back
+above a fast EMA, or a limit at an ATR band). Better fills than a breakout, but more
+decisions and a real risk of missing the move you were trying to catch.
+
+### 3. Mean reversion
+
+Bollinger/RSI extremes with a regime filter. The win rate will look good; the average win
+will be small. Costs and one trend day can erase a month. Test it on a genuinely ranging
+cross, not on EURUSD in a trending year, and report the tail.
+
+### 4. Session range breakout
+
+Define the Asian range, then trade a break during London or New York with a time stop.
+Needs clean session handling and a news filter. This is the family most likely to be
+destroyed by spread and slippage, so model costs conservatively.
+
+### 5. Volatility contraction
+
+NR7, inside bars, or a squeeze. Few trades, so the sample-size floor bites quickly. Good
+as a second test after a breakout, not as a first claim.
+
+### 6. Cross-sectional momentum
+
+Rank a basket, go long the top and short the bottom, rebalance weekly/monthly. This needs
+a portfolio backtester, correlation control and realistic rebalancing costs. It is a
+bigger engineering project; only start it if the single-pair tests show the lab can
+produce a clean, reproducible result.
+
+### 7. Carry / swap study
+
+Not a standalone bot. Measure how much swap helps or hurts a holding period, and whether
+a "carry" idea survives the retail swap schedule. Useful as a cost study even if it never
+becomes a bot.
+
+### 8. Negative controls
+
+Run a random-entry version, an always-long version, and a fixed grid/martingale version on
+the same data and costs. If the "strategy" cannot beat random entry after costs, it is not
+a strategy. Label these clearly; never present them as products.
+
+### 9. Time-series momentum basket
+
+Trade each pair on its own trend signal (e.g. a Donchian breakout with an ATR trailing
+stop) and judge the **aggregate** across a pre-registered universe and a long period.
+The point is not that any one pair works; it is that the edge is positive after costs
+across breadth and regimes. Requires a basket harness (`tools/basket.py`), aggregate
+concentration gates, and a held-out forward period. Tested as `TrendBasketD1` on ten FX
+pairs 2015–2024 and **rejected** (gross negative). The harness works; this rule did not.
+A retest needs a different signal or a volatility-scaled universe, pre-registered as a
+new basket — not a re-run of the same parameters.
+
+## What each test needs
+
+| Need | Families |
+|---|---|
+| Single symbol, single timeframe | 1, 2, 3, 5 |
+| Session/time filter | 4 |
+| Multi-symbol portfolio engine | 6 |
+| Swap/carry data | 7 |
+| A baseline run | 8 |
+
+## A reasonable first three
+
+Those three were run and rejected (see `index.md` and `review.md`): channel breakout on
+EURUSD D1, session range breakout on EURUSD/GBPUSD H1, and mean reversion on EURGBP H4.
+The lesson was not "try the fourth indicator"; it was "stop testing one pair for one
+year." The current test is the breadth experiment, `TrendBasketD1`.
+
+For a future single-pair idea, the cheapest useful spread is still:
+
+1. A low-frequency trend rule on a pair with a large D1 range relative to spread.
+2. An intraday structure with a time stop, on a market where the spread is small.
+3. The opposite regime (mean reversion) on a genuinely ranging cross.
+
+Run them in separate sessions, with the same costs, and let the out-of-sample period
+decide. If the gross edge is negative, stop; do not tune the entry.

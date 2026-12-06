@@ -1,0 +1,234 @@
+{
+  "period": {
+    "start": "2025-01-01T00:00:00",
+    "end": "2025-12-31T00:00:00"
+  },
+  "symbol": "EURUSD",
+  "timeframe": "h1",
+  "broker": "",
+  "cbot_name": "SessionRangeBreakH1",
+  "currency": "EUR",
+  "starting_capital": 10000.0,
+  "ending_balance": 7949.58,
+  "ending_equity": 7949.58,
+  "net": -2050.42,
+  "roi_pct": -20.5,
+  "trades": 235,
+  "wins": 88,
+  "losses": 147,
+  "win_rate_pct": 37.45,
+  "profit_factor": 0.86,
+  "expectancy": -8.73,
+  "average_win": 143.63,
+  "average_loss": -99.93,
+  "payoff_ratio": 1.437,
+  "commissions": -871.76,
+  "swaps": 0.0,
+  "fees": -871.76,
+  "fees_pct_of_abs_net": 42.5,
+  "gross_before_costs": -1178.66,
+  "max_drawdown_pct": -25.47,
+  "report_max_equity_drawdown_pct": 25.73,
+  "max_losing_streak": 7,
+  "max_winning_streak": 4,
+  "longest_losing_streak_dates": {
+    "trades": 7,
+    "start": "2025-01-15T12:50:00",
+    "end": "2025-01-24T13:01:00",
+    "net": -760.47
+  },
+  "longest_winning_streak_dates": {
+    "trades": 4,
+    "start": "2025-05-13T15:24:00",
+    "end": "2025-05-19T20:00:00",
+    "net": 377.12
+  },
+  "longs": {
+    "trades": 121,
+    "wins": 50,
+    "losses": 71,
+    "net": 523.64,
+    "gross_win": 7711.04,
+    "gross_loss": 7187.4,
+    "profit_factor": 1.073,
+    "max_losing_streak": 7,
+    "max_winning_streak": 4,
+    "max_losing_streak_dates": {
+      "trades": 7,
+      "start": "2025-04-11T10:41:00",
+      "end": "2025-04-25T20:00:00",
+      "net": -577.67
+    },
+    "max_winning_streak_dates": {
+      "trades": 4,
+      "start": "2025-05-09T14:28:00",
+      "end": "2025-05-19T20:00:00",
+      "net": 526.88
+    },
+    "largest_win": 449.6,
+    "largest_loss": -497.39,
+    "average_trade": 4.33
+  },
+  "shorts": {
+    "trades": 114,
+    "wins": 38,
+    "losses": 76,
+    "net": -2574.06,
+    "gross_win": 4928.26,
+    "gross_loss": 7502.32,
+    "profit_factor": 0.657,
+    "max_losing_streak": 8,
+    "max_winning_streak": 3,
+    "max_losing_streak_dates": {
+      "trades": 8,
+      "start": "2025-01-09T08:27:00",
+      "end": "2025-01-30T13:49:00",
+      "net": -806.51
+    },
+    "max_winning_streak_dates": {
+      "trades": 3,
+      "start": "2025-04-15T20:00:00",
+      "end": "2025-04-30T20:00:00",
+      "net": 242.74
+    },
+    "largest_win": 329.88,
+    "largest_loss": -255.03,
+    "average_trade": -22.58
+  },
+  "monthly": {
+    "2025-01": {
+      "trades": 21,
+      "net": -854.48,
+      "wins": 6,
+      "win_rate_pct": 28.6
+    },
+    "2025-02": {
+      "trades": 19,
+      "net": 231.95,
+      "wins": 9,
+      "win_rate_pct": 47.4
+    },
+    "2025-03": {
+      "trades": 21,
+      "net": -175.68,
+      "wins": 8,
+      "win_rate_pct": 38.1
+    },
+    "2025-04": {
+      "trades": 19,
+      "net": -154.27,
+      "wins": 7,
+      "win_rate_pct": 36.8
+    },
+    "2025-05": {
+      "trades": 18,
+      "net": -105.77,
+      "wins": 8,
+      "win_rate_pct": 44.4
+    },
+    "2025-06": {
+      "trades": 17,
+      "net": -373.23,
+      "wins": 6,
+      "win_rate_pct": 35.3
+    },
+    "2025-07": {
+      "trades": 18,
+      "net": 552.99,
+      "wins": 8,
+      "win_rate_pct": 44.4
+    },
+    "2025-08": {
+      "trades": 19,
+      "net": -23.68,
+      "wins": 8,
+      "win_rate_pct": 42.1
+    },
+    "2025-09": {
+      "trades": 21,
+      "net": 80.13,
+      "wins": 8,
+      "win_rate_pct": 38.1
+    },
+    "2025-10": {
+      "trades": 22,
+      "net": -420.21,
+      "wins": 8,
+      "win_rate_pct": 36.4
+    },
+    "2025-11": {
+      "trades": 19,
+      "net": -25.34,
+      "wins": 7,
+      "win_rate_pct": 36.8
+    },
+    "2025-12": {
+      "trades": 21,
+      "net": -782.83,
+      "wins": 5,
+      "win_rate_pct": 23.8
+    }
+  },
+  "yearly": {
+    "2025": {
+      "trades": 235,
+      "net": -2050.42,
+      "wins": 88,
+      "win_rate_pct": 37.4
+    }
+  },
+  "green_months": 3,
+  "total_months": 12,
+  "best_month": {
+    "month": "2025-07",
+    "net": 552.99
+  },
+  "worst_month": {
+    "month": "2025-01",
+    "net": -854.48
+  },
+  "top3_wins_pct_of_gross_profit": 7.9,
+  "largest_win": 449.6,
+  "largest_loss": -497.39,
+  "data_source": {
+    "type": "m1BarsFromServer",
+    "isCustom": false,
+    "customName": null
+  },
+  "spread": {
+    "type": "fixed",
+    "min": null,
+    "max": null,
+    "value": 0.3
+  },
+  "commission_model": {
+    "type": "usdPerMillionUsdVolume",
+    "value": 30,
+    "applyCommissionAutomatically": false
+  },
+  "account_type": "hedging",
+  "leverage": 100,
+  "utc_offset": 0,
+  "checks": {
+    "trades_match_report": true,
+    "net_match_report": true,
+    "profit_factor_match_report": true,
+    "losing_streak_match_report": true
+  },
+  "report_path": "~/cAlgo/Data/LabRunner/runs/20261206T113716Z-SessionRangeBreakH1/report.html",
+  "run_folder": "20261206T113716Z-SessionRangeBreakH1",
+  "source_path": "~/cAlgo/Sources/Robots/SessionRangeBreakH1/SessionRangeBreakH1/SessionRangeBreakH1.cs",
+  "source_sha256": "97b85befb7264bf947dbf40804250b9a6207948be90a85ddfea2d9bcb82f482f",
+  "parameters": {
+    "RangeStartHour": 0,
+    "RangeEndHour": 7,
+    "TradeEndHour": 16,
+    "ExitHour": 20,
+    "AtrPeriod": 14,
+    "AtrStopMultiplier": 1.5,
+    "TargetR": 2,
+    "RiskPercent": 1,
+    "MaxSpreadPips": 2
+  },
+  "frozen_at_utc": "2026-12-06T11:38:20.232455Z"
+}

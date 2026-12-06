@@ -1,0 +1,12 @@
+# Copy to ~/cAlgo/Data/LabRunner/run.txt and bump `id` for each new run.
+# The plugin runs once per new id, then remembers it in state.txt.
+
+id=2026-12-06-channelbreakd1-oos
+robot=ChannelBreakD1
+symbol=EURUSD
+timeframe=Daily
+start=2015-01-01
+end=2025-12-31
+balance=10000
+spread=0.3
+commission=30

@@ -1,0 +1,14 @@
+{
+  "Chart": {
+    "Symbol": "EURUSD",
+    "Period": "d1"
+  },
+  "Parameters": {
+    "EntryPeriod": "20",
+    "ExitPeriod": "10",
+    "AtrPeriod": "14",
+    "AtrStopMultiplier": "2",
+    "RiskPercent": "1",
+    "MaxSpreadPips": "2"
+  }
+}

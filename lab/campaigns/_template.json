@@ -1,0 +1,28 @@
+{
+  "note": "TEMPLATE ONLY. Copy to campaigns/<strategy>-<idea>.json, replace the bot, screen year, grid and gates, and pre-register it before the first run. Do not run this file as-is: its grid is illustrative, and ChannelBreakD1 already has a frozen 2025 screen.",
+  "campaign": "template-do-not-run",
+  "bot": "ChannelBreakD1",
+  "symbol": "EURUSD",
+  "timeframe": "D1",
+  "balance": 10000,
+  "spread": 0.3,
+  "commission": 30,
+  "screen": {"start": "2025-01-01", "end": "2025-12-31"},
+  "oos": {"start": "2015-01-01", "end": "2024-12-31"},
+  "max_configs": 12,
+  "advance": 3,
+  "auto_advance": true,
+  "gates": {
+    "screen_pf": 1.0,
+    "oos_pf": 1.2,
+    "oos_max_dd_pct": 15.0,
+    "oos_top3_pct": 50.0,
+    "min_trades": 100,
+    "min_positive_years": 2
+  },
+  "grid": [
+    {"label": "base", "params": {}},
+    {"label": "entry30-exit15", "params": {"EntryPeriod": 30, "ExitPeriod": 15}},
+    {"label": "entry40-exit20", "params": {"EntryPeriod": 40, "ExitPeriod": 20}}
+  ]
+}

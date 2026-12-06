@@ -1,0 +1,20 @@
+{
+  "Chart": {
+    "Symbol": "EURUSD",
+    "Period": "h1"
+  },
+  "Parameters": {
+    "FastEmaPeriod": "20",
+    "SlowEmaPeriod": "50",
+    "AtrPeriod": "14",
+    "AtrStopMultiplier": "1.5",
+    "RewardRiskRatio": "2",
+    "RiskPercent": "1",
+    "MaxDailyLossPercent": "3",
+    "MaxSpreadPips": "2",
+    "DrawOnChart": "True",
+    "CaptureFrames": "True",
+    "CaptureEveryNBars": "6",
+    "CaptureFolder": ""
+  }
+}

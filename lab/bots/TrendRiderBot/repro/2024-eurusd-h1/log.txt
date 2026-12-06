@@ -1,0 +1,351 @@
+01/01/2024 00:00:00.000 | Info | CBot instance [TrendRiderBot, EURUSD, h1] started.
+01/01/2024 22:05:00.000 | Info | TrendRider started on EURUSD Hour | Risk/trade 1% | Max daily loss 3%
+01/01/2024 22:05:00.000 | Info | Frame capture ON -> ~/TrendRiderCaptures (every 6 bars)
+08/01/2024 15:00:00.000 | Trade | Executing Market Order to Buy 6000 EURUSD (SL: 16.9, TP: 33.8)
+08/01/2024 15:00:00.000 | Trade | → Executing Market Order to Buy 6000 EURUSD (SL: 16.9, TP: 33.8) SUCCEEDED, Position PID1
+08/01/2024 15:00:00.000 | Info | Buy opened | 6000 units | SL 16.9 pips | TP 33.8 pips
+09/01/2024 15:00:00.000 | Trade | Executing Market Order to Sell 6000 EURUSD (SL: 16.6, TP: 33.2)
+09/01/2024 15:00:00.000 | Trade | → Executing Market Order to Sell 6000 EURUSD (SL: 16.6, TP: 33.2) SUCCEEDED, Position PID2
+09/01/2024 15:00:00.000 | Info | Sell opened | 6000 units | SL 16.6 pips | TP 33.2 pips
+10/01/2024 17:00:00.000 | Trade | Executing Market Order to Buy 5000 EURUSD (SL: 19.4, TP: 38.8)
+10/01/2024 17:00:00.000 | Trade | → Executing Market Order to Buy 5000 EURUSD (SL: 19.4, TP: 38.8) SUCCEEDED, Position PID3
+10/01/2024 17:00:00.000 | Info | Buy opened | 5000 units | SL 19.4 pips | TP 38.8 pips
+12/01/2024 19:00:00.000 | Trade | Executing Market Order to Sell 4000 EURUSD (SL: 24.8, TP: 49.5)
+12/01/2024 19:00:00.000 | Trade | → Executing Market Order to Sell 4000 EURUSD (SL: 24.8, TP: 49.5) SUCCEEDED, Position PID4
+12/01/2024 19:00:00.000 | Info | Sell opened | 4000 units | SL 24.8 pips | TP 49.5 pips
+19/01/2024 19:00:00.000 | Trade | Executing Market Order to Buy 5000 EURUSD (SL: 18.3, TP: 36.6)
+19/01/2024 19:00:00.000 | Trade | → Executing Market Order to Buy 5000 EURUSD (SL: 18.3, TP: 36.6) SUCCEEDED, Position PID5
+19/01/2024 19:00:00.000 | Info | Buy opened | 5000 units | SL 18.3 pips | TP 36.6 pips
+23/01/2024 12:00:00.000 | Trade | Executing Market Order to Sell 6000 EURUSD (SL: 16.6, TP: 33.2)
+23/01/2024 12:00:00.000 | Trade | → Executing Market Order to Sell 6000 EURUSD (SL: 16.6, TP: 33.2) SUCCEEDED, Position PID6
+23/01/2024 12:00:00.000 | Info | Sell opened | 6000 units | SL 16.6 pips | TP 33.2 pips
+24/01/2024 14:00:00.000 | Trade | Executing Market Order to Buy 5000 EURUSD (SL: 19.7, TP: 39.5)
+24/01/2024 14:00:00.000 | Trade | → Executing Market Order to Buy 5000 EURUSD (SL: 19.7, TP: 39.5) SUCCEEDED, Position PID7
+24/01/2024 14:00:00.000 | Info | Buy opened | 5000 units | SL 19.7 pips | TP 39.5 pips
+25/01/2024 16:00:00.000 | Trade | Executing Market Order to Sell 5000 EURUSD (SL: 19.5, TP: 39)
+25/01/2024 16:00:00.000 | Trade | → Executing Market Order to Sell 5000 EURUSD (SL: 19.5, TP: 39) SUCCEEDED, Position PID8
+25/01/2024 16:00:00.000 | Info | Sell opened | 5000 units | SL 19.5 pips | TP 39.0 pips
+30/01/2024 23:00:00.000 | Trade | Executing Market Order to Buy 5000 EURUSD (SL: 19.7, TP: 39.5)
+30/01/2024 23:00:00.000 | Trade | → Executing Market Order to Buy 5000 EURUSD (SL: 19.7, TP: 39.5) SUCCEEDED, Position PID9
+30/01/2024 23:00:00.000 | Info | Buy opened | 5000 units | SL 19.7 pips | TP 39.5 pips
+31/01/2024 03:01:00.000 | Trade | Executing Market Order to Sell 5000 EURUSD (SL: 17.9, TP: 35.9)
+31/01/2024 03:01:00.000 | Trade | → Executing Market Order to Sell 5000 EURUSD (SL: 17.9, TP: 35.9) SUCCEEDED, Position PID10
+31/01/2024 03:01:00.000 | Info | Sell opened | 5000 units | SL 17.9 pips | TP 35.9 pips
+31/01/2024 15:00:00.000 | Trade | Executing Market Order to Buy 5000 EURUSD (SL: 21, TP: 42)
+31/01/2024 15:00:00.000 | Trade | → Executing Market Order to Buy 5000 EURUSD (SL: 21, TP: 42) SUCCEEDED, Position PID11
+31/01/2024 15:00:00.000 | Info | Buy opened | 5000 units | SL 21.0 pips | TP 42.0 pips
+31/01/2024 23:00:00.000 | Trade | Executing Market Order to Sell 3000 EURUSD (SL: 34, TP: 67.9)
+31/01/2024 23:00:00.000 | Trade | → Executing Market Order to Sell 3000 EURUSD (SL: 34, TP: 67.9) SUCCEEDED, Position PID12
+31/01/2024 23:00:00.000 | Info | Sell opened | 3000 units | SL 34.0 pips | TP 67.9 pips
+01/02/2024 19:00:00.000 | Trade | Executing Market Order to Buy 4000 EURUSD (SL: 25.1, TP: 50.1)
+01/02/2024 19:00:00.000 | Trade | → Executing Market Order to Buy 4000 EURUSD (SL: 25.1, TP: 50.1) SUCCEEDED, Position PID13
+01/02/2024 19:00:00.000 | Info | Buy opened | 4000 units | SL 25.1 pips | TP 50.1 pips
+02/02/2024 18:00:00.000 | Trade | Executing Market Order to Sell 3000 EURUSD (SL: 28.9, TP: 57.8)
+02/02/2024 18:00:00.000 | Trade | → Executing Market Order to Sell 3000 EURUSD (SL: 28.9, TP: 57.8) SUCCEEDED, Position PID14
+02/02/2024 18:00:00.000 | Info | Sell opened | 3000 units | SL 28.9 pips | TP 57.8 pips
+07/02/2024 15:00:00.000 | Trade | Executing Market Order to Buy 7000 EURUSD (SL: 14.4, TP: 28.7)
+07/02/2024 15:00:00.000 | Trade | → Executing Market Order to Buy 7000 EURUSD (SL: 14.4, TP: 28.7) SUCCEEDED, Position PID15
+07/02/2024 15:00:00.000 | Info | Buy opened | 7000 units | SL 14.4 pips | TP 28.7 pips
+07/02/2024 17:00:00.000 | Trade | Executing Market Order to Buy 5000 EURUSD (SL: 17.5, TP: 35)
+07/02/2024 17:00:00.000 | Trade | → Executing Market Order to Buy 5000 EURUSD (SL: 17.5, TP: 35) SUCCEEDED, Position PID16
+07/02/2024 17:00:00.000 | Info | Buy opened | 5000 units | SL 17.5 pips | TP 35.0 pips
+12/02/2024 17:00:00.000 | Trade | Executing Market Order to Sell 5000 EURUSD (SL: 17.4, TP: 34.8)
+12/02/2024 17:00:00.000 | Trade | → Executing Market Order to Sell 5000 EURUSD (SL: 17.4, TP: 34.8) SUCCEEDED, Position PID17
+12/02/2024 17:00:00.000 | Info | Sell opened | 5000 units | SL 17.4 pips | TP 34.8 pips
+15/02/2024 14:00:00.000 | Trade | Executing Market Order to Buy 7000 EURUSD (SL: 13.7, TP: 27.4)
+15/02/2024 14:00:00.000 | Trade | → Executing Market Order to Buy 7000 EURUSD (SL: 13.7, TP: 27.4) SUCCEEDED, Position PID18
+15/02/2024 14:00:00.000 | Info | Buy opened | 7000 units | SL 13.7 pips | TP 27.4 pips
+26/02/2024 05:00:00.000 | Trade | Executing Market Order to Sell 9000 EURUSD (SL: 10.4, TP: 20.8)
+26/02/2024 05:00:00.000 | Trade | → Executing Market Order to Sell 9000 EURUSD (SL: 10.4, TP: 20.8) SUCCEEDED, Position PID19
+26/02/2024 05:00:00.000 | Info | Sell opened | 9000 units | SL 10.4 pips | TP 20.8 pips
+28/02/2024 06:00:00.000 | Trade | Executing Market Order to Sell 10000 EURUSD (SL: 9.3, TP: 18.6)
+28/02/2024 06:00:00.000 | Trade | → Executing Market Order to Sell 10000 EURUSD (SL: 9.3, TP: 18.6) SUCCEEDED, Position PID20
+28/02/2024 06:00:00.000 | Info | Sell opened | 10000 units | SL 9.3 pips | TP 18.6 pips
+29/02/2024 15:00:00.000 | Trade | Executing Market Order to Buy 5000 EURUSD (SL: 17.8, TP: 35.5)
+29/02/2024 15:00:00.000 | Trade | → Executing Market Order to Buy 5000 EURUSD (SL: 17.8, TP: 35.5) SUCCEEDED, Position PID21
+29/02/2024 15:00:00.000 | Info | Buy opened | 5000 units | SL 17.8 pips | TP 35.5 pips
+29/02/2024 16:01:00.000 | Trade | Executing Market Order to Sell 4000 EURUSD (SL: 20.4, TP: 40.7)
+29/02/2024 16:01:00.000 | Trade | → Executing Market Order to Sell 4000 EURUSD (SL: 20.4, TP: 40.7) SUCCEEDED, Position PID22
+29/02/2024 16:01:00.000 | Info | Sell opened | 4000 units | SL 20.4 pips | TP 40.7 pips
+12/03/2024 14:00:00.000 | Trade | Executing Market Order to Sell 6000 EURUSD (SL: 14.6, TP: 29.2)
+12/03/2024 14:00:00.000 | Trade | → Executing Market Order to Sell 6000 EURUSD (SL: 14.6, TP: 29.2) SUCCEEDED, Position PID23
+12/03/2024 14:00:00.000 | Info | Sell opened | 6000 units | SL 14.6 pips | TP 29.2 pips
+13/03/2024 12:00:00.000 | Trade | Executing Market Order to Buy 9000 EURUSD (SL: 10, TP: 20.1)
+13/03/2024 12:00:00.000 | Trade | → Executing Market Order to Buy 9000 EURUSD (SL: 10, TP: 20.1) SUCCEEDED, Position PID24
+13/03/2024 12:00:00.000 | Info | Buy opened | 9000 units | SL 10.0 pips | TP 20.1 pips
+14/03/2024 15:00:00.000 | Trade | Executing Market Order to Sell 6000 EURUSD (SL: 14.3, TP: 28.7)
+14/03/2024 15:00:00.000 | Trade | → Executing Market Order to Sell 6000 EURUSD (SL: 14.3, TP: 28.7) SUCCEEDED, Position PID25
+14/03/2024 15:00:00.000 | Info | Sell opened | 6000 units | SL 14.3 pips | TP 28.7 pips
+20/03/2024 21:05:00.000 | Trade | Executing Market Order to Buy 5000 EURUSD (SL: 19.2, TP: 38.4)
+20/03/2024 21:05:00.000 | Trade | → Executing Market Order to Buy 5000 EURUSD (SL: 19.2, TP: 38.4) SUCCEEDED, Position PID26
+20/03/2024 21:05:00.000 | Info | Buy opened | 5000 units | SL 19.2 pips | TP 38.4 pips
+21/03/2024 20:00:00.000 | Trade | Executing Market Order to Sell 3000 EURUSD (SL: 24.3, TP: 48.7)
+21/03/2024 20:00:00.000 | Trade | → Executing Market Order to Sell 3000 EURUSD (SL: 24.3, TP: 48.7) SUCCEEDED, Position PID27
+21/03/2024 20:00:00.000 | Info | Sell opened | 3000 units | SL 24.3 pips | TP 48.7 pips
+26/03/2024 07:00:00.000 | Trade | Executing Market Order to Buy 12000 EURUSD (SL: 7.7, TP: 15.4)
+26/03/2024 07:00:00.000 | Trade | → Executing Market Order to Buy 12000 EURUSD (SL: 7.7, TP: 15.4) SUCCEEDED, Position PID28
+26/03/2024 07:00:00.000 | Info | Buy opened | 12000 units | SL 7.7 pips | TP 15.4 pips
+26/03/2024 21:05:00.000 | Trade | Executing Market Order to Sell 6000 EURUSD (SL: 15.6, TP: 31.3)
+26/03/2024 21:05:00.000 | Trade | → Executing Market Order to Sell 6000 EURUSD (SL: 15.6, TP: 31.3) SUCCEEDED, Position PID29
+26/03/2024 21:05:00.000 | Info | Sell opened | 6000 units | SL 15.6 pips | TP 31.3 pips
+03/04/2024 04:00:00.000 | Trade | Executing Market Order to Buy 9000 EURUSD (SL: 9.8, TP: 19.6)
+03/04/2024 04:00:00.000 | Trade | → Executing Market Order to Buy 9000 EURUSD (SL: 9.8, TP: 19.6) SUCCEEDED, Position PID30
+03/04/2024 04:00:00.000 | Info | Buy opened | 9000 units | SL 9.8 pips | TP 19.6 pips
+10/04/2024 13:00:00.000 | Trade | Executing Market Order to Sell 5000 EURUSD (SL: 17.4, TP: 34.8)
+10/04/2024 13:00:00.000 | Trade | → Executing Market Order to Sell 5000 EURUSD (SL: 17.4, TP: 34.8) SUCCEEDED, Position PID31
+10/04/2024 13:00:00.000 | Info | Sell opened | 5000 units | SL 17.4 pips | TP 34.8 pips
+17/04/2024 18:00:00.000 | Trade | Executing Market Order to Buy 4000 EURUSD (SL: 24, TP: 48.1)
+17/04/2024 18:00:00.000 | Trade | → Executing Market Order to Buy 4000 EURUSD (SL: 24, TP: 48.1) SUCCEEDED, Position PID32
+17/04/2024 18:00:00.000 | Info | Buy opened | 4000 units | SL 24.0 pips | TP 48.1 pips
+19/04/2024 01:00:00.000 | Trade | Executing Market Order to Sell 6000 EURUSD (SL: 14.2, TP: 28.5)
+19/04/2024 01:00:00.000 | Trade | → Executing Market Order to Sell 6000 EURUSD (SL: 14.2, TP: 28.5) SUCCEEDED, Position PID33
+19/04/2024 01:00:00.000 | Info | Sell opened | 6000 units | SL 14.2 pips | TP 28.5 pips
+19/04/2024 15:00:00.000 | Trade | Executing Market Order to Buy 3000 EURUSD (SL: 24.7, TP: 49.5)
+19/04/2024 15:00:00.000 | Trade | → Executing Market Order to Buy 3000 EURUSD (SL: 24.7, TP: 49.5) SUCCEEDED, Position PID34
+19/04/2024 15:00:00.000 | Info | Buy opened | 3000 units | SL 24.7 pips | TP 49.5 pips
+22/04/2024 14:00:00.000 | Trade | Executing Market Order to Sell 5000 EURUSD (SL: 17, TP: 34)
+22/04/2024 14:00:00.000 | Trade | → Executing Market Order to Sell 5000 EURUSD (SL: 17, TP: 34) SUCCEEDED, Position PID35
+22/04/2024 14:00:00.000 | Info | Sell opened | 5000 units | SL 17.0 pips | TP 34.0 pips
+23/04/2024 01:00:00.000 | Trade | Executing Market Order to Buy 7000 EURUSD (SL: 13.1, TP: 26.1)
+23/04/2024 01:00:00.000 | Trade | → Executing Market Order to Buy 7000 EURUSD (SL: 13.1, TP: 26.1) SUCCEEDED, Position PID36
+23/04/2024 01:00:00.000 | Info | Buy opened | 7000 units | SL 13.1 pips | TP 26.1 pips
+23/04/2024 07:01:00.000 | Trade | Executing Market Order to Sell 9000 EURUSD (SL: 9.3, TP: 18.6)
+23/04/2024 07:01:00.000 | Trade | → Executing Market Order to Sell 9000 EURUSD (SL: 9.3, TP: 18.6) SUCCEEDED, Position PID37
+23/04/2024 07:01:00.000 | Info | Sell opened | 9000 units | SL 9.3 pips | TP 18.6 pips
+23/04/2024 08:00:00.000 | Trade | Executing Market Order to Buy 6000 EURUSD (SL: 13.7, TP: 27.5)
+23/04/2024 08:00:00.000 | Trade | → Executing Market Order to Buy 6000 EURUSD (SL: 13.7, TP: 27.5) SUCCEEDED, Position PID38
+23/04/2024 08:00:00.000 | Info | Buy opened | 6000 units | SL 13.7 pips | TP 27.5 pips
+23/04/2024 10:00:00.000 | Info | Daily loss limit hit (3.08%). Closing positions and halting for the day.
+26/04/2024 20:00:00.000 | Trade | Executing Market Order to Sell 3000 EURUSD (SL: 24.7, TP: 49.5)
+26/04/2024 20:00:00.000 | Trade | → Executing Market Order to Sell 3000 EURUSD (SL: 24.7, TP: 49.5) SUCCEEDED, Position PID39
+26/04/2024 20:00:00.000 | Info | Sell opened | 3000 units | SL 24.7 pips | TP 49.5 pips
+29/04/2024 05:00:00.000 | Trade | Executing Market Order to Buy 6000 EURUSD (SL: 14.2, TP: 28.5)
+29/04/2024 05:00:00.000 | Trade | → Executing Market Order to Buy 6000 EURUSD (SL: 14.2, TP: 28.5) SUCCEEDED, Position PID40
+29/04/2024 05:00:00.000 | Info | Buy opened | 6000 units | SL 14.2 pips | TP 28.5 pips
+30/04/2024 06:00:00.000 | Trade | Executing Market Order to Sell 8000 EURUSD (SL: 10.5, TP: 21.1)
+30/04/2024 06:00:00.000 | Trade | → Executing Market Order to Sell 8000 EURUSD (SL: 10.5, TP: 21.1) SUCCEEDED, Position PID41
+30/04/2024 06:00:00.000 | Info | Sell opened | 8000 units | SL 10.5 pips | TP 21.1 pips
+30/04/2024 11:01:00.000 | Trade | Executing Market Order to Buy 6000 EURUSD (SL: 14.6, TP: 29.1)
+30/04/2024 11:01:00.000 | Trade | → Executing Market Order to Buy 6000 EURUSD (SL: 14.6, TP: 29.1) SUCCEEDED, Position PID42
+30/04/2024 11:01:00.000 | Info | Buy opened | 6000 units | SL 14.6 pips | TP 29.1 pips
+30/04/2024 13:00:00.000 | Info | Daily loss limit hit (3.57%). Closing positions and halting for the day.
+02/05/2024 00:00:00.000 | Trade | Executing Market Order to Buy 3000 EURUSD (SL: 26.1, TP: 52.2)
+02/05/2024 00:00:00.000 | Trade | → Executing Market Order to Buy 3000 EURUSD (SL: 26.1, TP: 52.2) SUCCEEDED, Position PID43
+02/05/2024 00:00:00.000 | Info | Buy opened | 3000 units | SL 26.1 pips | TP 52.2 pips
+08/05/2024 01:00:00.000 | Trade | Executing Market Order to Sell 6000 EURUSD (SL: 13.1, TP: 26.1)
+08/05/2024 01:00:00.000 | Trade | → Executing Market Order to Sell 6000 EURUSD (SL: 13.1, TP: 26.1) SUCCEEDED, Position PID44
+08/05/2024 01:00:00.000 | Info | Sell opened | 6000 units | SL 13.1 pips | TP 26.1 pips
+09/05/2024 17:00:00.000 | Trade | Executing Market Order to Buy 4000 EURUSD (SL: 16.9, TP: 33.8)
+09/05/2024 17:00:00.000 | Trade | → Executing Market Order to Buy 4000 EURUSD (SL: 16.9, TP: 33.8) SUCCEEDED, Position PID45
+09/05/2024 17:00:00.000 | Info | Buy opened | 4000 units | SL 16.9 pips | TP 33.8 pips
+21/05/2024 01:00:00.000 | Trade | Executing Market Order to Sell 9000 EURUSD (SL: 9.4, TP: 18.9)
+21/05/2024 01:00:00.000 | Trade | → Executing Market Order to Sell 9000 EURUSD (SL: 9.4, TP: 18.9) SUCCEEDED, Position PID46
+21/05/2024 01:00:00.000 | Info | Sell opened | 9000 units | SL 9.4 pips | TP 18.9 pips
+21/05/2024 12:00:00.000 | Trade | Executing Market Order to Buy 9000 EURUSD (SL: 8.6, TP: 17.3)
+21/05/2024 12:00:00.000 | Trade | → Executing Market Order to Buy 9000 EURUSD (SL: 8.6, TP: 17.3) SUCCEEDED, Position PID47
+21/05/2024 12:00:00.000 | Info | Buy opened | 9000 units | SL 8.6 pips | TP 17.3 pips
+21/05/2024 13:01:00.000 | Trade | Executing Market Order to Sell 8000 EURUSD (SL: 10, TP: 20.1)
+21/05/2024 13:01:00.000 | Trade | → Executing Market Order to Sell 8000 EURUSD (SL: 10, TP: 20.1) SUCCEEDED, Position PID48
+21/05/2024 13:01:00.000 | Info | Sell opened | 8000 units | SL 10.0 pips | TP 20.1 pips
+21/05/2024 14:00:00.000 | Info | Daily loss limit hit (3.09%). Closing positions and halting for the day.
+24/05/2024 17:00:00.000 | Trade | Executing Market Order to Buy 5000 EURUSD (SL: 14.3, TP: 28.6)
+24/05/2024 17:00:00.000 | Trade | → Executing Market Order to Buy 5000 EURUSD (SL: 14.3, TP: 28.6) SUCCEEDED, Position PID49
+24/05/2024 17:00:00.000 | Info | Buy opened | 5000 units | SL 14.3 pips | TP 28.6 pips
+29/05/2024 05:00:00.000 | Trade | Executing Market Order to Sell 8000 EURUSD (SL: 9.9, TP: 19.8)
+29/05/2024 05:00:00.000 | Trade | → Executing Market Order to Sell 8000 EURUSD (SL: 9.9, TP: 19.8) SUCCEEDED, Position PID50
+29/05/2024 05:00:00.000 | Info | Sell opened | 8000 units | SL 9.9 pips | TP 19.8 pips
+31/05/2024 11:00:00.000 | Trade | Executing Market Order to Buy 6000 EURUSD (SL: 12, TP: 24)
+31/05/2024 11:00:00.000 | Trade | → Executing Market Order to Buy 6000 EURUSD (SL: 12, TP: 24) SUCCEEDED, Position PID51
+31/05/2024 11:00:00.000 | Info | Buy opened | 6000 units | SL 12.0 pips | TP 24.0 pips
+05/06/2024 18:00:00.000 | Trade | Executing Market Order to Sell 5000 EURUSD (SL: 15, TP: 30.1)
+05/06/2024 18:00:00.000 | Trade | → Executing Market Order to Sell 5000 EURUSD (SL: 15, TP: 30.1) SUCCEEDED, Position PID52
+05/06/2024 18:00:00.000 | Info | Sell opened | 5000 units | SL 15.0 pips | TP 30.1 pips
+06/06/2024 01:00:00.000 | Trade | Executing Market Order to Buy 5000 EURUSD (SL: 14.4, TP: 28.7)
+06/06/2024 01:00:00.000 | Trade | → Executing Market Order to Buy 5000 EURUSD (SL: 14.4, TP: 28.7) SUCCEEDED, Position PID53
+06/06/2024 01:00:00.000 | Info | Buy opened | 5000 units | SL 14.4 pips | TP 28.7 pips
+07/06/2024 14:00:00.000 | Trade | Executing Market Order to Sell 4000 EURUSD (SL: 19.5, TP: 39)
+07/06/2024 14:00:00.000 | Trade | → Executing Market Order to Sell 4000 EURUSD (SL: 19.5, TP: 39) SUCCEEDED, Position PID54
+07/06/2024 14:00:00.000 | Info | Sell opened | 4000 units | SL 19.5 pips | TP 39.0 pips
+12/06/2024 15:00:00.000 | Trade | Executing Market Order to Buy 3000 EURUSD (SL: 21.8, TP: 43.6)
+12/06/2024 15:00:00.000 | Trade | → Executing Market Order to Buy 3000 EURUSD (SL: 21.8, TP: 43.6) SUCCEEDED, Position PID55
+12/06/2024 15:00:00.000 | Info | Buy opened | 3000 units | SL 21.8 pips | TP 43.6 pips
+13/06/2024 18:00:00.000 | Trade | Executing Market Order to Sell 3000 EURUSD (SL: 23.2, TP: 46.4)
+13/06/2024 18:00:00.000 | Trade | → Executing Market Order to Sell 3000 EURUSD (SL: 23.2, TP: 46.4) SUCCEEDED, Position PID56
+13/06/2024 18:00:00.000 | Info | Sell opened | 3000 units | SL 23.2 pips | TP 46.4 pips
+18/06/2024 07:00:00.000 | Trade | Executing Market Order to Buy 8000 EURUSD (SL: 9.6, TP: 19.2)
+18/06/2024 07:00:00.000 | Trade | → Executing Market Order to Buy 8000 EURUSD (SL: 9.6, TP: 19.2) SUCCEEDED, Position PID57
+18/06/2024 07:00:00.000 | Info | Buy opened | 8000 units | SL 9.6 pips | TP 19.2 pips
+18/06/2024 08:00:00.000 | Trade | Executing Market Order to Sell 8000 EURUSD (SL: 10.5, TP: 21)
+18/06/2024 08:00:00.000 | Trade | → Executing Market Order to Sell 8000 EURUSD (SL: 10.5, TP: 21) SUCCEEDED, Position PID58
+18/06/2024 08:00:00.000 | Info | Sell opened | 8000 units | SL 10.5 pips | TP 21.0 pips
+18/06/2024 14:00:00.000 | Trade | Executing Market Order to Buy 5000 EURUSD (SL: 14.5, TP: 29.1)
+18/06/2024 14:00:00.000 | Trade | → Executing Market Order to Buy 5000 EURUSD (SL: 14.5, TP: 29.1) SUCCEEDED, Position PID59
+18/06/2024 14:00:00.000 | Info | Buy opened | 5000 units | SL 14.5 pips | TP 29.1 pips
+18/06/2024 18:00:00.000 | Info | Daily loss limit hit (3.01%). Closing positions and halting for the day.
+20/06/2024 10:00:00.000 | Trade | Executing Market Order to Sell 8000 EURUSD (SL: 9.3, TP: 18.7)
+20/06/2024 10:00:00.000 | Trade | → Executing Market Order to Sell 8000 EURUSD (SL: 9.3, TP: 18.7) SUCCEEDED, Position PID60
+20/06/2024 10:00:00.000 | Info | Sell opened | 8000 units | SL 9.3 pips | TP 18.7 pips
+24/06/2024 13:00:00.000 | Trade | Executing Market Order to Buy 6000 EURUSD (SL: 13, TP: 26.1)
+24/06/2024 13:00:00.000 | Trade | → Executing Market Order to Buy 6000 EURUSD (SL: 13, TP: 26.1) SUCCEEDED, Position PID61
+24/06/2024 13:00:00.000 | Info | Buy opened | 6000 units | SL 13.0 pips | TP 26.1 pips
+25/06/2024 17:00:00.000 | Trade | Executing Market Order to Sell 5000 EURUSD (SL: 14.5, TP: 29)
+25/06/2024 17:00:00.000 | Trade | → Executing Market Order to Sell 5000 EURUSD (SL: 14.5, TP: 29) SUCCEEDED, Position PID62
+25/06/2024 17:00:00.000 | Info | Sell opened | 5000 units | SL 14.5 pips | TP 29.0 pips
+27/06/2024 17:00:00.000 | Trade | Executing Market Order to Buy 5000 EURUSD (SL: 16.9, TP: 33.8)
+27/06/2024 17:00:00.000 | Trade | → Executing Market Order to Buy 5000 EURUSD (SL: 16.9, TP: 33.8) SUCCEEDED, Position PID63
+27/06/2024 17:00:00.000 | Info | Buy opened | 5000 units | SL 16.9 pips | TP 33.8 pips
+28/06/2024 04:00:00.000 | Trade | Executing Market Order to Sell 7000 EURUSD (SL: 11.6, TP: 23.2)
+28/06/2024 04:00:00.000 | Trade | → Executing Market Order to Sell 7000 EURUSD (SL: 11.6, TP: 23.2) SUCCEEDED, Position PID64
+28/06/2024 04:00:00.000 | Info | Sell opened | 7000 units | SL 11.6 pips | TP 23.2 pips
+28/06/2024 11:01:00.000 | Trade | Executing Market Order to Buy 6000 EURUSD (SL: 12.3, TP: 24.7)
+28/06/2024 11:01:00.000 | Trade | → Executing Market Order to Buy 6000 EURUSD (SL: 12.3, TP: 24.7) SUCCEEDED, Position PID65
+28/06/2024 11:01:00.000 | Info | Buy opened | 6000 units | SL 12.3 pips | TP 24.7 pips
+28/06/2024 12:00:00.000 | Info | Daily loss limit hit (3.16%). Closing positions and halting for the day.
+09/07/2024 16:00:00.000 | Trade | Executing Market Order to Sell 6000 EURUSD (SL: 13.4, TP: 26.7)
+09/07/2024 16:00:00.000 | Trade | → Executing Market Order to Sell 6000 EURUSD (SL: 13.4, TP: 26.7) SUCCEEDED, Position PID66
+09/07/2024 16:00:00.000 | Info | Sell opened | 6000 units | SL 13.4 pips | TP 26.7 pips
+10/07/2024 15:00:00.000 | Trade | Executing Market Order to Buy 7000 EURUSD (SL: 10.7, TP: 21.4)
+10/07/2024 15:00:00.000 | Trade | → Executing Market Order to Buy 7000 EURUSD (SL: 10.7, TP: 21.4) SUCCEEDED, Position PID67
+10/07/2024 15:00:00.000 | Info | Buy opened | 7000 units | SL 10.7 pips | TP 21.4 pips
+18/07/2024 21:05:00.000 | Trade | Executing Market Order to Sell 5000 EURUSD (SL: 14.6, TP: 29.1)
+18/07/2024 21:05:00.000 | Trade | → Executing Market Order to Sell 5000 EURUSD (SL: 14.6, TP: 29.1) SUCCEEDED, Position PID68
+18/07/2024 21:05:00.000 | Info | Sell opened | 5000 units | SL 14.6 pips | TP 29.1 pips
+26/07/2024 06:00:00.000 | Trade | Executing Market Order to Buy 9000 EURUSD (SL: 8.8, TP: 17.7)
+26/07/2024 06:00:00.000 | Trade | → Executing Market Order to Buy 9000 EURUSD (SL: 8.8, TP: 17.7) SUCCEEDED, Position PID69
+26/07/2024 06:00:00.000 | Info | Buy opened | 9000 units | SL 8.8 pips | TP 17.7 pips
+26/07/2024 08:00:00.000 | Trade | Executing Market Order to Sell 10000 EURUSD (SL: 8.2, TP: 16.5)
+26/07/2024 08:00:00.000 | Trade | → Executing Market Order to Sell 10000 EURUSD (SL: 8.2, TP: 16.5) SUCCEEDED, Position PID70
+26/07/2024 08:00:00.000 | Info | Sell opened | 10000 units | SL 8.2 pips | TP 16.5 pips
+29/07/2024 10:00:00.000 | Trade | Executing Market Order to Sell 6000 EURUSD (SL: 12.1, TP: 24.2)
+29/07/2024 10:00:00.000 | Trade | → Executing Market Order to Sell 6000 EURUSD (SL: 12.1, TP: 24.2) SUCCEEDED, Position PID71
+29/07/2024 10:00:00.000 | Info | Sell opened | 6000 units | SL 12.1 pips | TP 24.2 pips
+01/08/2024 05:00:00.000 | Trade | Executing Market Order to Buy 5000 EURUSD (SL: 15.4, TP: 30.8)
+01/08/2024 05:00:00.000 | Trade | → Executing Market Order to Buy 5000 EURUSD (SL: 15.4, TP: 30.8) SUCCEEDED, Position PID72
+01/08/2024 05:00:00.000 | Info | Buy opened | 5000 units | SL 15.4 pips | TP 30.8 pips
+01/08/2024 07:00:00.000 | Trade | Executing Market Order to Sell 5000 EURUSD (SL: 14.7, TP: 29.5)
+01/08/2024 07:00:00.000 | Trade | → Executing Market Order to Sell 5000 EURUSD (SL: 14.7, TP: 29.5) SUCCEEDED, Position PID73
+01/08/2024 07:00:00.000 | Info | Sell opened | 5000 units | SL 14.7 pips | TP 29.5 pips
+02/08/2024 13:00:00.000 | Trade | Executing Market Order to Buy 3000 EURUSD (SL: 21.2, TP: 42.3)
+02/08/2024 13:00:00.000 | Trade | → Executing Market Order to Buy 3000 EURUSD (SL: 21.2, TP: 42.3) SUCCEEDED, Position PID74
+02/08/2024 13:00:00.000 | Info | Buy opened | 3000 units | SL 21.2 pips | TP 42.3 pips
+08/08/2024 14:00:00.000 | Trade | Executing Market Order to Sell 4000 EURUSD (SL: 18.2, TP: 36.4)
+08/08/2024 14:00:00.000 | Trade | → Executing Market Order to Sell 4000 EURUSD (SL: 18.2, TP: 36.4) SUCCEEDED, Position PID75
+08/08/2024 14:00:00.000 | Info | Sell opened | 4000 units | SL 18.2 pips | TP 36.4 pips
+12/08/2024 11:00:00.000 | Trade | Executing Market Order to Buy 8000 EURUSD (SL: 10.2, TP: 20.4)
+12/08/2024 11:00:00.000 | Trade | → Executing Market Order to Buy 8000 EURUSD (SL: 10.2, TP: 20.4) SUCCEEDED, Position PID76
+12/08/2024 11:00:00.000 | Info | Buy opened | 8000 units | SL 10.2 pips | TP 20.4 pips
+15/08/2024 21:05:00.000 | Trade | Executing Market Order to Sell 4000 EURUSD (SL: 19.7, TP: 39.5)
+15/08/2024 21:05:00.000 | Trade | → Executing Market Order to Sell 4000 EURUSD (SL: 19.7, TP: 39.5) SUCCEEDED, Position PID77
+15/08/2024 21:05:00.000 | Info | Sell opened | 4000 units | SL 19.7 pips | TP 39.5 pips
+16/08/2024 14:00:00.000 | Trade | Executing Market Order to Buy 7000 EURUSD (SL: 11.5, TP: 23)
+16/08/2024 14:00:00.000 | Trade | → Executing Market Order to Buy 7000 EURUSD (SL: 11.5, TP: 23) SUCCEEDED, Position PID78
+16/08/2024 14:00:00.000 | Info | Buy opened | 7000 units | SL 11.5 pips | TP 23.0 pips
+23/08/2024 14:00:00.000 | Trade | Executing Market Order to Sell 6000 EURUSD (SL: 13.3, TP: 26.7)
+23/08/2024 14:00:00.000 | Trade | → Executing Market Order to Sell 6000 EURUSD (SL: 13.3, TP: 26.7) SUCCEEDED, Position PID79
+23/08/2024 14:00:00.000 | Info | Sell opened | 6000 units | SL 13.3 pips | TP 26.7 pips
+23/08/2024 15:00:00.000 | Trade | Executing Market Order to Buy 4000 EURUSD (SL: 19.8, TP: 39.6)
+23/08/2024 15:00:00.000 | Trade | → Executing Market Order to Buy 4000 EURUSD (SL: 19.8, TP: 39.6) SUCCEEDED, Position PID80
+23/08/2024 15:00:00.000 | Info | Buy opened | 4000 units | SL 19.8 pips | TP 39.6 pips
+28/08/2024 09:00:00.000 | Trade | Executing Market Order to Sell 5000 EURUSD (SL: 14.4, TP: 28.8)
+28/08/2024 09:00:00.000 | Trade | → Executing Market Order to Sell 5000 EURUSD (SL: 14.4, TP: 28.8) SUCCEEDED, Position PID81
+28/08/2024 09:00:00.000 | Info | Sell opened | 5000 units | SL 14.4 pips | TP 28.8 pips
+04/09/2024 16:00:00.000 | Trade | Executing Market Order to Buy 4000 EURUSD (SL: 16.8, TP: 33.7)
+04/09/2024 16:00:00.000 | Trade | → Executing Market Order to Buy 4000 EURUSD (SL: 16.8, TP: 33.7) SUCCEEDED, Position PID82
+04/09/2024 16:00:00.000 | Info | Buy opened | 4000 units | SL 16.8 pips | TP 33.7 pips
+09/09/2024 02:00:00.000 | Trade | Executing Market Order to Sell 2000 EURUSD (SL: 34.5, TP: 69.1)
+09/09/2024 02:00:00.000 | Trade | → Executing Market Order to Sell 2000 EURUSD (SL: 34.5, TP: 69.1) SUCCEEDED, Position PID83
+09/09/2024 02:00:00.000 | Info | Sell opened | 2000 units | SL 34.5 pips | TP 69.1 pips
+12/09/2024 19:00:00.000 | Trade | Executing Market Order to Buy 4000 EURUSD (SL: 19.5, TP: 39)
+12/09/2024 19:00:00.000 | Trade | → Executing Market Order to Buy 4000 EURUSD (SL: 19.5, TP: 39) SUCCEEDED, Position PID84
+12/09/2024 19:00:00.000 | Info | Buy opened | 4000 units | SL 19.5 pips | TP 39.0 pips
+19/09/2024 01:00:00.000 | Trade | Executing Market Order to Sell 2000 EURUSD (SL: 31.8, TP: 63.6)
+19/09/2024 01:00:00.000 | Trade | → Executing Market Order to Sell 2000 EURUSD (SL: 31.8, TP: 63.6) SUCCEEDED, Position PID85
+19/09/2024 01:00:00.000 | Info | Sell opened | 2000 units | SL 31.8 pips | TP 63.6 pips
+19/09/2024 07:00:00.000 | Trade | Executing Market Order to Buy 2000 EURUSD (SL: 32.5, TP: 64.9)
+19/09/2024 07:00:00.000 | Trade | → Executing Market Order to Buy 2000 EURUSD (SL: 32.5, TP: 64.9) SUCCEEDED, Position PID86
+19/09/2024 07:00:00.000 | Info | Buy opened | 2000 units | SL 32.5 pips | TP 64.9 pips
+23/09/2024 09:01:00.000 | Trade | Executing Market Order to Sell 5000 EURUSD (SL: 15.9, TP: 31.9)
+23/09/2024 09:01:00.000 | Trade | → Executing Market Order to Sell 5000 EURUSD (SL: 15.9, TP: 31.9) SUCCEEDED, Position PID87
+23/09/2024 09:01:00.000 | Info | Sell opened | 5000 units | SL 15.9 pips | TP 31.9 pips
+24/09/2024 17:00:00.000 | Trade | Executing Market Order to Buy 4000 EURUSD (SL: 20.3, TP: 40.6)
+24/09/2024 17:00:00.000 | Trade | → Executing Market Order to Buy 4000 EURUSD (SL: 20.3, TP: 40.6) SUCCEEDED, Position PID88
+24/09/2024 17:00:00.000 | Info | Buy opened | 4000 units | SL 20.3 pips | TP 40.6 pips
+25/09/2024 23:00:00.000 | Trade | Executing Market Order to Sell 4000 EURUSD (SL: 20.3, TP: 40.6)
+25/09/2024 23:00:00.000 | Trade | → Executing Market Order to Sell 4000 EURUSD (SL: 20.3, TP: 40.6) SUCCEEDED, Position PID89
+25/09/2024 23:00:00.000 | Info | Sell opened | 4000 units | SL 20.3 pips | TP 40.6 pips
+26/09/2024 17:00:00.000 | Trade | Executing Market Order to Buy 3000 EURUSD (SL: 27.9, TP: 55.7)
+26/09/2024 17:00:00.000 | Trade | → Executing Market Order to Buy 3000 EURUSD (SL: 27.9, TP: 55.7) SUCCEEDED, Position PID90
+26/09/2024 17:00:00.000 | Info | Buy opened | 3000 units | SL 27.9 pips | TP 55.7 pips
+30/09/2024 19:00:00.000 | Trade | Executing Market Order to Sell 2000 EURUSD (SL: 29.5, TP: 58.9)
+30/09/2024 19:00:00.000 | Trade | → Executing Market Order to Sell 2000 EURUSD (SL: 29.5, TP: 58.9) SUCCEEDED, Position PID91
+30/09/2024 19:00:00.000 | Info | Sell opened | 2000 units | SL 29.5 pips | TP 58.9 pips
+20/10/2024 23:00:00.000 | Trade | Executing Market Order to Buy 5000 EURUSD (SL: 14, TP: 28)
+20/10/2024 23:00:00.000 | Trade | → Executing Market Order to Buy 5000 EURUSD (SL: 14, TP: 28) SUCCEEDED, Position PID92
+20/10/2024 23:00:00.000 | Info | Buy opened | 5000 units | SL 14.0 pips | TP 28.0 pips
+21/10/2024 11:00:00.000 | Trade | Executing Market Order to Sell 8000 EURUSD (SL: 10.4, TP: 20.7)
+21/10/2024 11:00:00.000 | Trade | → Executing Market Order to Sell 8000 EURUSD (SL: 10.4, TP: 20.7) SUCCEEDED, Position PID93
+21/10/2024 11:00:00.000 | Info | Sell opened | 8000 units | SL 10.4 pips | TP 20.7 pips
+24/10/2024 19:00:00.000 | Trade | Executing Market Order to Buy 4000 EURUSD (SL: 18.1, TP: 36.1)
+24/10/2024 19:00:00.000 | Trade | → Executing Market Order to Buy 4000 EURUSD (SL: 18.1, TP: 36.1) SUCCEEDED, Position PID94
+24/10/2024 19:00:00.000 | Info | Buy opened | 4000 units | SL 18.1 pips | TP 36.1 pips
+27/10/2024 23:00:00.000 | Trade | Executing Market Order to Sell 5000 EURUSD (SL: 14.7, TP: 29.4)
+27/10/2024 23:00:00.000 | Trade | → Executing Market Order to Sell 5000 EURUSD (SL: 14.7, TP: 29.4) SUCCEEDED, Position PID95
+27/10/2024 23:00:00.000 | Info | Sell opened | 5000 units | SL 14.7 pips | TP 29.4 pips
+28/10/2024 14:00:00.000 | Trade | Executing Market Order to Buy 5000 EURUSD (SL: 14.1, TP: 28.3)
+28/10/2024 14:00:00.000 | Trade | → Executing Market Order to Buy 5000 EURUSD (SL: 14.1, TP: 28.3) SUCCEEDED, Position PID96
+28/10/2024 14:00:00.000 | Info | Buy opened | 5000 units | SL 14.1 pips | TP 28.3 pips
+29/10/2024 13:00:00.000 | Trade | Executing Market Order to Sell 5000 EURUSD (SL: 14.6, TP: 29.1)
+29/10/2024 13:00:00.000 | Trade | → Executing Market Order to Sell 5000 EURUSD (SL: 14.6, TP: 29.1) SUCCEEDED, Position PID97
+29/10/2024 13:00:00.000 | Info | Sell opened | 5000 units | SL 14.6 pips | TP 29.1 pips
+29/10/2024 23:00:00.000 | Trade | Executing Market Order to Buy 3000 EURUSD (SL: 20.1, TP: 40.3)
+29/10/2024 23:00:00.000 | Trade | → Executing Market Order to Buy 3000 EURUSD (SL: 20.1, TP: 40.3) SUCCEEDED, Position PID98
+29/10/2024 23:00:00.000 | Info | Buy opened | 3000 units | SL 20.1 pips | TP 40.3 pips
+03/11/2024 22:01:00.000 | Trade | Executing Market Order to Sell 3000 EURUSD (SL: 21.6, TP: 43.3)
+03/11/2024 22:01:00.000 | Trade | → Executing Market Order to Sell 3000 EURUSD (SL: 21.6, TP: 43.3) SUCCEEDED, Position PID99
+03/11/2024 22:01:00.000 | Info | Sell opened | 3000 units | SL 21.6 pips | TP 43.3 pips
+06/11/2024 03:00:00.000 | Trade | Executing Market Order to Sell 2000 EURUSD (SL: 37.9, TP: 75.7)
+06/11/2024 03:00:00.000 | Trade | → Executing Market Order to Sell 2000 EURUSD (SL: 37.9, TP: 75.7) SUCCEEDED, Position PID100
+06/11/2024 03:00:00.000 | Info | Sell opened | 2000 units | SL 37.9 pips | TP 75.7 pips
+18/11/2024 17:00:00.000 | Trade | Executing Market Order to Buy 3000 EURUSD (SL: 23.5, TP: 47.1)
+18/11/2024 17:00:00.000 | Trade | → Executing Market Order to Buy 3000 EURUSD (SL: 23.5, TP: 47.1) SUCCEEDED, Position PID101
+18/11/2024 17:00:00.000 | Info | Buy opened | 3000 units | SL 23.5 pips | TP 47.1 pips
+20/11/2024 13:00:00.000 | Trade | Executing Market Order to Sell 4000 EURUSD (SL: 19, TP: 38)
+20/11/2024 13:00:00.000 | Trade | → Executing Market Order to Sell 4000 EURUSD (SL: 19, TP: 38) SUCCEEDED, Position PID102
+20/11/2024 13:00:00.000 | Info | Sell opened | 4000 units | SL 19.0 pips | TP 38.0 pips
+25/11/2024 16:00:00.000 | Trade | Executing Market Order to Buy 2000 EURUSD (SL: 31.1, TP: 62.3)
+25/11/2024 16:00:00.000 | Trade | → Executing Market Order to Buy 2000 EURUSD (SL: 31.1, TP: 62.3) SUCCEEDED, Position PID103
+25/11/2024 16:00:00.000 | Info | Buy opened | 2000 units | SL 31.1 pips | TP 62.3 pips
+26/11/2024 01:01:00.000 | Trade | Executing Market Order to Sell 2000 EURUSD (SL: 35.6, TP: 71.2)
+26/11/2024 01:01:00.000 | Trade | → Executing Market Order to Sell 2000 EURUSD (SL: 35.6, TP: 71.2) SUCCEEDED, Position PID104
+26/11/2024 01:01:00.000 | Info | Sell opened | 2000 units | SL 35.6 pips | TP 71.2 pips
+26/11/2024 10:00:00.000 | Trade | Executing Market Order to Buy 2000 EURUSD (SL: 30.8, TP: 61.5)
+26/11/2024 10:00:00.000 | Trade | → Executing Market Order to Buy 2000 EURUSD (SL: 30.8, TP: 61.5) SUCCEEDED, Position PID105
+26/11/2024 10:00:00.000 | Info | Buy opened | 2000 units | SL 30.8 pips | TP 61.5 pips
+02/12/2024 05:00:00.000 | Trade | Executing Market Order to Sell 3000 EURUSD (SL: 21.9, TP: 43.8)
+02/12/2024 05:00:00.000 | Trade | → Executing Market Order to Sell 3000 EURUSD (SL: 21.9, TP: 43.8) SUCCEEDED, Position PID106
+02/12/2024 05:00:00.000 | Info | Sell opened | 3000 units | SL 21.9 pips | TP 43.8 pips
+05/12/2024 03:00:00.000 | Trade | Executing Market Order to Buy 3000 EURUSD (SL: 25.1, TP: 50.3)
+05/12/2024 03:00:00.000 | Trade | → Executing Market Order to Buy 3000 EURUSD (SL: 25.1, TP: 50.3) SUCCEEDED, Position PID107
+05/12/2024 03:00:00.000 | Info | Buy opened | 3000 units | SL 25.1 pips | TP 50.3 pips
+10/12/2024 04:00:00.000 | Trade | Executing Market Order to Sell 5000 EURUSD (SL: 15.6, TP: 31.2)
+10/12/2024 04:00:00.000 | Trade | → Executing Market Order to Sell 5000 EURUSD (SL: 15.6, TP: 31.2) SUCCEEDED, Position PID108
+10/12/2024 04:00:00.000 | Info | Sell opened | 5000 units | SL 15.6 pips | TP 31.2 pips
+16/12/2024 01:00:00.000 | Trade | Executing Market Order to Buy 3000 EURUSD (SL: 21.4, TP: 42.9)
+16/12/2024 01:00:00.000 | Trade | → Executing Market Order to Buy 3000 EURUSD (SL: 21.4, TP: 42.9) SUCCEEDED, Position PID109
+16/12/2024 01:00:00.000 | Info | Buy opened | 3000 units | SL 21.4 pips | TP 42.9 pips
+17/12/2024 12:00:00.000 | Trade | Executing Market Order to Sell 5000 EURUSD (SL: 15.3, TP: 30.6)
+17/12/2024 12:00:00.000 | Trade | → Executing Market Order to Sell 5000 EURUSD (SL: 15.3, TP: 30.6) SUCCEEDED, Position PID110
+17/12/2024 12:00:00.000 | Info | Sell opened | 5000 units | SL 15.3 pips | TP 30.6 pips
+22/12/2024 23:00:00.000 | Trade | Executing Market Order to Buy 2000 EURUSD (SL: 28.7, TP: 57.4)
+22/12/2024 23:00:00.000 | Trade | → Executing Market Order to Buy 2000 EURUSD (SL: 28.7, TP: 57.4) SUCCEEDED, Position PID111
+22/12/2024 23:00:00.000 | Info | Buy opened | 2000 units | SL 28.7 pips | TP 57.4 pips
+23/12/2024 15:00:00.000 | Trade | Executing Market Order to Sell 4000 EURUSD (SL: 18.9, TP: 37.8)
+23/12/2024 15:00:00.000 | Trade | → Executing Market Order to Sell 4000 EURUSD (SL: 18.9, TP: 37.8) SUCCEEDED, Position PID112
+23/12/2024 15:00:00.000 | Info | Sell opened | 4000 units | SL 18.9 pips | TP 37.8 pips
+26/12/2024 17:00:00.000 | Trade | Executing Market Order to Buy 6000 EURUSD (SL: 11.8, TP: 23.6)
+26/12/2024 17:00:00.000 | Trade | → Executing Market Order to Buy 6000 EURUSD (SL: 11.8, TP: 23.6) SUCCEEDED, Position PID113
+26/12/2024 17:00:00.000 | Info | Buy opened | 6000 units | SL 11.8 pips | TP 23.6 pips
+30/12/2024 17:00:00.000 | Trade | Executing Market Order to Sell 2000 EURUSD (SL: 28.6, TP: 57.1)
+30/12/2024 17:00:00.000 | Trade | → Executing Market Order to Sell 2000 EURUSD (SL: 28.6, TP: 57.1) SUCCEEDED, Position PID114
+30/12/2024 17:00:00.000 | Info | Sell opened | 2000 units | SL 28.6 pips | TP 57.1 pips
+31/12/2024 21:29:00.000 | Info | CBot instance [TrendRiderBot, EURUSD, h1] stopped.

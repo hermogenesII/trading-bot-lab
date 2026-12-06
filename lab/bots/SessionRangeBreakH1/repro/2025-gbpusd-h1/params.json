@@ -1,0 +1,11 @@
+{
+  "RangeStartHour": 0,
+  "RangeEndHour": 7,
+  "TradeEndHour": 16,
+  "ExitHour": 20,
+  "AtrPeriod": 14,
+  "AtrStopMultiplier": 1.5,
+  "TargetR": 2,
+  "RiskPercent": 1,
+  "MaxSpreadPips": 2
+}

@@ -1,0 +1,12 @@
+{
+  "brand": "TrendRider",
+  "strategy_label": "20/50 EMA CROSS",
+  "poster_title": "EMA CROSS",
+  "instrument": "EUR/USD",
+  "demo_label": "DEMO",
+  "source_label": "Spotware",
+  "hook": "f",
+  "verdict": {
+    "cost_line": "Fees made it worse \u2014 they didn't cause it."
+  }
+}

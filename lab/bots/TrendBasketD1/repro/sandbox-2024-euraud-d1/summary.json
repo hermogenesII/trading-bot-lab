@@ -1,0 +1,175 @@
+{
+  "period": {
+    "start": "2024-01-01T00:00:00",
+    "end": "2024-12-31T00:00:00"
+  },
+  "symbol": "EURAUD",
+  "timeframe": "D1",
+  "broker": "",
+  "cbot_name": "TrendBasketD1",
+  "currency": "EUR",
+  "starting_capital": 10000.0,
+  "ending_balance": 9809.61,
+  "ending_equity": 9815.4,
+  "net": -190.39,
+  "roi_pct": -1.9,
+  "trades": 6,
+  "wins": 0,
+  "losses": 6,
+  "win_rate_pct": 0.0,
+  "profit_factor": 0.0,
+  "expectancy": -31.73,
+  "average_win": null,
+  "average_loss": -31.73,
+  "payoff_ratio": null,
+  "commissions": -1.8,
+  "swaps": -31.17,
+  "fees": -32.97,
+  "fees_pct_of_abs_net": 17.3,
+  "gross_before_costs": -157.42,
+  "max_drawdown_pct": -1.9,
+  "report_max_equity_drawdown_pct": 2.19,
+  "max_losing_streak": 6,
+  "max_winning_streak": 0,
+  "longest_losing_streak_dates": {
+    "trades": 6,
+    "start": "2024-03-07T02:53:00",
+    "end": "2024-08-08T14:40:00",
+    "net": -190.39
+  },
+  "longest_winning_streak_dates": null,
+  "longs": {
+    "trades": 3,
+    "wins": 0,
+    "losses": 3,
+    "net": -113.89,
+    "gross_win": 0,
+    "gross_loss": 113.89,
+    "profit_factor": 0.0,
+    "max_losing_streak": 3,
+    "max_winning_streak": 0,
+    "max_losing_streak_dates": {
+      "trades": 3,
+      "start": "2024-03-07T02:53:00",
+      "end": "2024-08-08T14:40:00",
+      "net": -113.89
+    },
+    "max_winning_streak_dates": null,
+    "largest_win": null,
+    "largest_loss": -66.11,
+    "average_trade": -37.96
+  },
+  "shorts": {
+    "trades": 3,
+    "wins": 0,
+    "losses": 3,
+    "net": -76.5,
+    "gross_win": 0,
+    "gross_loss": 76.5,
+    "profit_factor": 0.0,
+    "max_losing_streak": 3,
+    "max_winning_streak": 0,
+    "max_losing_streak_dates": {
+      "trades": 3,
+      "start": "2024-04-30T13:50:00",
+      "end": "2024-07-02T03:11:00",
+      "net": -76.5
+    },
+    "max_winning_streak_dates": null,
+    "largest_win": null,
+    "largest_loss": -35.24,
+    "average_trade": -25.5
+  },
+  "monthly": {
+    "2024-03": {
+      "trades": 1,
+      "net": -42.66,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2024-04": {
+      "trades": 1,
+      "net": -35.24,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2024-05": {
+      "trades": 1,
+      "net": -29.76,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2024-07": {
+      "trades": 2,
+      "net": -16.62,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2024-08": {
+      "trades": 1,
+      "net": -66.11,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    }
+  },
+  "yearly": {
+    "2024": {
+      "trades": 6,
+      "net": -190.39,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    }
+  },
+  "green_months": 0,
+  "total_months": 5,
+  "best_month": {
+    "month": "2024-07",
+    "net": -16.62
+  },
+  "worst_month": {
+    "month": "2024-08",
+    "net": -66.11
+  },
+  "top3_wins_pct_of_gross_profit": null,
+  "largest_win": -5.12,
+  "largest_loss": -66.11,
+  "data_source": {
+    "type": "m1BarsFromServer",
+    "isCustom": false,
+    "customName": null
+  },
+  "spread": {
+    "type": "fixed",
+    "min": null,
+    "max": null,
+    "value": 0.3
+  },
+  "commission_model": {
+    "type": "usdPerMillionUsdVolume",
+    "value": 30,
+    "applyCommissionAutomatically": false
+  },
+  "account_type": "hedging",
+  "leverage": 100,
+  "utc_offset": 0,
+  "checks": {
+    "trades_match_report": true,
+    "net_match_report": true,
+    "profit_factor_match_report": true,
+    "losing_streak_match_report": true
+  },
+  "report_path": "~/cAlgo/Data/LabRunner/runs/20261206T121211Z-TrendBasketD1/report.html",
+  "run_folder": "20261206T121211Z-TrendBasketD1",
+  "source_path": "~/cAlgo/Sources/Robots/TrendBasketD1/TrendBasketD1/TrendBasketD1.cs",
+  "source_sha256": "a16851536a7de13abbc381218f72e07642739d3e0e5af3ab6e5e29d69dd005ee",
+  "parameters": {
+    "EntryPeriod": 55,
+    "ExitPeriod": 20,
+    "AtrPeriod": 20,
+    "InitialStopAtr": 2,
+    "TrailingStopAtr": 2,
+    "RiskPercent": 0.6,
+    "MaxSpreadPips": 2
+  },
+  "frozen_at_utc": "2026-12-06T12:15:46.077261Z"
+}
