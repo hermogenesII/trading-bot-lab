@@ -3,6 +3,9 @@
 All numbers below are read from `lab/bots/TrendRiderBot/repro/2024-eurusd-h1/`. If the run is
 re-frozen, re-render and update this file from `summary.json` — do not hand-type.
 
+**Published:** YouTube — TODO · Facebook — TODO · record it in
+[`../published.md`](../published.md).
+
 ---
 
 ## The numbers (quote these exactly)
@@ -146,6 +149,7 @@ edge.
 - [ ] Demo-only disclosure visible in the first two lines of the description
 - [ ] No audio track on the vertical; optional voiceover only on 16:9
 - [ ] Spot-check one frame: net −€240.38, 114 trades, 29.8%, PF 0.67
+- [ ] URL added to `video/published.md` and the README Watch table
 
 ---
 

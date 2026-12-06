@@ -10,8 +10,18 @@ claim that any bot makes money.
 trading-bot-lab/
   lab/     bots, frozen runs, research, session prompts
   video/   the renderer that turns a frozen run into a video
-  out/     generated videos and stills (not in git)
+  out/     local render output (not in git)
 ```
+
+## Watch
+
+| Episode | Where |
+|---|---|
+| 20/50 EMA Cross · EUR/USD 2024 | [YouTube](TODO-youtube-url) · [Facebook](TODO-facebook-url) |
+
+Videos live on YouTube and Facebook, not in this repo. Each one links back here
+so the run behind it can be checked. Index of every episode:
+[`video/published.md`](video/published.md).
 
 ## The first result: "20/50 EMA Cross", EUR/USD H1, 2024
 

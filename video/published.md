@@ -1,0 +1,25 @@
+# Published videos
+
+The videos are hosted on YouTube and Facebook. This file is the index: one row
+per episode, pointing at the frozen run the episode is built from.
+
+A published episode is **not** stored in this repo. `out/` is local scratch and
+is gitignored. What is stored here is the evidence — the frozen run, its
+`SHA256SUMS`, the exact settings — so a viewer can check the claim.
+
+| # | Episode | Run | YouTube | Facebook | Published |
+|---|---|---|---|---|---|
+| 01 | 20/50 EMA Cross · EUR/USD H1 · 2024 | [`lab/bots/TrendRiderBot/repro/2024-eurusd-h1/`](../lab/bots/TrendRiderBot/repro/2024-eurusd-h1/) | TODO | TODO | — |
+
+## Before posting
+
+- The run must be frozen and its `SHA256SUMS` must verify.
+- The description carries the demo-only line and the data-revision caveat.
+- The pinned comment carries the repo link.
+- `video/docs/publish-kit-<year>.md` holds the exact copy used.
+
+## When the numbers disagree
+
+If a re-freeze changes the result, the episode is **not** edited to match. Add a
+row noting the re-freeze and why, or publish a follow-up. A published video is a
+claim about one run at one point in time.
