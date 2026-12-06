@@ -174,7 +174,7 @@ edge.
 | 4:5 feed result-first (hook A) | `trendrider_2024_4x5.mp4` |
 | 16:9 primary (hook F) | `trendrider_2024_16x9_cut.mp4` |
 | 16:9 result-first (hook A) | `trendrider_2024_16x9.mp4` |
-| Preview page | `out/preview_frames/final.html` |
+| Preview page | `out/final.html` |
 | Frozen run | `lab/bots/TrendRiderBot/repro/2024-eurusd-h1/` |
 
 All are 1080×1920, 1080×1350 or 1920×1080, 24 fps, 56.5 s, no audio. Every cut
