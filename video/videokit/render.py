@@ -36,11 +36,16 @@ OUT = os.path.join(
 )
 
 
+# Hook A is the default cut, so it keeps the bare name; the rest are suffixed
+# the way the publish kit and preview page refer to them.
+HOOK_SUFFIX = {"a": "", "b": "_peak", "c": "_streak",
+               "d": "_title", "e": "_poster", "f": "_cut"}
+
+
 def default_output(run, aspect, hook):
     tag = TAGS[aspect]
     stem = f"{run.brand.lower()}_{run.year}_{tag}"
-    if hook == "f":
-        stem += "_cut"
+    stem += HOOK_SUFFIX.get(hook, f"_{hook}")
     return os.path.join(OUT, stem + ".mp4")
 
 

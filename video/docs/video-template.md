@@ -19,9 +19,12 @@ python3 videokit/render.py --run ../lab/bots/TrendRiderBot/repro/2024-eurusd-h1 
 python3 videokit/render.py --run ../lab/bots/TrendRiderBot/repro/2024-eurusd-h1 --aspect 9:16 --hook f --stills
 ```
 
-Output defaults to `<brand>_<year>_<aspect>[_cut].mp4` into `out/` at the repo root,
-so the commands above write `trendrider_2024_9x16_cut.mp4`,
-`trendrider_2024_16x9_cut.mp4` and `trendrider_2024_4x5_cut.mp4`.
+Output defaults to `<brand>_<year>_<aspect><hook suffix>.mp4` into `out/` at the
+repo root, so the commands above write `trendrider_2024_9x16_cut.mp4`,
+`trendrider_2024_16x9_cut.mp4` and `trendrider_2024_4x5_cut.mp4`. Hook A is the
+default cut and keeps the bare name; the rest are suffixed (`_cut` for f,
+`_streak` for c, `_peak` for b, `_title` for d, `_poster` for e). Without a
+suffix, `--hook a` and `--hook c` would overwrite each other.
 
 ---
 
