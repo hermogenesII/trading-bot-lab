@@ -18,6 +18,7 @@ import glob
 import json
 import os
 import re
+import subprocess
 from collections import OrderedDict
 from dataclasses import dataclass
 from datetime import datetime
@@ -114,20 +115,47 @@ def _instrument(symbol):
 
 
 def _frames(root, meta):
+    """Capture frames for this run: `frames/`, or the packed `frames.mkv`.
+
+    A run folder owns its own frames. There is no fallback to a folder outside
+    the repo: a video that depends on a path on the author's disk cannot be
+    rebuilt by anyone else.
+
+    `frames/` wins when present because it is what a fresh capture produces.
+    Otherwise the packed `frames.mkv` is unpacked once into `.frames/` (which a
+    run folder gitignores, so it never collides with a capture).
+    """
     candidates = []
     if meta.get("frames"):
-        candidates.append(Path(meta["frames"]).expanduser())
+        candidates.append((root / meta["frames"]).resolve())
     candidates.append(root / "frames")
-    candidates.append(Path("~/TrendRiderCaptures_clean").expanduser())
-    candidates.append(Path("~/TrendRiderCaptures").expanduser())
 
     for folder in candidates:
         found = sorted(glob.glob(str(folder / "frame_*.png")))
         if found:
             return found
+
+    packed = root / "frames.mkv"
+    if packed.exists():
+        out = root / ".frames"
+        found = sorted(glob.glob(str(out / "frame_*.png")))
+        if not found:
+            print(f"unpacking {packed.name} -> {out.name}/ (one time)")
+            out.mkdir(exist_ok=True)
+            subprocess.run(
+                ["ffmpeg", "-v", "error", "-i", str(packed),
+                 "-start_number", "0", str(out / "frame_%06d.png")],
+                check=True,
+            )
+            found = sorted(glob.glob(str(out / "frame_*.png")))
+        if found:
+            return found
+
     raise SystemExit(
-        "no capture frames found. Looked in:\n  "
-        + "\n  ".join(str(c) for c in candidates)
+        "no capture frames found. A run folder needs either\n"
+        f"  {root / 'frames'}/frame_*.png\n"
+        f"  {root / 'frames.mkv'}  (packed lossless capture)\n"
+        "See video/docs/recapture-runbook.md."
     )
 
 

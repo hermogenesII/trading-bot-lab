@@ -1,6 +1,6 @@
 You are running ONE pre-registered parameter campaign in the cTrader demo lab at:
 
-~/Documents/Default Project/lab
+~/Desktop/personal/trading-bot-lab
 
 Read these first, in order:
 
@@ -49,7 +49,7 @@ Workflow:
 3. Validate: `/usr/bin/python3 tools/campaign.py --spec campaigns/<name>.json --dry-run`
 4. Run: `/usr/bin/python3 tools/campaign.py --spec campaigns/<name>.json`
 5. Read `research/campaigns/<name>.md` and `research/leaderboard.md`.
-6. For any `candidate`, write the verdict in `<Bot>/README.md` and add its frozen run to
+6. For any `candidate`, write the verdict in `lab/bots/<Bot>/README.md` and add its frozen run to
    `research/index.md`. Do not add one index row per grid entry.
 7. Report the scorecard for every configuration and the tier of each advanced config.
    If nothing passed, say so plainly.

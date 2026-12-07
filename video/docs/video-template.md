@@ -55,7 +55,6 @@ video.
   "demo_label": "DEMO",
   "source_label": "Spotware",
   "hook": "f",
-  "frames": "~/TrendRiderCaptures_clean",
   "verdict": {
     "cost_line": "Fees made it worse \u2014 they didn't cause it."
   }
@@ -73,7 +72,7 @@ Every field is optional. Defaults come from the run:
 | `demo_label` | `DEMO` |
 | `source_label` | `Spotware` |
 | `hook` | `f` for 16:9, `a` for 9:16 |
-| `frames` | `./frames/`, then `~/TrendRiderCaptures_clean` |
+| `frames` | `./frames/`, then the packed `./frames.mkv` |
 | `verdict.cost_line` | the default cost sentence |
 
 `video.json` is copy and spelling, not result data. It is listed in
@@ -229,8 +228,22 @@ decoded frames are bit-identical. The frame content is exact.
 
 ---
 
-## Old tools
+## Capturing the frames
 
-`tools/make_vertical_full.py`, `tools/make_wide_full.py` and
-`tools/make_hook_variants.py` are kept as the reference implementation and for
-the pixel comparison above. They are not the path for new videos.
+A run folder owns its own frames. Two forms, both in the run folder:
+
+| Form | Use |
+|---|---|
+| `frames/frame_*.png` | what a capture produces; gitignored, local scratch |
+| `frames.mkv` | the same frames packed pixel-exact (`libx264rgb -qp 0`, RGB not YUV); committed, so the repo stays cloneable |
+
+`videokit/run.py` uses `frames/` when it exists and otherwise unpacks
+`frames.mkv` once into `.frames/`. There is no fallback to a folder outside the
+repo — a video that depends on a path on the author's disk cannot be rebuilt by
+anyone else.
+
+```bash
+cd video
+python3 -m videokit.capture --src CAPTURE --dst <run>/frames   # strip the logo
+python3 -m videokit.capture --pack <run>/frames                # -> <run>/frames.mkv
+```

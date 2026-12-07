@@ -13,7 +13,7 @@ connected without copy-pasting context between chats.
 | Work | Where | Why |
 |---|---|---|
 | Video pipeline | `../video/` | Linear, context-heavy, one frozen run |
-| Bot experiments | `lab/<BotName>/` | Independent, parallel, one config family per session |
+| Bot experiments | `lab/bots/<BotName>/` | Independent, parallel, one config family per session |
 | Parameter campaigns | `lab/campaigns/` + `tools/campaign.py` | A pre-registered grid, scored and advanced automatically |
 | Pair baskets | `lab/tools/basket.py` | One canonical bot run across a pre-registered pair universe, aggregated |
 | Lab operations | `lab/` + a lab-ops session | Shared tools, protocol, index |
@@ -60,7 +60,7 @@ lab/
     campaign.md              # one pre-registered parameter grid
     basket.md                # one pre-registered pair universe
     review.md                # independent reviewer
-  <BotName>/
+  bots/<BotName>/
     README.md                # hypothesis, rules, settings, verdict
     src/<BotName>.cs
     repro/<year>-<pair>-<tf>/
@@ -72,6 +72,7 @@ lab/
       summary.json
       RUN.md
       SHA256SUMS
+      frames.mkv             # packed capture, only for runs with a video
 ```
 
 ## How a run happens

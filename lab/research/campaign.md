@@ -55,7 +55,7 @@ lab/
     runs.jsonl                 # append-only registry, one JSON object per record
     leaderboard.md             # generated view of the latest registry record per config
     campaigns/<campaign>.md    # generated campaign report
-  <BotName>/repro/<period>-<pair>-<tf>-<config>/
+  bots/<BotName>/repro/<period>-<pair>-<tf>-<config>/
 ```
 
 `runs.jsonl` is append-only. The leaderboard uses the latest record for each

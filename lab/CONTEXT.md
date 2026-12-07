@@ -163,7 +163,7 @@ To freeze an older report explicitly:
 ```bash
 /usr/bin/python3 lab/tools/freeze_run.py \
   --bot <Bot> --report ~/cAlgo/Data/LabRunner/runs/<id>/report.html \
-  --out lab/<Bot>/repro/2025-eurusd-h4
+  --out lab/bots/<Bot>/repro/2025-eurusd-h4
 ```
 
 `freeze_run.py` can still read a manual `Backtesting/report.html` by `--bot`, but pin
@@ -245,14 +245,15 @@ lab/
     campaign.md              # one pre-registered parameter grid
     basket.md                # one pre-registered pair universe
     review.md                # independent reviewer prompt
-  <BotName>/
+  bots/<BotName>/
     README.md                # hypothesis, rules, exact settings, verdict
     src/<BotName>.cs         # copy of the exact source, mirrored from cTrader
     repro/<label>/           # frozen runs
+    repro/<label>/frames.mkv # packed capture, if the run has a video
 ```
 
 The canonical code lives in cTrader's `~/cAlgo/Sources/...` because that is what builds.
-After every frozen run, copy the exact `.cs` into `<BotName>/src/` (the freezer does this
+After every frozen run, copy the exact `.cs` into `bots/<BotName>/src/` (the freezer does this
 automatically as `repro/<label>/source.cs`). If the source is missing, the run is not
 reproducible.
 
@@ -269,6 +270,10 @@ reproducible.
 - **Timeframe casing.** The report stores `h1`; the UI says `H1`. Normalise in filenames.
 - **Currency.** The account is EUR. A USD pair still reports in EUR. Don't mix symbols.
 - **Commission model.** Read it from the report; don't assume the broker's marketing page.
+- **Frozen files are frozen.** `basket.json` for `TrendBasketD1` still records per-pair
+  `path` values from the pre-migration workspace. They are informational only and are
+  covered by `SHA256SUMS`, so they are **not** hand-edited. The next legitimate re-freeze
+  regenerates them. Everything else in the tree is repo-relative.
 - **Small samples.** Under ~100 trades is an anecdote. Say so.
 - **One side carries the result.** TrendRider's shorts were positive while longs lost
   €278. Always split.

@@ -7,7 +7,7 @@ rule set, many pairs, one aggregate verdict. Do not use it to sweep parameters; 
 ## Role
 
 You are running one basket experiment in `lab/`. You own one canonical cBot
-and its `<Bot>/repro/<label>/` folder. You do not edit another bot, the video pipeline,
+and its `lab/bots/<Bot>/repro/<label>/` folder. You do not edit another bot, the video pipeline,
 or `../video/`.
 
 Demo money only. A frozen run is the only source of truth.
@@ -21,7 +21,7 @@ Read, in this order:
 3. `lab/research/index.md`
 4. `lab/research/candidates.md`
 
-Then fill this in, in `<Bot>/README.md`, **before the first run**:
+Then fill this in, in `lab/bots/<Bot>/README.md`, **before the first run**:
 
 - Hypothesis and why the edge should be larger than the cost.
 - Universe: the exact pair list. It does not change after the first result.
@@ -40,11 +40,11 @@ If you cannot state the gates before the run, you are not ready to run it.
 
 ```bash
 # 1. write the canonical cBot under ~/cAlgo/Sources/Robots/<Bot>/<Bot>/
-# 2. mirror the exact source into lab/<Bot>/src/<Bot>.cs
+# 2. mirror the exact source into lab/bots/<Bot>/src/<Bot>.cs
 # 3. build once, then run the basket
 /usr/bin/python3 lab/tools/basket.py \
   --bot <Bot> \
-  --out lab/<Bot>/repro/<verdict-label> \
+  --out lab/bots/<Bot>/repro/<verdict-label> \
   --build
 ```
 
@@ -52,7 +52,7 @@ For a brand-new bot, add `--restart-first` once so cTrader indexes the `.algo`:
 
 ```bash
 /usr/bin/python3 lab/tools/basket.py \
-  --bot <Bot> --out lab/<Bot>/repro/<verdict-label> \
+  --bot <Bot> --out lab/bots/<Bot>/repro/<verdict-label> \
   --build --restart-first
 ```
 
@@ -87,7 +87,7 @@ rules between the two runs.
 Before writing any of it down, verify the folder:
 
 ```bash
-/usr/bin/python3 lab/tools/verify_basket.py --basket <Bot>/repro/<label>
+/usr/bin/python3 lab/tools/verify_basket.py --basket lab/bots/<Bot>/repro/<label>
 ```
 
 It recomputes the aggregate from the per-pair `trades.csv`, compares it with
@@ -96,7 +96,7 @@ do not publish that folder.
 
 ## Report
 
-Write into `<Bot>/README.md`:
+Write into `lab/bots/<Bot>/README.md`:
 
 - the tier and the aggregate table;
 - the per-pair table and the yearly table;

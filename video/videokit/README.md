@@ -16,6 +16,9 @@ Full contract, `video.json` fields and the pixel-parity record:
 |---|---|
 | `run.py` | loads a frozen run into one object; nothing hardcoded |
 | `stats.py` | series, streaks, monthly P&L, axis bounds, month labels |
+| `beats.py` | the three captions drawn over the chart run |
+| `chart.py` | crop + chrome scrub on each capture frame |
+| `capture.py` | strip the cTrader watermark; pack frames to `frames.mkv` |
 | `equity.py` | the equity curve, shared by every aspect |
 | `theme.py` | palette, fonts, number formatting |
 | `widgets.py` | loss grid, eyebrow |

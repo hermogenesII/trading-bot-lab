@@ -33,12 +33,15 @@ re-rendered with the markers in the right place.
 
 ## 2. Clear old captures
 
+The capture goes straight into the run folder, so there is nowhere else to
+clean up:
+
 ```bash
-rm -f ~/TrendRiderCaptures/frame_*.png
-rm -f ~/TrendRiderCaptures_clean/frame_*.png
+RUN=lab/bots/TrendRiderBot/repro/2024-eurusd-h1
+rm -f "$RUN"/frames/frame_*.png "$RUN"/frames.mkv
 ```
 
-Do not delete the folders themselves.
+`frames/` is gitignored; `frames.mkv` is the committed copy.
 
 ## 3. Backtest settings (must match the frozen run)
 
@@ -69,7 +72,7 @@ Bot parameters:
 | Max spread (pips) | 2.0 |
 | Capture frames | **true** |
 | Capture every N bars | **6** |
-| Capture directory | `~/TrendRiderCaptures` |
+| Capture directory | `<repo>/lab/bots/TrendRiderBot/repro/2024-eurusd-h1/frames` |
 
 Or load the pinned `.cbotset`:
 
@@ -90,7 +93,13 @@ and only override the capture directory if needed.
 
 Tell me the run is done. I will:
 
-1. `video/tools/remove_watermark.py` → `~/TrendRiderCaptures_clean`
+1. Strip the watermark into the run folder, then pack it:
+   ```bash
+   cd video
+   /usr/bin/python3 -m videokit.capture --src ../lab/bots/TrendRiderBot/repro/2024-eurusd-h1/frames \
+       --dst ../lab/bots/TrendRiderBot/repro/2024-eurusd-h1/frames
+   /usr/bin/python3 -m videokit.capture --pack ../lab/bots/TrendRiderBot/repro/2024-eurusd-h1/frames
+   ```
 2. Re-freeze once, from the fresh report:
    ```bash
    /usr/bin/python3 lab/tools/freeze_run.py --bot TrendRiderBot \

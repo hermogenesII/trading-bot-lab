@@ -1,6 +1,12 @@
 # generated output — rebuild with video/videokit
 /out/
 
+# capture frames: a run folder carries frames.mkv (lossless, pixel-exact) so the
+# repo stays cloneable; the unpacked pngs are local scratch. See
+# video/docs/recapture-runbook.md
+**/frames/
+**/.frames/
+
 # python / os
 __pycache__/
 *.pyc

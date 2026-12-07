@@ -1,6 +1,6 @@
 You are the independent reviewer for the cTrader lab at:
 
-~/Documents/Default Project/lab
+~/Desktop/personal/trading-bot-lab
 
 Read these first:
 

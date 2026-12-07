@@ -1,5 +1,9 @@
 # Recording year-by-year backtests for content
 
+> **Superseded.** This describes the pipeline before `videokit/` and the
+> scripts it calls were retired. Kept as history; `docs/video-template.md` is the
+> current contract.
+
 Goal: turn a cTrader backtest into a short, watchable video — one strategy, one
 calendar year, animated chart, honest verdict.
 

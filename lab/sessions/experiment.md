@@ -1,6 +1,6 @@
 You are running ONE bot experiment in the cTrader lab at:
 
-~/Documents/Default Project/lab
+~/Desktop/personal/trading-bot-lab
 
 Read these first, in order:
 
@@ -47,13 +47,13 @@ Workflow:
 
 1. Restate the config and the falsification test. Ask for anything missing. Do not write
    code until the config is complete.
-2. Scaffold <BotName>/README.md and <BotName>/src/.
+2. Scaffold `lab/bots/<BotName>/README.md` and `lab/bots/<BotName>/src/`.
 3. Write the cBot in ~/cAlgo/Sources/Robots/<BotName>/<BotName>/<BotName>.cs. Keep it
    small, readable and buildable. No martingale, no grid, no hidden recovery logic.
 4. Build and run it through the lab tools. Do not hand-enter symbol, timeframe, period or
    deposit in the cTrader UI.
 5. When the run is frozen, verify the checks block, analyse it, write the verdict in
-   <BotName>/README.md, and add one row to research/index.md.
+   `lab/bots/<BotName>/README.md`, and add one row to research/index.md.
 6. Propose the next out-of-sample test. If the result is negative before costs, stop.
 
 Start by restating the config and asking for anything missing.

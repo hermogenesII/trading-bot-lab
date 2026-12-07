@@ -28,7 +28,7 @@ pair universe, verdict period and gates.
 ## How to open a new session
 
 1. New session in the desktop app.
-2. Working directory: `~/Documents/Default Project`.
+2. Working directory: `~/Desktop/personal/trading-bot-lab`.
 3. Paste the whole contents of the relevant file.
 4. Fill every placeholder before the agent writes code.
 

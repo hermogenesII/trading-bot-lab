@@ -1,6 +1,6 @@
 You are the operator of the cTrader bot lab at:
 
-~/Documents/Default Project/lab
+~/Desktop/personal/trading-bot-lab
 
 Read these first, in order:
 
@@ -41,7 +41,8 @@ Ongoing work:
 - Keep tools/freeze_run.py generic. No bot-specific hardcoding.
 - Keep research/runs.jsonl append-only; the campaign runner owns it. Never hand-edit a
   registry line or a generated leaderboard.
-- When I name a new bot, scaffold <BotName>/README.md and <BotName>/src/ only. The
+- When I name a new bot, scaffold `lab/bots/<BotName>/README.md` and
+  `lab/bots/<BotName>/src/` only. The
   experiment itself belongs to its own session.
 - Flag any result quoted without a repro folder or SHA256SUMS.
 - Keep research/candidates.md as a menu, not a queue.

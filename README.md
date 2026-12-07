@@ -68,9 +68,10 @@ python3 videokit/render.py --run ../lab/bots/TrendRiderBot/repro/2024-eurusd-h1 
 Output lands in `out/`. Every number on screen is read from the frozen folder;
 none is typed into the renderer.
 
-The chart frames themselves come from a cTrader chart capture and are **not**
-redistributed here — only the backtest is. `video/docs/recapture-runbook.md`
-describes how they are made.
+The chart frames themselves come from a cTrader chart capture. They are carried
+in the run folder as `frames.mkv` — packed pixel-exact, RGB, not YUV — so the cut
+can be rebuilt without a cTrader install. `videokit/run.py` unpacks it once into
+`.frames/`. `video/docs/recapture-runbook.md` describes how the capture is made.
 
 ## What's where
 
