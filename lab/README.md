@@ -126,6 +126,10 @@ aggregate report answers whether the edge survives the basket.
 2015–2024, with 2025 held out. It ran and was **rejected** — aggregate gross negative,
 net −€5,836.21 over 689 trades, 1/10 positive years. See `TrendBasketD1/README.md`.
 
+`RandomEntryD1` is its negative control: same pairs, costs and management, random
+seeded entry, run with `--control`. It answers the question a rejection raises — is
+−€3.57 per trade the rule losing, or just what D1 costs? See `RandomEntryD1/README.md`.
+
 ## The one rule that matters
 
 **Do not pick the winner on the same data you used to tune it.** A bot that is positive

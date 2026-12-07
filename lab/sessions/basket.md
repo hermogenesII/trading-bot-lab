@@ -84,6 +84,10 @@ If the tier is `candidate`, run the held-out period as a second basket with a ne
 `--out` folder and add `--forward-check`. Do not change the bot, the universe, or the
 rules between the two runs.
 
+For a **negative control** (same mechanics, random entry) add `--control`. The report is
+titled "Negative control" and the tier is `control`; it is a baseline, not a candidate,
+and it never gets a held-out period.
+
 Before writing any of it down, verify the folder:
 
 ```bash

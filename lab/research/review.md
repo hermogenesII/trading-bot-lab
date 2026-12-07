@@ -177,3 +177,62 @@ a positive gross per trade on the pairs it trades. The next experiment should ei
 change the *source* of return (carry, mean reversion, cross-section) or make the
 cost-to-move ratio explicit **before** the run, and it must keep the same frozen-aggregate
 discipline. 2025 remains unused.
+
+*§9 tests that "entry logic" reading directly.*
+
+## 9. The calibration — what no edge looks like
+
+`RandomEntryD1` ran the **same ten pairs, ten years, costs, stop, trail, exit and
+sizing**, with the entry replaced by a seeded coin flip. 898 trades, frozen, verified.
+Tier `control`. It is not a strategy and cannot be promoted.
+
+| | Treatment (Donchian) | Control (random) |
+|---|---:|---:|
+| Trades | 689 | 898 |
+| Gross per trade | −€3.58 | −€1.46 |
+| 95% CI of gross/trade | [−€7.01, −€0.14] | [−€4.48, +€1.57] |
+| Cost per trade | −€4.90 | −€5.03 |
+| Win rate / payoff | 30.19% / 1.419 | 31.85% / 1.422 |
+| Average hold | 11.4 d | 11.9 d |
+| Net per trade | −€8.47 | −€6.49 |
+
+Difference in gross per trade: −€2.12, Welch t = −0.91. Not distinguishable.
+
+**What this settles.**
+
+1. **Random entry is gross-flat.** The management machinery neither creates nor destroys
+   a detectable gross edge; the control loses because of costs, not because of the rule.
+2. **The breakout has no measurable edge over a coin flip.** The treatment's gross is
+   negative on its own only barely (upper bound −€0.14), and its gap to the control is
+   inside noise. The honest claim is "no measurable entry edge", not "the breakout is
+   anti-edge".
+3. **The trade distribution is set by management, not signal.** Win rate and payoff are
+   almost identical across the two runs. A rule that leaves the distribution unchanged is
+   not selecting anything.
+4. **Pair-level gross is noise.** Random entry produced +€493 gross on GBPUSD and +€380
+   on USDCHF. Any future claim resting on one pair making a few hundred euros over ten
+   years is inside null variation — which is exactly why the GBPJPY result in §8 is
+   recorded as an observation and not a candidate.
+
+**The number the next experiment has to beat.** €5.03 per trade, of which **96% is
+swap**, ≈14 pips at the average 3,840-unit position, 8.4% of the €60 risk unit. The lab
+can resolve a gross effect of roughly ±€1.5–1.8 per trade at this sample size, so the
+cost bill is about **three times** the largest edge the current design could detect.
+
+That changes the shape of the next hypothesis. The lever is not another entry rule at
+the same holding period; it is the **cost-to-move ratio**:
+
+- **Shorter holds.** Swap scales with time; an 11-day hold costs ~€4.7 in swap alone.
+  A 1–3 day mean-reversion hold cuts that by roughly 3–4×, which lowers the bar to
+  something the sample could actually resolve.
+- **Carry-positive sides.** If the position is paid to be held, the sign of the largest
+  cost flips; that is a different hypothesis with its own failure mode (crashes).
+- **Fewer, larger moves.** A higher timeframe with the same hold time does not help —
+  swap is per day, so a W1 rule with 60-day holds is *worse* on this cost model. Larger
+  moves per trade must come with equal or shorter time in the market.
+
+**A pre-registration gap, recorded.** §8's control table said "control gross ≈ 0" would
+mean the treatment is "actively losing", without defining a noise band. The control did
+land at ≈ 0 (CI includes zero) but the difference is not significant, so the lab adopts
+the weaker claim. Future pre-registrations must state the comparison test and the band
+before the run.

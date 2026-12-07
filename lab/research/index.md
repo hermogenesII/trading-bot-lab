@@ -5,7 +5,9 @@ One row per frozen run. Failures stay in the table.
 See `review.md` for the cross-run analysis after the first six screens: the common
 failure is edge size versus cost, not one bad parameter. The seventh row is the
 `TrendBasketD1` breadth experiment: 689 trades, ten pairs, ten years, aggregate gross
-negative. See `review.md` §8 for what it changes.
+negative. `review.md` §9 then calibrates that result against a random-entry control:
+the breakout has no measurable edge, and the cost bill is ~3× the largest effect this
+sample can resolve.
 
 | Bot | Pair | TF | Period | Trades | Net | Gross | PF | Max DD | Fees | Verdict | Repro |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---|---|
@@ -21,6 +23,18 @@ Basket row note: net, gross and fees are the **sum of ten independent €10,000 
 (€100,000 total), not one account. Max DD is the equal-weight €10,000 portfolio
 (realized −6.09%, intratrade bound −6.29%). The per-pair and yearly tables are in
 `TrendBasketD1/repro/2015-2024-basket/basket.md`.
+
+## Controls
+
+Baselines, not strategies. A control is frozen like any run but can never be promoted.
+
+| Bot | Pair | TF | Period | Trades | Net | Gross | PF | Max DD | Fees | Verdict | Repro |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|
+| RandomEntryD1 (seeded coin flip, same management) | 10 FX pairs (basket) | D1 | 2015–2024 | 898 | −€5,830.47 | −€1,309.75 | 0.665 | 6.38% | −€4,520.72 | Control — gross-flat; treatment is indistinguishable from it (`review.md` §9) | `RandomEntryD1/repro/2015-2024-control/` |
+
+The control's gross is −€1.46 per trade with a 95% CI of [−€4.48, +€1.57]; the treatment
+was −€3.58, a difference of −€2.12 that is not significant (Welch t = −0.91). Cost per
+trade is €5.03, 96% swap.
 
 ## In flight
 

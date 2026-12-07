@@ -50,9 +50,9 @@ DEFAULT_PAIRS = [
     "AUDUSD", "NZDUSD", "EURGBP", "EURJPY", "GBPJPY",
 ]
 
-# The pre-registered configuration. The bot's defaults are the source of truth;
-# this table is the check that cTrader actually ran them.
-EXPECTED_PARAMS = {
+# Pre-registered configurations, one per basket bot. The bot's declared defaults
+# are the source of truth; this table is the check that cTrader actually ran them.
+TREND_BASKET_PARAMS = {
     "EntryPeriod": 55,
     "ExitPeriod": 20,
     "AtrPeriod": 20,
@@ -60,6 +60,22 @@ EXPECTED_PARAMS = {
     "TrailingStopAtr": 2.0,
     "RiskPercent": 0.6,
     "MaxSpreadPips": 2.0,
+}
+
+RANDOM_ENTRY_PARAMS = {
+    "ExitPeriod": 20,
+    "AtrPeriod": 20,
+    "InitialStopAtr": 2.0,
+    "TrailingStopAtr": 2.0,
+    "EntryProbability": 0.05,
+    "Seed": 20261207,
+    "RiskPercent": 0.6,
+    "MaxSpreadPips": 2.0,
+}
+
+EXPECTED_PARAMS_BY_BOT = {
+    "TrendBasketD1": TREND_BASKET_PARAMS,
+    "RandomEntryD1": RANDOM_ENTRY_PARAMS,
 }
 
 DEFAULT_START = "2015-01-01"
@@ -384,7 +400,7 @@ def build_portfolio(pairs):
     }
 
 
-def gate_checks(agg, basket, pair_errors, forward=False):
+def gate_checks(agg, basket, pair_errors, forward=False, control=False):
     checks = {}
 
     checks["runs_complete"] = (
@@ -419,6 +435,10 @@ def gate_checks(agg, basket, pair_errors, forward=False):
         "runs_complete", "gross_positive", "net_positive", "pf_ge_1_2",
         "drawdown_le_15", "single_pair_le_30", "top3_lt_50",
     ]
+    if control:
+        # A control has no hypothesis to confirm. It is a baseline, so it is
+        # never a candidate and never promoted; the gates stay as diagnostics.
+        return checks, ("error" if not checks["runs_complete"] else "control")
     if any(not checks[k] for k in hard):
         tier = "error" if not checks["runs_complete"] else (
             "forward-fail" if forward else "rejected"
@@ -437,15 +457,15 @@ def gate_checks(agg, basket, pair_errors, forward=False):
 
 # ------------------------------------------------------------------ running
 
-def expected_params_ok(summary, pair):
+def expected_params_ok(summary, pair, expected):
     actual = summary.get("parameters") or {}
     bad = []
-    for name, expected in EXPECTED_PARAMS.items():
+    for name, expected_value in expected.items():
         got = actual.get(name)
         same = (
-            float(expected) == float(got)
-            if isinstance(expected, (int, float)) and isinstance(got, (int, float))
-            else expected == got
+            float(expected_value) == float(got)
+            if isinstance(expected_value, (int, float)) and isinstance(got, (int, float))
+            else expected_value == got
         )
         if not same:
             bad.append(f"{name}: expected {expected}, got {got}")
@@ -479,6 +499,28 @@ def run_pair(pair, args, out_dir, first):
     return result.returncode, output
 
 
+def restart_ctrader():
+    """Quit and reopen cTrader so a rebuilt .algo is re-indexed.
+
+    Also clears any orphaned backtest child: a killed child can leave the
+    engine wedged, and the next run then spins at 100% CPU with no log.
+    """
+    import time
+
+    pids = subprocess.run(
+        ["pgrep", "-f", "Applications/cTrader.app/Contents/MacOS/cTrader.Mac"],
+        capture_output=True, text=True,
+    ).stdout.split()
+    if pids:
+        print("  stopping cTrader ...", flush=True)
+        subprocess.run(["kill", "-TERM", pids[0]], check=False)
+        time.sleep(6)
+    subprocess.run(["pkill", "-f", "cTrader.Mac backtest"], check=False)
+    time.sleep(1)
+    subprocess.run(["open", "-a", "cTrader"], check=False)
+    time.sleep(20)
+
+
 def main():
     ap = argparse.ArgumentParser(
         description=__doc__,
@@ -507,8 +549,18 @@ def main():
     ap.add_argument("--forward-check", action="store_true",
                     help="held-out period: edge and concentration gates only; "
                          "trade-count and positive-year gates are informational")
+    ap.add_argument("--control", action="store_true",
+                    help="negative control: the tier is 'control' and the numbers "
+                         "are a no-edge baseline, not a candidate verdict")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
+
+    expected = EXPECTED_PARAMS_BY_BOT.get(args.bot)
+    if expected is None:
+        raise SystemExit(
+            f"no pre-registered parameters for {args.bot}; "
+            f"known bots: {', '.join(sorted(EXPECTED_PARAMS_BY_BOT))}"
+        )
 
     pairs = [p.strip().upper() for p in args.pairs.split(",") if p.strip()]
     if len(set(pairs)) != len(pairs):
@@ -524,9 +576,10 @@ def main():
         "balance": args.balance,
         "spread": args.spread,
         "commission": args.commission,
-        "parameters": dict(EXPECTED_PARAMS),
+        "parameters": dict(expected),
         "gates": dict(GATES),
         "forward_check": args.forward_check,
+        "control": args.control,
     }
 
     print(f"basket: {args.bot} {args.timeframe} {args.start} -> {args.end}")
@@ -548,21 +601,15 @@ def main():
         if result.returncode != 0:
             print((result.stdout or "") + (result.stderr or ""))
             raise SystemExit("build failed")
+        # A rebuilt .algo is not resolvable until cTrader re-indexes it; without
+        # this restart the first run fails with robot_not_found.
+        print("rebuilt .algo: restarting cTrader so it re-indexes", flush=True)
+        restart_ctrader()
 
     os.makedirs(out_root, exist_ok=True)
 
     if args.restart_first:
-        pids = subprocess.run(
-            ["pgrep", "-f", "Applications/cTrader.app/Contents/MacOS/cTrader.Mac"],
-            capture_output=True, text=True,
-        ).stdout.split()
-        if pids:
-            subprocess.run(["kill", "-TERM", pids[0]], check=False)
-            import time
-            time.sleep(5)
-        subprocess.run(["open", "-a", "cTrader"], check=False)
-        import time
-        time.sleep(18)
+        restart_ctrader()
 
     # Start the plugin once; every run reuses it (labrun --no-start).
     if not args.no_ensure:
@@ -581,7 +628,7 @@ def main():
             try:
                 with open(summary_path, encoding="utf-8") as f:
                     summary = json.load(f)
-                bad = expected_params_ok(summary, pair)
+                bad = expected_params_ok(summary, pair, expected)
                 if not bad and all(summary["checks"].values()):
                     print(f"  {pair}: frozen run exists, skipping")
                     loaded.append(load_pair(pair_dir, pair))
@@ -610,7 +657,7 @@ def main():
             break
 
         summary = data["summary"]
-        bad = expected_params_ok(summary, pair)
+        bad = expected_params_ok(summary, pair, expected)
         if bad:
             pair_errors.append(f"{pair}: stale parameters: " + "; ".join(bad))
             break
@@ -641,7 +688,8 @@ def main():
         return 2
 
     agg = aggregate(loaded, spec)
-    checks, tier = gate_checks(agg, loaded, pair_errors, forward=args.forward_check)
+    checks, tier = gate_checks(agg, loaded, pair_errors,
+                               forward=args.forward_check, control=args.control)
 
     # Attach provenance.
     manifest = {}
@@ -716,7 +764,7 @@ def main():
 
     a = result["aggregate"]
     print()
-    print(f"basket tier: {tier}")
+    print(f"{'control baseline' if args.control else 'basket tier'}: {tier}")
     print(f"  trades {a['trades']} | net {a['net']:.2f} | gross {a['gross_before_costs']:.2f} "
           f"| pf {a['profit_factor']} | dd {result['portfolio']['max_drawdown_pct']}% "
           f"(bound {result['portfolio']['max_drawdown_bound_pct']}%)")
@@ -736,7 +784,8 @@ def write_basket_md(out_root, result):
     lines = []
     p = lines.append
 
-    kind = "Forward check" if spec.get("forward_check") else "Basket"
+    kind = ("Negative control" if spec.get("control")
+            else "Forward check" if spec.get("forward_check") else "Basket")
     p(f"# {kind} — {spec['bot']} {spec['timeframe']} {spec['start']} → {spec['end']}")
     p("")
     p(f"**Tier: `{result['tier']}`**")
@@ -758,6 +807,12 @@ def write_basket_md(out_root, result):
     if spec.get("forward_check"):
         p("In a forward check, `trades_ge_100` and `positive_years_ge_6` are "
           "informational; the edge and concentration gates decide the tier.")
+        p("")
+    if spec.get("control"):
+        p("This is a **negative control**: entries are a seeded coin flip and every "
+          "other mechanic is identical to the treatment. It is expected to lose "
+          "roughly its cost bill. The gates are printed as diagnostics; the tier is "
+          "`control` by construction and cannot be promoted.")
         p("")
 
     p("## Aggregate")
@@ -844,7 +899,11 @@ def write_basket_md(out_root, result):
     p("multi-symbol simulation. The intratrade bound applies every pair's interval")
     p("minimum equity at the same moment; it is a conservative upper bound, not the gate.")
     p("")
-    p("A rejected basket is a result. Do not drop losing pairs or tune on 2025.")
+    if spec.get("control"):
+        p("A control is not a candidate. Its job is to bound what no-entry-edge looks "
+          "like at this cost, so a future basket can be compared against it.")
+    else:
+        p("A rejected basket is a result. Do not drop losing pairs or tune on 2025.")
     p("")
 
     atomic_write(os.path.join(out_root, "basket.md"), "\n".join(lines))

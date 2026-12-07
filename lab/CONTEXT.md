@@ -280,10 +280,11 @@ reproducible.
   session that edits cTrader and forgets to mirror leaves the repo claiming a source that
   never ran. `tools/align.py --check` catches it; `--adopt` takes the deployed copy,
   `--deploy` pushes the mirror.
-- **Frozen files are frozen.** `basket.json` for `TrendBasketD1` still records per-pair
-  `path` values from the pre-migration workspace. They are informational only and are
-  covered by `SHA256SUMS`, so they are **not** hand-edited. The next legitimate re-freeze
-  regenerates them. Everything else in the tree is repo-relative.
+- **Frozen files are frozen.** The `basket.json` files for `TrendBasketD1` and
+  `RandomEntryD1` still record per-pair `path` values from the pre-migration workspace.
+  They are informational only and are covered by `SHA256SUMS`, so they are **not**
+  hand-edited. The next legitimate re-freeze regenerates them. Everything else in the
+  tree is repo-relative.
 - **Small samples.** Under ~100 trades is an anecdote. Say so.
 - **One side carries the result.** TrendRider's shorts were positive while longs lost
   €278. Always split.
@@ -307,6 +308,15 @@ reproducible.
   as if a single margined account produced it.
 - **A basket is pre-registered as a whole.** Adding or removing a pair after seeing a
   result is cherry-picking. A pair that loses stays in the aggregate.
+- **A negative control is not a candidate.** `tools/basket.py --control` runs the same
+  management with a random entry and labels the tier `control`. Its purpose is to bound
+  what no-entry-edge looks like at the same cost; it is never promoted and never gets a
+  held-out period. Compare gross per trade, not net.
+- **A rebuilt `.algo` stops resolving.** `dotnet build` replaces the file under
+  `~/cAlgo/Sources/Robots/`, but cTrader keeps the registration it loaded earlier; the
+  next `Backtesting.Start` fails with `robot_not_found` and no report is written.
+  Restart cTrader after any build before queueing a run. `tools/basket.py --build` now
+  does that automatically; `labrun.py --build` alone does not.
 - **An interrupted backtest can wedge the engine.** Killing the cTrader backtest child
   (or an aborted basket) can leave the next run spinning at 100% CPU forever with no
   log and no report; the run never starts. Symptom: the `cTrader.Mac backtest` child

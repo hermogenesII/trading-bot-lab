@@ -1,0 +1,10 @@
+{
+  "ExitPeriod": 20,
+  "AtrPeriod": 20,
+  "InitialStopAtr": 2,
+  "TrailingStopAtr": 2,
+  "EntryProbability": 0.05,
+  "Seed": 20261207,
+  "RiskPercent": 0.6,
+  "MaxSpreadPips": 2
+}

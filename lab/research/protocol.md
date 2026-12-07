@@ -92,7 +92,23 @@ The runner is `tools/basket.py`; the first basket is `TrendBasketD1`. The sessio
 is `sessions/basket.md`. The first basket was rejected on aggregate gross; a rejected
 basket is still a frozen result and stays in `research/index.md`.
 
-## 10. Never promote a backtest to real money
+## 10. Negative controls come before the next family
+
+A rejected basket is only interpretable against a baseline. Before the lab tests another
+entry rule, it runs the **same mechanics with a random entry** on the same universe,
+period and costs:
+
+- Keep the stop, trail, exit, sizing and spread cap identical; change only the signal,
+  so the difference in gross per trade belongs to the entry rule.
+- Make the control deterministic (a seeded, stateless draw) and pre-register the seed and
+  the entry probability. Never adjust either after seeing the result.
+- Compare **gross before costs per trade**. Both runs pay the same bill, so net
+  differences are not the comparison.
+- A control is not a strategy: it is recorded with tier `control` and cannot be promoted.
+
+The runner supports this with `--control`; the first control is `RandomEntryD1`.
+
+## 11. Never promote a backtest to real money
 
 Demo first, then a small live-forward test if the out-of-sample result holds. A backtest
 is a filter, not a promise.

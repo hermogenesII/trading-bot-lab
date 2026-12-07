@@ -10,8 +10,11 @@ falsify it.
    swing bots are uninvestable. See `first-experiment.md` before choosing.
 2. **Prefer the cheapest falsification.** A one-pair, one-year test that can kill the idea
    is better than a six-month engineering project.
-3. **Prefer lower frequency when costs are the killer.** Fixed cost per trade hurts fast
-   systems more than slow ones.
+3. **Match the frequency to the cost that dominates.** Commission is per trade, so a
+   slower system pays less of it. Swap is per *day*, so a slower system pays **more** of
+   it. In this lab swap was 96% of the cost at ~11-day holds (`review.md` §9), so
+   "trade less often" is not a cost fix here — it makes the dominant cost bigger. Prefer
+   shorter holds, or a side that is paid to be held.
 4. **Keep the parameter count small.** Two or three is a test; ten is a curve-fit.
 5. **If gross is negative, stop.** Costs did not cause the loss, and tuning the entry will
    not fix a missing edge.

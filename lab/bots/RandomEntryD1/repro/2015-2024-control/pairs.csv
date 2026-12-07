@@ -1,0 +1,11 @@
+pair,trades,net,gross_before_costs,profit_factor,wins,losses,win_rate_pct,commissions,swaps,max_drawdown_pct,positive_years,share_of_net_pct,repro
+GBPUSD,86,18.4,493.42,1.014,34,52,39.5,-16.24,-458.78,4.13,5,,/Users/hermogenesii/Documents/Default Project/ctrader-bots/RandomEntryD1/repro/2015-2024-control/gbpusd
+USDCHF,97,-336.63,380.46,0.828,31,66,32.0,-21.5,-695.59,10.17,3,,/Users/hermogenesii/Documents/Default Project/ctrader-bots/RandomEntryD1/repro/2015-2024-control/usdchf
+AUDUSD,85,-373.64,158.99,0.799,29,56,34.1,-13.3,-519.33,7.9,4,,/Users/hermogenesii/Documents/Default Project/ctrader-bots/RandomEntryD1/repro/2015-2024-control/audusd
+GBPJPY,102,-436.46,15.98,0.77,37,65,36.3,-21.42,-431.02,8.59,6,,/Users/hermogenesii/Documents/Default Project/ctrader-bots/RandomEntryD1/repro/2015-2024-control/gbpjpy
+EURUSD,104,-595.37,12.84,0.682,30,74,28.8,-22.14,-586.07,8.15,4,,/Users/hermogenesii/Documents/Default Project/ctrader-bots/RandomEntryD1/repro/2015-2024-control/eurusd
+NZDUSD,90,-727.1,-260.91,0.593,28,62,31.1,-11.38,-454.81,7.94,3,,/Users/hermogenesii/Documents/Default Project/ctrader-bots/RandomEntryD1/repro/2015-2024-control/nzdusd
+EURJPY,95,-800.6,-384.21,0.56,31,64,32.6,-24.3,-392.09,8.44,2,,/Users/hermogenesii/Documents/Default Project/ctrader-bots/RandomEntryD1/repro/2015-2024-control/eurjpy
+USDCAD,81,-811.19,-648.57,0.509,24,57,29.6,-20.72,-141.9,10.59,1,,/Users/hermogenesii/Documents/Default Project/ctrader-bots/RandomEntryD1/repro/2015-2024-control/usdcad
+USDJPY,75,-814.66,-531.23,0.453,19,56,25.3,-22.34,-261.09,8.43,1,,/Users/hermogenesii/Documents/Default Project/ctrader-bots/RandomEntryD1/repro/2015-2024-control/usdjpy
+EURGBP,83,-953.22,-546.52,0.462,23,60,27.7,-18.18,-388.52,10.72,1,,/Users/hermogenesii/Documents/Default Project/ctrader-bots/RandomEntryD1/repro/2015-2024-control/eurgbp
