@@ -216,8 +216,13 @@ decoded frames are bit-identical. The frame content is exact.
   capture window, not to the part a narrow crop keeps. A ~1,450 px 9:16 crop
   left the candles in a third of the band; 2,184 px keeps ~73% fill. Widening
   further pulls in the left-side order panel.
-- **Frames are not frozen.** They are too large for the repro folder; the run
-  folder stores numbers, the capture folder stores frames.
+- **Frames are frozen, the mp4 is not.** The frames live in the run folder as
+  `frames.mkv` (pixel-exact, RGB, 33 MB for 1,040 frames) and unpack on demand; the
+  `frames/` PNG folder beside it is local scratch and gitignored. The rendered `.mp4`
+  is **not bit-reproducible**: x264 is not deterministic across runs, and two renders of
+  identical code differ in about a third of the frames by a mean of 0.2/765 per pixel —
+  invisible, but enough to change the file hash. Verify a rebuild by decoding frames and
+  checking the numbers on the hold frame, never by comparing hashes.
 - **Data revisions are real.** Spotware M1 history can change between runs.
   Publish one pinned run and say so.
 - **Cost framing branches on sign.** A losing run gets "where the loss came
