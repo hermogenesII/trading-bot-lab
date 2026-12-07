@@ -230,6 +230,7 @@ lab/
   tools/campaign.py          # grid runner: slot rebuild, scoring, OOS, registry
   tools/basket.py            # multi-pair runner: frozen runs + aggregate report
   tools/verify_basket.py     # independent recompute + hash check of a basket
+  tools/align.py             # repo source <-> deployed source; --check/--deploy/--adopt
   research/
     protocol.md              # fair-test rules
     campaign.md              # campaign protocol + agent instruction
@@ -253,6 +254,9 @@ lab/
 ```
 
 The canonical code lives in cTrader's `~/cAlgo/Sources/...` because that is what builds.
+`lab/bots/<Bot>/src/<Bot>.cs` is a mirror of it, and `tools/align.py --check` is what keeps
+the mirror honest: it prints `DRIFT` and exits 2 the moment the two disagree. Run it after
+editing a bot, before freezing, and after any `--adopt`.
 After every frozen run, copy the exact `.cs` into `bots/<BotName>/src/` (the freezer does this
 automatically as `repro/<label>/source.cs`). If the source is missing, the run is not
 reproducible.
@@ -270,6 +274,12 @@ reproducible.
 - **Timeframe casing.** The report stores `h1`; the UI says `H1`. Normalise in filenames.
 - **Currency.** The account is EUR. A USD pair still reports in EUR. Don't mix symbols.
 - **Commission model.** Read it from the report; don't assume the broker's marketing page.
+- **Three copies, one truth.** A bot source exists in `~/cAlgo/Sources/Robots/` (what
+  builds), `lab/bots/<Bot>/src/` (the repo mirror) and `repro/<label>/source.cs` (what that
+  run was built from). The freezer writes the third and never touches the second, so a
+  session that edits cTrader and forgets to mirror leaves the repo claiming a source that
+  never ran. `tools/align.py --check` catches it; `--adopt` takes the deployed copy,
+  `--deploy` pushes the mirror.
 - **Frozen files are frozen.** `basket.json` for `TrendBasketD1` still records per-pair
   `path` values from the pre-migration workspace. They are informational only and are
   covered by `SHA256SUMS`, so they are **not** hand-edited. The next legitimate re-freeze

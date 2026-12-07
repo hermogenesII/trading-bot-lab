@@ -26,6 +26,10 @@ trading-bot-lab/
    entry in `lab/research/index.md` like any other.
 6. **Don't commit media.** `out/` is ignored; videos are rebuilt with
    `videokit`. Keep stills and docs.
+7. **The bot source in the repo is a mirror, and it must match.** cTrader builds
+   from `~/cAlgo/Sources/Robots/`; `lab/bots/<Bot>/src/` copies it. Run
+   `lab/tools/align.py --check` before freezing — drift means the repo is
+   claiming a source that never ran.
 
 ## How the two sides connect
 

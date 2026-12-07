@@ -42,6 +42,7 @@ lab/
   tools/campaign.py          # grid runner: slot rebuild, gates, OOS, registry
   tools/basket.py            # multi-pair runner: ten frozen runs + aggregate report
   tools/verify_basket.py     # independent recompute + hash check of a basket
+  tools/align.py             # repo mirror <-> cTrader's deployed source
   tools/labrunner/           # LabRunner plugin + auto-start helper
   campaigns/_template.json   # copy for a pre-registered parameter grid
   research/

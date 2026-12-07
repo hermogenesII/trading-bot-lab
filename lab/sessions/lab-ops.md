@@ -21,6 +21,9 @@ Rules:
   headless CLI.
 - Do not invent numbers. If a run is not frozen, it is not a result.
 - One bot per experiment session. Do not start testing a bot here.
+- The repo mirror and cTrader's deployed source are two copies of one file. Keep them equal:
+  `/usr/bin/python3 lab/tools/align.py --check` must exit 0 before you freeze anything, and
+  fix drift with `--adopt` (take the deployed copy) or `--deploy` (push the mirror).
 
 First task, read-only:
 

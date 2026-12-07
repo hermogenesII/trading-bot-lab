@@ -50,6 +50,8 @@ Workflow:
 2. Scaffold `lab/bots/<BotName>/README.md` and `lab/bots/<BotName>/src/`.
 3. Write the cBot in ~/cAlgo/Sources/Robots/<BotName>/<BotName>/<BotName>.cs. Keep it
    small, readable and buildable. No martingale, no grid, no hidden recovery logic.
+   Then mirror it into `lab/bots/<BotName>/src/` and prove the two agree:
+   `/usr/bin/python3 lab/tools/align.py --check --bot <BotName>` must exit 0.
 4. Build and run it through the lab tools. Do not hand-enter symbol, timeframe, period or
    deposit in the cTrader UI.
 5. When the run is frozen, verify the checks block, analyse it, write the verdict in
