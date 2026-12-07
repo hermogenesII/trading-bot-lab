@@ -9,6 +9,9 @@ negative. `review.md` §9 then calibrates that result against a random-entry con
 the breakout has no measurable edge, and the cost bill is ~3× the largest effect this
 sample can resolve. `review.md` §10 then prices that cost bill directly: it is 96%
 swap, and the swap schedule never pays enough to be worth trading for (`carry.md`).
+The eighth row, `MeanRevBasketD1`, tests the one design the cost model allows — a
+3-day hold at the same stop distance — and cuts the bill to €1.90/trade. The gross
+edge is still absent (`review.md` §11).
 
 | Bot | Pair | TF | Period | Trades | Net | Gross | PF | Max DD | Fees | Verdict | Repro |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---|---|
@@ -19,6 +22,7 @@ swap, and the swap schedule never pays enough to be worth trading for (`carry.md
 | SessionRangeBreakH1 (second market) | GBPUSD | H1 | 2025 screen | 246 | −€3,678.05 | −€2,889.43 | 0.74 | 39.61% | −€788.62 | Rejected — negative gross on both pairs; family closed | `SessionRangeBreakH1/repro/2025-gbpusd-h1/` |
 | MeanRevEURGBP (Bollinger 20/2.0, ADX<25) | EURGBP | H4 | 2025 screen | 44 | −€443.50 | −€154.69 | 0.771 | 6.23% | −€288.81 | Rejected — negative gross; small sample; not advanced | `MeanRevEURGBP/repro/2025-eurgbp-h4/` |
 | TrendBasketD1 (Donchian 55/20, 2×ATR trail, 0.6% risk) | 10 FX pairs (basket) | D1 | 2015–2024 | 689 | −€5,836.21 | −€2,463.27 | 0.614 | 6.09% | −€3,372.94 | Rejected — aggregate gross negative, 1/10 positive years; 2025 not run | `TrendBasketD1/repro/2015-2024-basket/` |
+| MeanRevBasketD1 (Bollinger 20/2.0 + ADX<25, 3-bar cap) | 10 FX pairs (basket) | D1 | 2015–2024 | 1044 | −€2,412.56 | −€431.48 | 0.825 | 2.50% | −€1,981.08 | Rejected — gross flat, CI [−€2.28, +€1.46]/trade, 2/10 positive years; cost bar €1.90/trade | `MeanRevBasketD1/repro/2015-2024-basket/` |
 
 Basket row note: net, gross and fees are the **sum of ten independent €10,000 silos**
 (€100,000 total), not one account. Max DD is the equal-weight €10,000 portfolio
@@ -54,7 +58,7 @@ in the results table above.
 
 | Bot | Session | Config | Status | Next check |
 |---|---|---|---|---|
-| MeanRevBasketD1 | basket (pre-registered) | 10 FX pairs, D1, 2015–2024, Bollinger 20/2.0 + ADX(14)<25, 2×ATR(20) stop, 3-bar cap, 0.6% risk | running | gross per trade vs the ~€1.9 cost bar (`MeanRevBasketD1/README.md`) |
+| — | — | — | — | — |
 
 ## How to read this
 

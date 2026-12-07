@@ -15,7 +15,9 @@ falsify it.
    it. In this lab swap was 96% of the cost at ~11-day holds (`review.md` §10, which
    measures the schedule directly), so
    "trade less often" is not a cost fix here — it makes the dominant cost bigger. Prefer
-   shorter holds, or a side that is paid to be held.
+   shorter holds, or a side that is paid to be held. The caveat, measured in §11: cutting
+   days only cuts the bill if the stop distance is held constant. Shortening the
+   timeframe tightens the stop, multiplies the position and gives the saving back.
 4. **Keep the parameter count small.** Two or three is a test; ten is a curve-fit.
 5. **If gross is negative, stop.** Costs did not cause the loss, and tuning the entry will
    not fix a missing edge.
@@ -68,6 +70,11 @@ decisions and a real risk of missing the move you were trying to catch.
 Bollinger/RSI extremes with a regime filter. The win rate will look good; the average win
 will be small. Costs and one trend day can erase a month. Test it on a genuinely ranging
 cross, not on EURUSD in a trending year, and report the tail.
+
+**Tested and closed.** EURGBP H4 2025 (44 trades, gross −€3.5/trade) and then ten pairs D1
+2015–2024 with a 3-bar cap (`MeanRevBasketD1`): 1,044 trades, gross −€0.41/trade
+(CI [−€2.28, +€1.46]), 46% win rate, 0.96 payoff, 2/10 positive years. The 3-day cap that
+makes the cost affordable is also what removes the reversion. See `review.md` §11.
 
 ### 4. Session range breakout
 
@@ -136,15 +143,22 @@ The lesson was not "try the fourth indicator"; it was "stop testing one pair for
 year."
 
 The breadth experiment that followed is also closed: `TrendBasketD1` (rejected, gross
-negative), `RandomEntryD1` (the control, gross-flat), and family 7 above (measured, no
-carry available). Nothing is queued. Before choosing the next family, read `review.md`
-§10 — the cost model leaves one lever, time in the market, and it does not create edge.
+negative), `RandomEntryD1` (the control, gross-flat), `MeanRevBasketD1` (rejected, gross
+flat at a €1.90/trade bill), and family 7 above (measured, no carry available). Nothing is
+queued. Before choosing the next family, read `review.md` §10 and §11 — the cost model is
+solved (the bill is linear in days at a fixed stop distance), and no entry tested so far
+has a gross edge. The open problem is the payoff shape, not the parameters.
 
 For a future single-pair idea, the cheapest useful spread is still:
 
 1. A low-frequency trend rule on a pair with a large D1 range relative to spread.
 2. An intraday structure with a time stop, on a market where the spread is small.
 3. The opposite regime (mean reversion) on a genuinely ranging cross.
+
+Item 3 is now closed at both frequencies (`MeanRevBasketD1`), and item 1 was closed by
+`TrendBasketD1` across ten pairs. What has not been tested at breadth is a rule whose
+winners are allowed to run *while the cost stays near €2/trade* — a payoff above ~1.3,
+not another indicator.
 
 Run them in separate sessions, with the same costs, and let the out-of-sample period
 decide. If the gross edge is negative, stop; do not tune the entry.

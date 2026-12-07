@@ -286,6 +286,7 @@ frozen run on the holding-time axis:
 | Hours | TrendRiderBot | 6.1 h | 55% | gross −€161 |
 | One day | TrendPullbackH4 | 20.0 h | 88% | **gross +€406**, swap −€706, net −€393 |
 | One day | MeanRevEURGBP | 1.0 d | 68% | gross −€155 |
+| Three days | MeanRevBasketD1 | 4.05 d | 88% | **cost €1.90/trade**, gross −€0.41/trade |
 | Multi-day | TrendBasketD1, RandomEntryD1, ChannelBreakD1 | 6–22 d | 95–98% | gross ≈ 0, bill decides |
 
 Both ends of the axis are tested and both lose, for different reasons: the intraday runs
@@ -300,3 +301,52 @@ Any test of it has to be pre-registered as a *cost* hypothesis (same signal, sho
 hold, stated gate), run on a held-out period, and reported even if the gate fails.
 
 
+## 11. The cost bar can be moved — the edge still does not appear
+
+§10a left one response untested: shorten the hold **without** tightening the stop. It
+matters because swap per trade is approximately
+
+```
+swap/trade  ≈  risk × 5.2%/yr × days-in-market / stop-distance%
+```
+
+so cutting days and cutting the stop distance move the bill in opposite directions. The
+H4 mean-reversion screen did both at once (1.5×ATR H4 is a fifth to a quarter of a
+2×ATR(20) D1 stop), which multiplied the position and paid **€6.56/trade** — more than the
+trend basket, not less. `MeanRevBasketD1` changed only the days: D1 entries, the same
+2×ATR(20) stop, a 3-bar cap.
+
+**The prediction, made before the run:** €1.7–1.8 of swap + €0.22 commission = €1.9–2.0
+per trade. **Realised: €1.90.** The cost lever is real, it is repeatable, and it is now
+measured at three points on the same account: €6.56 (1-day H4), €5.03 (8.7-day D1),
+€1.90 (3-day D1).
+
+| | `TrendBasketD1` | `MeanRevBasketD1` |
+|---|---:|---:|
+| Trades | 689 | 1,044 |
+| Hold (median) | 8.64 d | 4.05 d |
+| Gross/trade | −€3.58 | **−€0.41** [−2.28, +1.46] |
+| Cost/trade | €5.03 | **€1.90** |
+| Net | −€5,836 | −€2,413 |
+| PF | 0.614 | 0.825 |
+| Positive years | 1/10 | 2/10 |
+
+The bill fell by 62% and the gross edge did not move: still negative, still indistinguishable
+from zero, still 2/10 positive years. The payoff explains it. The rule won 46% with a 0.96
+payoff — a coin flip — because the 3-day cap exits exactly the trades that need longer to
+revert. A mean-reversion rule whose winners are cut at three days is not the rule that was
+supposed to have an edge.
+
+Three conclusions the lab can now state without hedging:
+
+- **The cost model is solved.** At a fixed stop distance the bill is linear in days and
+  the arithmetic predicts it to the euro. Cost is no longer the open question.
+- **No entry has shown a gross edge.** Seven rules plus a control, across H1, H4 and D1,
+  on 2015–2024 and one 2025 screen: gross per trade is zero or negative every time, and
+  the two confidence intervals that exist both span zero.
+- **The remaining lever is the payoff, not the parameters.** A system that wins 46% with a
+  0.96 payoff needs a 52%+ hit rate to break even; no band width or ADX threshold changes
+  that. A retest needs a rule whose *shape* is different — a payoff above ~1.3 with the
+  same cost bar — not a retune.
+
+Mean reversion is closed at both frequencies. Nothing is queued.

@@ -1,7 +1,13 @@
 # MeanRevBasketD1 — Bollinger mean reversion across ten FX pairs
 
-Status: **pre-registered, not yet run.** This file was written and committed before the
-first backtest. Nothing below was chosen after seeing a result on the verdict period.
+Status: **rejected** — the 2015–2024 basket failed on gross and net. 2025 was not run;
+it stays held out and untouched. Frozen aggregate:
+[`repro/2015-2024-basket/`](repro/2015-2024-basket/) (verified by
+`tools/verify_basket.py`, exit 0).
+
+The headline: **the cost design worked to the euro (€1.90/trade, predicted €1.9–2.0) and
+the edge did not appear** (−€0.41/trade gross, CI includes zero). Mean reversion is now
+rejected at both H4 and D1.
 
 ## Why this experiment
 
@@ -97,6 +103,98 @@ breadth, not a margined multi-symbol account.
 The CI is trade-level and is therefore optimistic — ten pairs trade the same days. The
 yearly gate (6/10) is the real breadth test; a year-clustered CI is reported next to the
 trade-level one and is not gated.
+
+## Result — 2015-01-01 → 2024-12-31
+
+Frozen in [`repro/2015-2024-basket/`](repro/2015-2024-basket/), tier **`rejected`**.
+Ten runs complete, every per-run check passed, `verify_basket.py` exit 0.
+
+| | 10 × €10,000 silos | Equal-weight €10,000 portfolio |
+|---|---:|---:|
+| Trades | 1,044 (482 W / 562 L) | — |
+| Net | **−€2,412.56** | −€241.26 (−2.41%) |
+| Gross before costs | −€431.48 | −€43.15 |
+| Gross per trade (95% CI) | **−€0.41** [−€2.28, +€1.46] | — |
+| Gross per trade, year-clustered CI | — | [−€2.75, +€1.92] |
+| Cost per trade | €1.90 (€0.23 commission + €1.67 swap) | — |
+| Profit factor | 0.825 | — |
+| Win rate / payoff | 46.17% / 0.962 | — |
+| Average win / loss | €23.60 / −€24.53 | — |
+| Max drawdown | — | −2.50% (intratrade bound −2.66%) |
+| Positive years | 2 / 10 (2021 +€169, 2023 +€499) | — |
+| Top-3 wins, share of gross profit | 2.9% | — |
+| Pairs with trades | 10 / 10 | — |
+| Long / short net | −€732.15 (PF 0.888) / −€1,680.41 (PF 0.769) | — |
+
+### The cost model held
+
+Predicted before the run: €1.7–1.8 of swap plus €0.22 of commission at a 3-day cap, so
+**€1.9–2.0 per trade**. Realised: **€1.90** (€1.67 swap, €0.23 commission). The median
+hold is 4.05 calendar days, because three D1 bars span a weekend; swap accrues on the
+three trading days, which is why the bill matched the trading-day arithmetic and not the
+calendar one.
+
+That is the useful part of this experiment. The same €10,000 silo paid **€5.03/trade** in
+the 8.7-day trend basket and **€6.56/trade** in the 1-day H4 mean-reversion screen. Cutting
+the hold to three D1 bars, with the stop distance unchanged, cut the bill by **62%**. The
+cost lever is real and it is now measured twice.
+
+### The edge did not appear
+
+Gross per trade is −€0.41, and both confidence intervals include zero. The point estimate
+is negative and the 2/10 positive-year count is the same failure mode as the trend basket,
+at a fifth of the cost.
+
+The payoff is the diagnosis. Mean reversion is supposed to win often and small; this run
+won 46% of the time with a 0.96 payoff — a symmetric coin flip. A rule that exits 56% of
+its trades at a fixed time is not harvesting a reversion; it is harvesting whatever the
+price did in three days. Gross per trade by time in market:
+
+| Hold | Trades | Gross/trade |
+|---|---:|---:|
+| ≤ 1 calendar day | 24 | +€5.98 |
+| 1–2 days | 71 | −€1.50 |
+| 2–3 days | 366 | −€0.35 |
+| 3+ days (the 3-bar cap, weekend-spanning) | 583 | −€0.59 |
+
+The cap is 3 D1 bars, which is 4.05 calendar days at the median because bars span
+weekends — the same reason the swap bill matched the trading-day arithmetic. The cap
+bucket is the largest and it is negative. The only positive bucket is 24 trades — noise,
+not a signal, and it is the population the cap already keeps.
+
+### Per pair
+
+| Pair | Trades | Net | Gross | PF | Positive years |
+|---|---:|---:|---:|---:|---:|
+| EURGBP | 106 | €344.84 | €576.32 | 1.312 | 7 |
+| USDJPY | 94 | €189.85 | €455.84 | 1.14 | 5 |
+| AUDUSD | 106 | €32.09 | €218.35 | 1.025 | 4 |
+| EURUSD | 107 | −€64.30 | €180.61 | 0.949 | 6 |
+| GBPUSD | 126 | −€256.14 | −€44.59 | 0.844 | 3 |
+| USDCHF | 103 | −€297.78 | −€69.03 | 0.795 | 3 |
+| NZDUSD | 89 | −€477.82 | −€284.88 | 0.577 | 3 |
+| USDCAD | 107 | −€535.83 | −€432.40 | 0.617 | 3 |
+| EURJPY | 103 | −€604.44 | −€440.42 | 0.586 | 2 |
+| GBPJPY | 103 | −€743.03 | −€591.28 | 0.564 | 3 |
+
+Four pairs have positive gross, six negative, and the negatives are larger. No pair
+carries the aggregate (top-3 wins are 2.9% of gross profit); no pair is worth dropping.
+
+**EURGBP is the best pair here** — +€576 gross, 7/10 positive years — and it is the pair
+whose 2025 H4 screen was rejected at −€3.5/trade. That is the lab's own rule working in
+both directions: one pair-year is an anecdote, and the aggregate is the verdict. It also
+means the 2025 screen was not evidence that EURGBP fails to mean-revert.
+
+## Verdict
+
+**Rejected.** Gross is negative and indistinguishable from zero, and only 2/10 years are
+positive. Costs did not cause the loss: at €1.90/trade the system needs an edge of about
+€2/trade, and the measured edge is −€0.41 with an interval that spans zero.
+
+Mean reversion is closed for this account at both tested frequencies — H4 (EURGBP, 2025,
+−€3.5/trade gross) and D1 (ten pairs, ten years, −€0.41/trade). A retune of the bands, the
+ADX threshold or the time stop is not a new test; the payoff structure, not the parameters,
+is what failed.
 
 ## Falsification
 

@@ -244,11 +244,13 @@ def hold_map(runs_root):
     short = [(k, v) for k, v in runs.items() if st.median(v["held"]) < 0.5]
     long_ = [(k, v) for k, v in runs.items() if st.median(v["held"]) > 4]
     zero_swap = [k for k, v in short if abs(v["swap"]) < 0.01]
+    shares = [100 * abs(v["swap"]) / (abs(v["swap"]) + abs(v["comm"])) for _, v in long_]
     w(f"\n**{len(short)} runs hold under half a day.** At the fastest "
       f"({', '.join(k[1] for k in zero_swap)}) swap is exactly zero and commission "
       f"is the whole bill; they are gross-negative before any cost is charged. "
-      f"**{len(long_)} runs hold over four days**, where swap is 95–98% of the bill "
-      f"and gross per trade is within a few euro of zero.\n")
+      f"**{len(long_)} runs hold over four days**, where swap is "
+      f"{min(shares):.0f}–{max(shares):.0f}% of the bill and gross per trade is "
+      f"within a few euro of zero.\n")
     best = max(runs.items(), key=lambda kv: kv[1]["gross"])
     if best[1]["gross"] > 0:
         (bot, run), a = best
@@ -259,9 +261,13 @@ def hold_map(runs_root):
           f"€{abs(a['swap']):,.0f}. That is one pair, one year, {a['n']} trades — an "
           f"anecdote by this lab's own rule — but it is the only row where the cost "
           f"model is the sole difference between profit and loss.\n")
-    w("So \"trade shorter to pay less swap\" is not an untested idea here. It has "
-      "been run at the far end of the axis, and the cost it saves is replaced by "
-      "commission on many more trades.\n")
+    w("Two rows on this map are the same idea with two different cost models. "
+      "`MeanRevEURGBP` (H4) shortened the hold by tightening the stop, which "
+      "multiplied the position size and paid €6.56/trade in costs. "
+      "`MeanRevBasketD1` (D1, 3-bar cap) shortened the hold at the same stop "
+      "distance and paid €1.90/trade — under two-fifths of the trend basket's "
+      "bill. Shortening the hold is a cost lever only if the stop distance is "
+      "held; shortening the timeframe tightens the stop and cancels the saving.\n")
     return "\n".join(out)
 
 

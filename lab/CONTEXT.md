@@ -309,6 +309,12 @@ reproducible.
   proposing an experiment: a higher timeframe with the same hold time *increases* cost;
   "trade less often" only helps if the hold shortens too; and no pair-side is paid enough
   to fund the hedge leg. Commission is rounding error by comparison (€0.22/trade).
+- **Cost per trade ≈ risk × 5.2%/yr × days / stop-distance%.** Measured at three points on
+  the same €10,000 silo: €6.56 (1-day H4, 1.5×ATR stop), €5.03 (8.7-day D1, 2×ATR stop),
+  €1.90 (3-day D1, same 2×ATR stop). Cutting the hold only cuts the bill if the stop
+  distance is held: shortening the *timeframe* tightens the stop, multiplies the position
+  and gives the saving back. The arithmetic predicted €1.9–2.0 for the last of those and
+  the run paid €1.90 (`review.md` §11).
 - **One side carries the result.** TrendRider's shorts were positive while longs lost
   €278. Always split.
 - **`parameterValues` is ignored.** cTrader 5.9.162 runs `Backtesting.Start` with the
