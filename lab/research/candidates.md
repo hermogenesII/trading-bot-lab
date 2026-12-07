@@ -34,9 +34,10 @@ The seventh test was not another one-off indicator rule. `TrendBasketD1` ran a
 time-series momentum basket on ten pairs over ten years, with the verdict on the
 aggregate. It was **rejected**: 689 trades, aggregate gross −€2,463.27, net −€5,836.21,
 PF 0.614, 1/10 positive years. Breadth did not rescue the rule. See `review.md` §8 before
-proposing the next experiment: the open families are cost-aware mean reversion, carry,
-and cross-sectional momentum, each of which needs a pre-registered basket rather than
-another single-pair screen.
+proposing the next experiment: the open families are volatility contraction (§5) and
+cross-sectional momentum (§6), each of which needs a pre-registered basket rather than
+another single-pair screen. The two families that used to sit beside them are closed —
+mean reversion by `MeanRevBasketD1` (§3) and carry by the swap study (§7).
 
 ## The menu
 
