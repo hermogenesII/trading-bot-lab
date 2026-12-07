@@ -86,6 +86,7 @@ Every field is optional. Defaults come from the run:
 |---|---|
 | `−€240.38`, `−24.0%` | `summary.net`, `summary.roi_pct` |
 | `114 trades · 29.8% · PF 0.67` | `summary` |
+| `PF —` in the live ticker before trade 20 | `stats.pf_text` (`PF_MIN_TRADES`) |
 | `20 long trades lost in a row` | longest losing run of `buy` trades in `trades.csv` |
 | `23 Jan → 2 May` | close dates of the first and last trade in that run |
 | `3 / 12` green months | monthly P&L from `trades.csv` |
@@ -103,6 +104,12 @@ Two consequences:
   string editing.
 - If a run has no long losing streak, the streak cards and the cut hook adapt
   instead of printing a false claim.
+- Profit factor is withheld (`PF —`) until 20 trades have closed. Over three
+  trades the 2024 run reads PF 3.06 — two wins and a loss, correct arithmetic and
+  no evidence — and a single frame of that is quotable in a way the run is not.
+  The trade count sits beside the dash, so nothing is hidden. `PF_MIN_TRADES`
+  lives in `videokit/stats.py` and applies to the live ticker and the cards
+  alike; it is not a per-video setting.
 
 ---
 

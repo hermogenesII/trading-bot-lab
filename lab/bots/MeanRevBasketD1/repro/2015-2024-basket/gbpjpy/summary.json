@@ -1,0 +1,660 @@
+{
+  "period": {
+    "start": "2015-01-01T00:00:00",
+    "end": "2024-12-31T00:00:00"
+  },
+  "symbol": "GBPJPY",
+  "timeframe": "D1",
+  "broker": "",
+  "cbot_name": "MeanRevBasketD1",
+  "currency": "EUR",
+  "starting_capital": 10000.0,
+  "ending_balance": 9256.97,
+  "ending_equity": 9256.97,
+  "net": -743.03,
+  "roi_pct": -7.43,
+  "trades": 103,
+  "wins": 40,
+  "losses": 63,
+  "win_rate_pct": 38.83,
+  "profit_factor": 0.564,
+  "expectancy": -7.21,
+  "average_win": 23.99,
+  "average_loss": -27.03,
+  "payoff_ratio": 0.888,
+  "commissions": -22.04,
+  "swaps": -129.71,
+  "fees": -151.75,
+  "fees_pct_of_abs_net": 20.4,
+  "gross_before_costs": -591.28,
+  "max_drawdown_pct": -8.2,
+  "report_max_equity_drawdown_pct": 8.34,
+  "max_losing_streak": 8,
+  "max_winning_streak": 5,
+  "longest_losing_streak_dates": {
+    "trades": 8,
+    "start": "2016-09-26T21:00:00",
+    "end": "2017-09-15T08:51:00",
+    "net": -226.92
+  },
+  "longest_winning_streak_dates": {
+    "trades": 5,
+    "start": "2020-02-06T22:05:00",
+    "end": "2020-05-20T21:05:00",
+    "net": 132.63
+  },
+  "longs": {
+    "trades": 50,
+    "wins": 20,
+    "losses": 30,
+    "net": -351.7,
+    "gross_win": 495.96,
+    "gross_loss": 847.66,
+    "profit_factor": 0.585,
+    "max_losing_streak": 14,
+    "max_winning_streak": 5,
+    "max_losing_streak_dates": {
+      "trades": 14,
+      "start": "2015-01-08T22:05:00",
+      "end": "2018-02-14T22:05:00",
+      "net": -327.29
+    },
+    "max_winning_streak_dates": {
+      "trades": 5,
+      "start": "2020-02-06T22:05:00",
+      "end": "2020-11-03T22:05:00",
+      "net": 134.65
+    },
+    "largest_win": 61.21,
+    "largest_loss": -71.71,
+    "average_trade": -7.03
+  },
+  "shorts": {
+    "trades": 53,
+    "wins": 20,
+    "losses": 33,
+    "net": -391.33,
+    "gross_win": 463.77,
+    "gross_loss": 855.1,
+    "profit_factor": 0.542,
+    "max_losing_streak": 8,
+    "max_winning_streak": 4,
+    "max_losing_streak_dates": {
+      "trades": 8,
+      "start": "2021-02-02T22:05:00",
+      "end": "2022-09-11T21:05:00",
+      "net": -153.04
+    },
+    "max_winning_streak_dates": {
+      "trades": 4,
+      "start": "2017-11-02T21:00:00",
+      "end": "2018-01-10T22:05:00",
+      "net": 148.95
+    },
+    "largest_win": 82.17,
+    "largest_loss": -60.57,
+    "average_trade": -7.38
+  },
+  "monthly": {
+    "2015-01": {
+      "trades": 1,
+      "net": -21.15,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2015-03": {
+      "trades": 2,
+      "net": -56.42,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2015-08": {
+      "trades": 2,
+      "net": -61.93,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2015-11": {
+      "trades": 1,
+      "net": 28.14,
+      "wins": 1,
+      "win_rate_pct": 100.0
+    },
+    "2015-12": {
+      "trades": 1,
+      "net": -12.18,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2016-04": {
+      "trades": 1,
+      "net": -46.3,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2016-05": {
+      "trades": 1,
+      "net": -12.16,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2016-06": {
+      "trades": 1,
+      "net": -23.25,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2016-09": {
+      "trades": 3,
+      "net": -14.94,
+      "wins": 1,
+      "win_rate_pct": 33.3
+    },
+    "2016-10": {
+      "trades": 1,
+      "net": -12.07,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2016-11": {
+      "trades": 1,
+      "net": -20.53,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2017-01": {
+      "trades": 1,
+      "net": -31.02,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2017-04": {
+      "trades": 1,
+      "net": -15.88,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2017-08": {
+      "trades": 1,
+      "net": -32.87,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2017-09": {
+      "trades": 2,
+      "net": -107.74,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2017-11": {
+      "trades": 1,
+      "net": 33.31,
+      "wins": 1,
+      "win_rate_pct": 100.0
+    },
+    "2017-12": {
+      "trades": 2,
+      "net": 33.47,
+      "wins": 2,
+      "win_rate_pct": 100.0
+    },
+    "2018-01": {
+      "trades": 2,
+      "net": 58.0,
+      "wins": 1,
+      "win_rate_pct": 50.0
+    },
+    "2018-02": {
+      "trades": 1,
+      "net": -7.41,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2018-03": {
+      "trades": 1,
+      "net": 34.35,
+      "wins": 1,
+      "win_rate_pct": 100.0
+    },
+    "2018-04": {
+      "trades": 1,
+      "net": -24.45,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2018-05": {
+      "trades": 2,
+      "net": -55.71,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2018-07": {
+      "trades": 1,
+      "net": -16.03,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2018-08": {
+      "trades": 2,
+      "net": -72.67,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2018-09": {
+      "trades": 1,
+      "net": -20.46,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2018-10": {
+      "trades": 2,
+      "net": -29.51,
+      "wins": 1,
+      "win_rate_pct": 50.0
+    },
+    "2018-12": {
+      "trades": 1,
+      "net": 26.72,
+      "wins": 1,
+      "win_rate_pct": 100.0
+    },
+    "2019-02": {
+      "trades": 2,
+      "net": -61.21,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2019-03": {
+      "trades": 1,
+      "net": 4.77,
+      "wins": 1,
+      "win_rate_pct": 100.0
+    },
+    "2019-04": {
+      "trades": 1,
+      "net": 38.32,
+      "wins": 1,
+      "win_rate_pct": 100.0
+    },
+    "2019-05": {
+      "trades": 2,
+      "net": -85.65,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2019-09": {
+      "trades": 1,
+      "net": -20.38,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2019-10": {
+      "trades": 1,
+      "net": -58.95,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2020-02": {
+      "trades": 2,
+      "net": 51.45,
+      "wins": 2,
+      "win_rate_pct": 100.0
+    },
+    "2020-03": {
+      "trades": 1,
+      "net": 9.08,
+      "wins": 1,
+      "win_rate_pct": 100.0
+    },
+    "2020-05": {
+      "trades": 2,
+      "net": 72.1,
+      "wins": 2,
+      "win_rate_pct": 100.0
+    },
+    "2020-06": {
+      "trades": 2,
+      "net": -73.59,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2020-07": {
+      "trades": 1,
+      "net": -48.78,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2020-08": {
+      "trades": 1,
+      "net": -4.88,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2020-11": {
+      "trades": 2,
+      "net": 42.29,
+      "wins": 2,
+      "win_rate_pct": 100.0
+    },
+    "2021-01": {
+      "trades": 2,
+      "net": 24.19,
+      "wins": 2,
+      "win_rate_pct": 100.0
+    },
+    "2021-02": {
+      "trades": 2,
+      "net": -28.3,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2021-05": {
+      "trades": 1,
+      "net": -7.96,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2021-06": {
+      "trades": 1,
+      "net": -54.98,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2021-08": {
+      "trades": 1,
+      "net": -31.99,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2021-09": {
+      "trades": 1,
+      "net": 61.21,
+      "wins": 1,
+      "win_rate_pct": 100.0
+    },
+    "2021-10": {
+      "trades": 2,
+      "net": -47.02,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2021-12": {
+      "trades": 2,
+      "net": -61.86,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2022-01": {
+      "trades": 1,
+      "net": 14.53,
+      "wins": 1,
+      "win_rate_pct": 100.0
+    },
+    "2022-03": {
+      "trades": 2,
+      "net": 9.07,
+      "wins": 1,
+      "win_rate_pct": 50.0
+    },
+    "2022-06": {
+      "trades": 1,
+      "net": -33.29,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2022-08": {
+      "trades": 1,
+      "net": 2.58,
+      "wins": 1,
+      "win_rate_pct": 100.0
+    },
+    "2022-09": {
+      "trades": 4,
+      "net": -13.24,
+      "wins": 2,
+      "win_rate_pct": 50.0
+    },
+    "2022-10": {
+      "trades": 1,
+      "net": 2.68,
+      "wins": 1,
+      "win_rate_pct": 100.0
+    },
+    "2022-11": {
+      "trades": 1,
+      "net": 21.18,
+      "wins": 1,
+      "win_rate_pct": 100.0
+    },
+    "2022-12": {
+      "trades": 1,
+      "net": -1.4,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2023-02": {
+      "trades": 1,
+      "net": 2.13,
+      "wins": 1,
+      "win_rate_pct": 100.0
+    },
+    "2023-03": {
+      "trades": 2,
+      "net": 26.86,
+      "wins": 2,
+      "win_rate_pct": 100.0
+    },
+    "2023-04": {
+      "trades": 1,
+      "net": -2.12,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2023-05": {
+      "trades": 1,
+      "net": 20.77,
+      "wins": 1,
+      "win_rate_pct": 100.0
+    },
+    "2023-08": {
+      "trades": 1,
+      "net": -5.88,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2023-09": {
+      "trades": 1,
+      "net": -4.85,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2023-10": {
+      "trades": 1,
+      "net": 36.83,
+      "wins": 1,
+      "win_rate_pct": 100.0
+    },
+    "2023-11": {
+      "trades": 2,
+      "net": -14.41,
+      "wins": 1,
+      "win_rate_pct": 50.0
+    },
+    "2023-12": {
+      "trades": 1,
+      "net": 17.6,
+      "wins": 1,
+      "win_rate_pct": 100.0
+    },
+    "2024-01": {
+      "trades": 2,
+      "net": -7.49,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2024-02": {
+      "trades": 1,
+      "net": 8.49,
+      "wins": 1,
+      "win_rate_pct": 100.0
+    },
+    "2024-03": {
+      "trades": 1,
+      "net": 18.53,
+      "wins": 1,
+      "win_rate_pct": 100.0
+    },
+    "2024-04": {
+      "trades": 2,
+      "net": -100.92,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2024-05": {
+      "trades": 1,
+      "net": 44.01,
+      "wins": 1,
+      "win_rate_pct": 100.0
+    },
+    "2024-06": {
+      "trades": 1,
+      "net": -20.88,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    },
+    "2024-10": {
+      "trades": 1,
+      "net": 31.4,
+      "wins": 1,
+      "win_rate_pct": 100.0
+    },
+    "2024-11": {
+      "trades": 2,
+      "net": -5.2,
+      "wins": 1,
+      "win_rate_pct": 50.0
+    },
+    "2024-12": {
+      "trades": 1,
+      "net": -27.18,
+      "wins": 0,
+      "win_rate_pct": 0.0
+    }
+  },
+  "yearly": {
+    "2015": {
+      "trades": 7,
+      "net": -123.54,
+      "wins": 1,
+      "win_rate_pct": 14.3
+    },
+    "2016": {
+      "trades": 8,
+      "net": -129.25,
+      "wins": 1,
+      "win_rate_pct": 12.5
+    },
+    "2017": {
+      "trades": 8,
+      "net": -120.73,
+      "wins": 3,
+      "win_rate_pct": 37.5
+    },
+    "2018": {
+      "trades": 14,
+      "net": -107.17,
+      "wins": 4,
+      "win_rate_pct": 28.6
+    },
+    "2019": {
+      "trades": 8,
+      "net": -183.1,
+      "wins": 2,
+      "win_rate_pct": 25.0
+    },
+    "2020": {
+      "trades": 11,
+      "net": 47.67,
+      "wins": 7,
+      "win_rate_pct": 63.6
+    },
+    "2021": {
+      "trades": 12,
+      "net": -146.71,
+      "wins": 3,
+      "win_rate_pct": 25.0
+    },
+    "2022": {
+      "trades": 12,
+      "net": 2.11,
+      "wins": 7,
+      "win_rate_pct": 58.3
+    },
+    "2023": {
+      "trades": 11,
+      "net": 76.93,
+      "wins": 7,
+      "win_rate_pct": 63.6
+    },
+    "2024": {
+      "trades": 12,
+      "net": -59.24,
+      "wins": 5,
+      "win_rate_pct": 41.7
+    }
+  },
+  "green_months": 28,
+  "total_months": 74,
+  "best_month": {
+    "month": "2020-05",
+    "net": 72.1
+  },
+  "worst_month": {
+    "month": "2017-09",
+    "net": -107.74
+  },
+  "top3_wins_pct_of_gross_profit": 19.9,
+  "largest_win": 82.17,
+  "largest_loss": -71.71,
+  "data_source": {
+    "type": "m1BarsFromServer",
+    "isCustom": false,
+    "customName": null
+  },
+  "spread": {
+    "type": "fixed",
+    "min": null,
+    "max": null,
+    "value": 0.3
+  },
+  "commission_model": {
+    "type": "usdPerMillionUsdVolume",
+    "value": 30,
+    "applyCommissionAutomatically": false
+  },
+  "account_type": "hedging",
+  "leverage": 100,
+  "utc_offset": 0,
+  "checks": {
+    "trades_match_report": true,
+    "net_match_report": true,
+    "profit_factor_match_report": true,
+    "losing_streak_match_report": true
+  },
+  "report_path": "/Users/hermogenesii/cAlgo/Data/LabRunner/runs/20261207T132212Z-MeanRevBasketD1/report.html",
+  "run_folder": "20261207T132212Z-MeanRevBasketD1",
+  "source_path": "/Users/hermogenesii/cAlgo/Sources/Robots/MeanRevBasketD1/MeanRevBasketD1/MeanRevBasketD1.cs",
+  "source_sha256": "976ffecc572062bb2be3f50c671efafd159839a48b36f02188c604e947d84ca9",
+  "parameters": {
+    "BollingerPeriod": 20,
+    "BollingerDeviation": 2,
+    "AdxPeriod": 14,
+    "AdxMax": 25,
+    "AtrPeriod": 14,
+    "AtrStopMultiplier": 2,
+    "MaxBarsInTrade": 3,
+    "RiskPercent": 0.6,
+    "MaxSpreadPips": 2
+  },
+  "frozen_at_utc": "2026-12-07T13:23:21.473469Z"
+}

@@ -95,7 +95,7 @@ def compose_chart(run, native, eq, done, t, frac, wr, pf, avg,
                 f"win \u2014  {theme.DOT}  PF \u2014  {theme.DOT}  avg \u2014")
     else:
         line = (f"{done} trades  {theme.DOT}  {stats.dt(t):%d %b}  {theme.DOT}  "
-                f"win {wr:.1f}%  {theme.DOT}  PF {pf:.2f}  {theme.DOT}  "
+                f"win {wr:.1f}%  {theme.DOT}  PF {stats.pf_text(pf, done)}  {theme.DOT}  "
                 f"avg {sign}\u20ac{abs(avg):,.2f}")
     d.text((64, 118), line, font=theme.regular(17), fill=theme.MUTED)
 
@@ -147,7 +147,7 @@ def results_card(run, curve, axis):
     items = [
         ("TRADES", str(run.trade_count)),
         ("WIN RATE", f"{run.win_rate:.1f}%"),
-        ("PROFIT FACTOR", f"{run.profit_factor:.2f}"),
+        ("PROFIT FACTOR", stats.pf_text(run.profit_factor, run.trade_count)),
         ("MAX DRAWDOWN", f"{abs(run.max_drawdown):.1f}%"),
         ("GREEN MONTHS", f"{run.green_months} / {run.month_count}"),
         ("FEES", theme.signed_eur(run.fees)),
@@ -287,7 +287,7 @@ def end_card(run):
            font=theme.regular(20), fill=theme.MUTED)
     d.text((1070, 482),
            f"{theme.signed_eur(run.net)}  {theme.DOT}  {run.trade_count} trades"
-           f"  {theme.DOT}  PF {run.profit_factor:.2f}",
+           f"  {theme.DOT}  PF {stats.pf_text(run.profit_factor, run.trade_count)}",
            font=theme.bold(22),
            fill=theme.RED if run.net < 0 else theme.GREEN)
 
@@ -334,7 +334,7 @@ def hook_result(run):
     rid = ImageDraw.Draw(img)
     rid.text((80, 700),
              f"{run.trade_count} trades  {theme.DOT}  {run.win_rate:.1f}% "
-             f"win rate  {theme.DOT}  PF {run.profit_factor:.2f}",
+             f"win rate  {theme.DOT}  PF {stats.pf_text(run.profit_factor, run.trade_count)}",
              font=theme.regular(22), fill=theme.MUTED)
     rid.text((80, 748), run.strategy_params_line, font=theme.regular(17),
              fill=(120, 130, 145))

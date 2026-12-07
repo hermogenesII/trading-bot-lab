@@ -1,0 +1,11 @@
+{
+  "BollingerPeriod": 20,
+  "BollingerDeviation": 2,
+  "AdxPeriod": 14,
+  "AdxMax": 25,
+  "AtrPeriod": 14,
+  "AtrStopMultiplier": 2,
+  "MaxBarsInTrade": 3,
+  "RiskPercent": 0.6,
+  "MaxSpreadPips": 2
+}

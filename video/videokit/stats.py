@@ -52,6 +52,24 @@ def running_stats(history, t):
     return win_rate, profit_factor, average
 
 
+PF_MIN_TRADES = 20
+
+
+def pf_text(profit_factor, trades):
+    """Profit factor as the cards print it, withheld until it means something.
+
+    A ratio over a handful of trades is arithmetic, not evidence: the 2024 run
+    reads PF 3.06 after three trades (two wins, one loss) and settles at 0.67 by
+    trade twenty. A single frame of 3.06 in a video whose point is that the bot
+    loses is quotable in a way the run is not, so under PF_MIN_TRADES the number
+    is replaced by a dash — the trade count is always printed beside it, so
+    nothing is being hidden.
+    """
+    if trades < PF_MIN_TRADES:
+        return "\u2014"
+    return f"{profit_factor:.2f}"
+
+
 def monthly_pnl(trades):
     """Insertion-ordered {YYYY-MM: net} from closed trades."""
     out = OrderedDict()
