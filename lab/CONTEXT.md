@@ -280,11 +280,20 @@ reproducible.
   session that edits cTrader and forgets to mirror leaves the repo claiming a source that
   never ran. `tools/align.py --check` catches it; `--adopt` takes the deployed copy,
   `--deploy` pushes the mirror.
-- **Frozen files are frozen.** The `basket.json` files for `TrendBasketD1` and
-  `RandomEntryD1` still record per-pair `path` values from the pre-migration workspace.
-  They are informational only and are covered by `SHA256SUMS`, so they are **not**
-  hand-edited. The next legitimate re-freeze regenerates them. Everything else in the
-  tree is repo-relative.
+- **Frozen files are frozen.** A run folder records the paths that existed at freeze
+  time, and those are never hand-edited afterwards — every file is covered by
+  `SHA256SUMS`, so a well-meaning edit turns a verifiable run into an unverifiable one.
+  Two consequences you will see in the tree:
+  - `TrendBasketD1/basket.json`, `RandomEntryD1/basket.json` and
+    `RandomEntryD1/pairs.csv` still carry per-pair `path` values from the
+    pre-migration workspace (`~/Documents/Default Project/ctrader-bots/...`). They are
+    informational columns, not inputs; nothing reads them.
+  - Runs frozen before the `~` scrub (`RandomEntryD1`) record absolute
+    `/Users/.../cAlgo/...` paths in `RUN.md` and `summary.json`; later runs
+    (`TrendRiderBot`) record the same locations as `~/cAlgo/...`. Same information.
+
+  Everything written since the migration is repo-relative. The next legitimate
+  re-freeze regenerates the stale columns; editing them by hand is not a fix.
 - **Small samples.** Under ~100 trades is an anecdote. Say so.
 - **One side carries the result.** TrendRider's shorts were positive while longs lost
   €278. Always split.
