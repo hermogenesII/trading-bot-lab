@@ -133,7 +133,12 @@ new basket — not a re-run of the same parameters.
 Those three were run and rejected (see `index.md` and `review.md`): channel breakout on
 EURUSD D1, session range breakout on EURUSD/GBPUSD H1, and mean reversion on EURGBP H4.
 The lesson was not "try the fourth indicator"; it was "stop testing one pair for one
-year." The current test is the breadth experiment, `TrendBasketD1`.
+year."
+
+The breadth experiment that followed is also closed: `TrendBasketD1` (rejected, gross
+negative), `RandomEntryD1` (the control, gross-flat), and family 7 above (measured, no
+carry available). Nothing is queued. Before choosing the next family, read `review.md`
+§10 — the cost model leaves one lever, time in the market, and it does not create edge.
 
 For a future single-pair idea, the cheapest useful spread is still:
 
