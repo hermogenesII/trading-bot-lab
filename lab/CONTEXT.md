@@ -6,6 +6,13 @@ the same costs and the same freezing procedure, so results are comparable.
 The video pipeline lives in `../video/`. **Do not modify it from a bot
 session.** It owns the frozen 2024 run, the capture frames and the render scripts.
 
+> **The lab moved.** It used to live in `~/Documents/Default Project/ctrader-bots/`
+> and now lives here, in this repo. If your own history tells you to edit
+> `ctrader-bots/research/...` or `ctrader-bots/bots/...`, that path is dead — the
+> same file is at `lab/research/...` or `lab/bots/...` in this repo. Do not recreate
+> the old tree. The only stale paths left are informational columns inside frozen
+> files (§5, "Frozen files are frozen"), and nothing reads them.
+
 ---
 
 ## 1. Non-negotiables
