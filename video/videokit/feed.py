@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 from PIL import Image, ImageDraw
 
-from . import chart, equity, stats, theme, widgets
+from . import beats, chart, equity, stats, theme, widgets
 
 W, H = 1080, 1350
 FPS = 24
@@ -76,7 +76,9 @@ def _streak_text(run):
 # ---------------------------------------------------------------- chart run
 
 def compose_chart(run, native, eq, done, t, frac, wr, pf, avg,
-                  curve, total, axis):
+                  curve, total, axis, beat_list=None):
+    if beat_list is None:
+        beat_list = beats.for_run(run)
     img = Image.new("RGBA", (W, H), theme.BG + (255,))
     d = ImageDraw.Draw(img)
 
@@ -120,6 +122,9 @@ def compose_chart(run, native, eq, done, t, frac, wr, pf, avg,
         anchor = "lm" if fraction == 0 else ("rm" if fraction == 1 else "mm")
         d.text((x, BAND_Y + BAND_H + 16), when.strftime("%d %b"),
                font=theme.regular(14), fill=(120, 130, 145), anchor=anchor)
+
+    img = beats.paint(img, beats.active(beat_list or [], stats.dt(t)),
+                      28, BAND_Y + BAND_H - 22, scale=1.0)
 
     d.text((56, 770), "EQUITY CURVE", font=theme.bold(18), fill=theme.MUTED)
     d.text((1024, 772), "realized balance", font=theme.regular(15),

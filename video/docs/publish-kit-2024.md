@@ -149,6 +149,7 @@ edge.
 - [ ] Demo-only disclosure visible in the first two lines of the description
 - [ ] No audio track on the vertical; optional voiceover only on 16:9
 - [ ] Spot-check one frame: net −€240.38, 114 trades, 29.8%, PF 0.67
+- [ ] Captions land at 0:16, 0:37 and 0:40 and never cover the result cards
 - [ ] URL added to `video/published.md` and the README Watch table
 
 ---
@@ -180,3 +181,12 @@ edge.
 All are 1080×1920, 1080×1350 or 1920×1080, 24 fps, 56.5 s, no audio. Every cut
 ends on the same card: `github.com/hermogenesII/trading-bot-lab`, the run's
 result, and "not financial advice".
+
+Three captions play over the chart run, so the story lands before the result
+cards:
+
+| Video time | Caption |
+|---|---|
+| ~0:16 | `20 long losses in a row` · `23 JAN → 2 MAY` |
+| ~0:37 | `28.6% drawdown` · `€1,050.01 peak → €749.50` |
+| ~0:40 | `−€161.15 before costs` · `fees €79.23 on top` |

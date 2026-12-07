@@ -96,6 +96,7 @@ Every field is optional. Defaults come from the run:
 | `ATR(14)×1.5 · 2:1 · 1%` | `parameters.cbotset` |
 | equity axis ticks | padded min/max of the balance series |
 | month labels | calendar months of the testing period |
+| chart captions (streak, drawdown, gross) | `trades.csv` + `summary` |
 
 Two consequences:
 
@@ -129,6 +130,39 @@ needed.
 Every cut ends on the same card: the repo URL, the run's headline result and a
 "not financial advice" line. The URL is `theme.REPO`, so it is edited in one
 place.
+
+---
+
+## Captions over the chart
+
+The chart run is ~43 s of silent price action. Three captions carry the story so
+someone who never reaches the result cards still gets it. They are built in
+`videokit/beats.py` and drawn by every layout at the bottom-left of the chart
+band, as a lower third over the candles.
+
+| Caption | Placed at | Text |
+|---|---|---|
+| losing streak | close of the last trade in the longest losing run | `20 long losses in a row` / `23 JAN → 2 MAY` |
+| drawdown | worst close-to-close trough | `28.6% drawdown` / `€1,050.01 peak → €749.50` |
+| cost | 90% through the period | `−€161.15 before costs` / `fees €79.23 on top` |
+
+Rules that keep them honest:
+
+- **Windows are fractions of the testing period, not seconds of video.** The
+  chart clock advances about a week per frame, so a five-second caption would
+  cover a month of chart time. `hold` is `span × 0.06–0.09`, which reads as
+  3–7 s of video at 24 fps for a one-year run.
+- The streak caption lands at the **end** of the run, not the start: it names
+  what the chart has just shown. At the first loss it would announce a result
+  the viewer has not watched happen.
+- A run with no losing streak of 5+ trades, no drawdown worse than 5%, or no
+  gross figure gets **fewer captions**, never an invented one.
+- Overlapping captions are dropped in favour of the earlier one.
+- `--stills` writes `beat_1.png`, `beat_2.png`, … at the middle of each window,
+  so the captions are reviewable without scrubbing the mp4.
+
+TikTok, Reels and Shorts put their own UI over the bottom ~20% of a 9:16 frame,
+which is why the captions sit **on the chart**, not in the empty space below it.
 
 ---
 

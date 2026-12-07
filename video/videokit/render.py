@@ -22,7 +22,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 if os.path.dirname(_HERE) not in sys.path:
     sys.path.insert(0, os.path.dirname(_HERE))
 
-from videokit import stats  # noqa: E402
+from videokit import beats, stats  # noqa: E402
 from videokit.run import Run  # noqa: E402
 from videokit import feed, vertical, wide  # noqa: E402
 
@@ -56,6 +56,17 @@ def still_indexes(n):
         ("chart_75", min(int(0.75 * n), n - 1)),
         ("chart_100", n - 1),
     ]
+
+
+def beat_indexes(rows, beat_list):
+    """One frame per caption, at the middle of its window, for review."""
+    out = []
+    for n, beat in enumerate(beat_list, start=1):
+        inside = [i for i, (t, _, _) in enumerate(rows)
+                  if beat.at <= stats.dt(t) <= beat.end]
+        if inside:
+            out.append((f"beat_{n}", inside[len(inside) // 2]))
+    return out
 
 
 def main():
@@ -97,6 +108,7 @@ def main():
     rows = stats.series(run.report, len(run.frames))
     curve = [row[1] for row in rows]
     axis = module.axis_for(run, curve)
+    beat_list = beats.for_run(run)
 
     print(f"run:    {run.root}")
     print(f"frames: {len(run.frames)}  ·  {args.aspect}  ·  hook {hook}")
@@ -118,7 +130,7 @@ def main():
         os.makedirs(folder, exist_ok=True)
         hook_img = module.make_hook(run, hook)
         module.fade(hook_img, 10).save(os.path.join(folder, "hook.png"))
-        for name, idx in still_indexes(len(rows)):
+        for name, idx in still_indexes(len(rows)) + beat_indexes(rows, beat_list):
             t, eq, done = rows[idx]
             w, pf, avg = (
                 stats.running_stats(run.report["history"]["items"], t)
@@ -127,7 +139,7 @@ def main():
             native = Image.open(run.frames[idx]).convert("RGB")
             frame = module.compose_chart(
                 run, native, eq, done, t, idx / (len(rows) - 1),
-                w, pf, avg, curve[: idx + 1], len(rows), axis,
+                w, pf, avg, curve[: idx + 1], len(rows), axis, beat_list,
             ).convert("RGB")
             frame.save(os.path.join(folder, name + ".png"))
             print("still", name)
@@ -187,7 +199,7 @@ def main():
         native = Image.open(run.frames[i]).convert("RGB")
         last = module.compose_chart(
             run, native, eq, done, t, i / (len(rows) - 1),
-            w, pf, avg, curve[: i + 1], len(rows), axis,
+            w, pf, avg, curve[: i + 1], len(rows), axis, beat_list,
         ).convert("RGB")
         emit(last, index)
         index += 1
