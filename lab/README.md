@@ -53,6 +53,7 @@ lab/
     index.md                 # one row per frozen run
     review.md                # what six rejected screens taught the lab
     carry.md                 # what the swap schedule actually pays (generated)
+    hold-map.md              # every frozen run on the holding-time axis (generated)
     runs.jsonl               # append-only registry
     leaderboard.md           # generated view of the registry
     first-experiment.md      # the $50 constraint and one candidate

@@ -45,6 +45,7 @@ runs above already froze. They produce no new run folder, so they have no row ab
 | Study | Question | Answer | Artifact |
 |---|---|---|---|
 | Carry | What does the retail swap schedule actually pay? | 3 of 20 pair-sides pay, best **+0.87%/yr** against a **4.80%/yr** markup. Swap is linear in days and 96% of the cost bill. Not available to this account. | [`carry.md`](carry.md) + [`carry.csv`](carry.csv), from `lab/tools/carry.py` |
+| Holding time | Which parts of the cost axis has the lab tested? | Every regime from 3.5-hour to 22-day holds, and both ends lose: intraday runs have no gross edge, multi-day runs have none either but pay 95–98% of the bill in swap. | [`hold-map.md`](hold-map.md), from `lab/tools/carry.py --hold-map` |
 
 ## In flight
 

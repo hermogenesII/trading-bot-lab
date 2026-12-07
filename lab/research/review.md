@@ -274,3 +274,29 @@ to anything is time in the market. Any future hypothesis has to earn its gross e
 **days, not months** — and then still beat a control, because the control already showed
 that the management alone produces the same shape.
 
+### 10a. Where the lab has already been on that axis
+
+"Holding shorter" is the obvious response to §10, so it is worth recording that the lab
+has already run it. `hold-map.md` (from `lab/tools/carry.py --hold-map`) places every
+frozen run on the holding-time axis:
+
+| Regime | Runs | Median hold | Swap share of cost | Outcome |
+|---|---|---:|---:|---|
+| Intraday | SessionRangeBreakH1 ×2 | 3.5–3.9 h | **0%** | gross −€2,889 and −€1,179 before any cost |
+| Hours | TrendRiderBot | 6.1 h | 55% | gross −€161 |
+| One day | TrendPullbackH4 | 20.0 h | 88% | **gross +€406**, swap −€706, net −€393 |
+| One day | MeanRevEURGBP | 1.0 d | 68% | gross −€155 |
+| Multi-day | TrendBasketD1, RandomEntryD1, ChannelBreakD1 | 6–22 d | 95–98% | gross ≈ 0, bill decides |
+
+Both ends of the axis are tested and both lose, for different reasons: the intraday runs
+have no gross edge at all before a cost is charged, and the multi-day runs have no gross
+edge but pay a bill that scales with time. Cutting holding time therefore cannot be
+presented as an untested fix.
+
+The one row that leaves something open is `TrendPullbackH4`: the only positive gross in
+eight runs (+€406 at 20-hour holds), undone by a swap bill of €706. It is one pair, one
+year and 75 trades — an anecdote by this lab's own rule — so it is a lead, not a result.
+Any test of it has to be pre-registered as a *cost* hypothesis (same signal, shorter
+hold, stated gate), run on a held-out period, and reported even if the gate fails.
+
+

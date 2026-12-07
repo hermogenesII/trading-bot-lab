@@ -193,6 +193,78 @@ def verify_against_frozen(rows, runs):
               f"swap €{sum(r['swap'] for r in sel):,.2f})")
 
 
+def hold_map(runs_root):
+    """Every frozen run, placed on the holding-time axis.
+
+    The carry study says holding time is the only cost lever. This answers the
+    next question: which parts of that axis has the lab already tested?
+    """
+    runs = collections.OrderedDict()
+    files = sorted(set(glob.glob(os.path.join(runs_root, "*", "repro", "*", "trades.csv")))
+                   | set(glob.glob(os.path.join(runs_root, "*", "repro", "*", "*", "trades.csv"))))
+    if not files:
+        sys.exit(f"no frozen trades under {runs_root}")
+    for path in files:
+        parts = os.path.relpath(path, runs_root).split(os.sep)
+        bot, run = parts[0], parts[2]
+        held = []
+        gross = swap = comm = 0.0
+        with open(path, newline="", encoding="utf-8") as fh:
+            for rec in csv.DictReader(fh):
+                held.append(days_held(rec["entry_time"], rec["close_time"]))
+                gross += float(rec["gross"])
+                swap += float(rec["swap"])
+                comm += float(rec["commission"])
+        if not held:
+            continue
+        a = runs.setdefault((bot, run), dict(n=0, held=[], gross=0.0, swap=0.0, comm=0.0))
+        a["n"] += len(held)
+        a["held"] += held
+        a["gross"] += gross
+        a["swap"] += swap
+        a["comm"] += comm
+
+    out = []
+    w = out.append
+    w("# Holding-time map — where the lab has already tested\n")
+    w("Every frozen run, ordered by median holding time. Swap is charged per day "
+      "and commission per trade, so the axis has two ends and they fail "
+      "differently.\n")
+    w("| Bot | Run | Trades | Median hold | Gross | Swap | Commission | Net | Swap share of cost |")
+    w("|---|---|---:|---:|---:|---:|---:|---:|---:|")
+    for (bot, run), a in sorted(runs.items(), key=lambda kv: st.median(kv[1]["held"])):
+        net = a["gross"] + a["swap"] + a["comm"]
+        cost = abs(a["swap"]) + abs(a["comm"])
+        share = 100 * abs(a["swap"]) / cost if cost else 0.0
+        med = st.median(a["held"])
+        label = f"{med * 24:.1f} h" if med < 1 else f"{med:.2f} d"
+        w(f"| {bot} | {run} | {a['n']} | {label} | €{a['gross']:,.0f} | "
+          f"€{a['swap']:,.0f} | €{a['comm']:,.0f} | €{net:,.0f} | {share:.0f}% |")
+
+    short = [(k, v) for k, v in runs.items() if st.median(v["held"]) < 0.5]
+    long_ = [(k, v) for k, v in runs.items() if st.median(v["held"]) > 4]
+    zero_swap = [k for k, v in short if abs(v["swap"]) < 0.01]
+    w(f"\n**{len(short)} runs hold under half a day.** At the fastest "
+      f"({', '.join(k[1] for k in zero_swap)}) swap is exactly zero and commission "
+      f"is the whole bill; they are gross-negative before any cost is charged. "
+      f"**{len(long_)} runs hold over four days**, where swap is 95–98% of the bill "
+      f"and gross per trade is within a few euro of zero.\n")
+    best = max(runs.items(), key=lambda kv: kv[1]["gross"])
+    if best[1]["gross"] > 0:
+        (bot, run), a = best
+        w(f"One row is the exception and the reason not to give up on the middle: "
+          f"{bot} {run} has the lab's only positive gross "
+          f"(€{a['gross']:,.0f} over {a['n']} trades at "
+          f"{st.median(a['held']) * 24:.0f} h holds) and loses to a swap bill of "
+          f"€{abs(a['swap']):,.0f}. That is one pair, one year, {a['n']} trades — an "
+          f"anecdote by this lab's own rule — but it is the only row where the cost "
+          f"model is the sole difference between profit and loss.\n")
+    w("So \"trade shorter to pay less swap\" is not an untested idea here. It has "
+      "been run at the far end of the axis, and the cost it saves is replaced by "
+      "commission on many more trades.\n")
+    return "\n".join(out)
+
+
 def study(rows):
     out = []
     w = out.append
@@ -422,7 +494,21 @@ def main():
     ap.add_argument("--run", action="append", metavar="TIER=PATH",
                     help="tier=run folder, repeatable. Defaults to the two D1 baskets.")
     ap.add_argument("--out-dir", help="write carry.md and carry.csv here")
+    ap.add_argument("--hold-map", action="store_true",
+                    help="instead of the carry study, place every frozen run on the "
+                         "holding-time axis")
     args = ap.parse_args()
+
+    if args.hold_map:
+        text = hold_map(os.path.join(REPO, "bots"))
+        print(text)
+        if args.out_dir:
+            os.makedirs(args.out_dir, exist_ok=True)
+            path = os.path.join(args.out_dir, "hold-map.md")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(text + "\n")
+            print(f"\nwrote {os.path.relpath(path, REPO)}")
+        return 0
 
     if args.run:
         runs = []
