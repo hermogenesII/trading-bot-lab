@@ -54,7 +54,7 @@ in the results table above.
 
 | Bot | Session | Config | Status | Next check |
 |---|---|---|---|---|
-| — | — | — | — | — |
+| MeanRevBasketD1 | basket (pre-registered) | 10 FX pairs, D1, 2015–2024, Bollinger 20/2.0 + ADX(14)<25, 2×ATR(20) stop, 3-bar cap, 0.6% risk | running | gross per trade vs the ~€1.9 cost bar (`MeanRevBasketD1/README.md`) |
 
 ## How to read this
 

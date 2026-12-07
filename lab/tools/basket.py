@@ -32,8 +32,10 @@ import csv
 import datetime
 import hashlib
 import json
+import math
 import os
 import re
+import statistics
 import subprocess
 import sys
 
@@ -73,9 +75,22 @@ RANDOM_ENTRY_PARAMS = {
     "MaxSpreadPips": 2.0,
 }
 
+MEAN_REV_BASKET_PARAMS = {
+    "BollingerPeriod": 20,
+    "BollingerDeviation": 2.0,
+    "AdxPeriod": 14,
+    "AdxMax": 25.0,
+    "AtrPeriod": 14,
+    "AtrStopMultiplier": 2.0,
+    "MaxBarsInTrade": 3,
+    "RiskPercent": 0.6,
+    "MaxSpreadPips": 2.0,
+}
+
 EXPECTED_PARAMS_BY_BOT = {
     "TrendBasketD1": TREND_BASKET_PARAMS,
     "RandomEntryD1": RANDOM_ENTRY_PARAMS,
+    "MeanRevBasketD1": MEAN_REV_BASKET_PARAMS,
 }
 
 DEFAULT_START = "2015-01-01"
@@ -90,6 +105,16 @@ GATES = {
     "max_single_pair_share": 0.30,
     "max_top3_share": 0.50,
     "min_pairs_with_trades": 8,
+    "min_gross_per_trade": None,
+}
+
+# A faster basket needs a bigger sample and a declared minimum effect size.
+# See MeanRevBasketD1/README.md for the pre-registration these come from.
+GATES_BY_BOT = {
+    "MeanRevBasketD1": {
+        "min_trades": 500,
+        "min_gross_per_trade": 1.50,
+    },
 }
 
 
@@ -193,6 +218,26 @@ def aggregate(pairs, spec):
     commissions = sum(t["commission"] for t in all_trades)
     swaps = sum(t["swap"] for t in all_trades)
     gross_before_costs = net - commissions - swaps
+
+    # Gross per trade and its spread. The trade-level CI is optimistic: ten
+    # pairs trade the same days, so the year-clustered CI is reported too.
+    grosses = [t["gross"] for t in all_trades]
+    n_gross = len(grosses)
+    gross_per_trade = gross_before_costs / n_gross if n_gross else None
+    gross_ci95 = None
+    gross_year_ci95 = None
+    if n_gross >= 2:
+        gross_ci95 = 1.96 * statistics.stdev(grosses) / math.sqrt(n_gross)
+    year_gross = {}
+    for t in all_trades:
+        year_gross.setdefault(t["close_dt"].year, []).append(t["gross"])
+    year_means = [sum(v) / len(v) for v in year_gross.values() if v]
+    if len(year_means) >= 2:
+        # t(0.975, k-1) for the handful of years a basket has.
+        t_crit = {2: 12.71, 3: 4.30, 4: 3.18, 5: 2.78, 6: 2.57,
+                  7: 2.45, 8: 2.36, 9: 2.31, 10: 2.26}.get(
+                      len(year_means), 1.96)
+        gross_year_ci95 = t_crit * statistics.stdev(year_means) / math.sqrt(len(year_means))
 
     wins = [t for t in all_trades if t["net"] > 0]
     losses = [t for t in all_trades if t["net"] <= 0]
@@ -300,6 +345,16 @@ def aggregate(pairs, spec):
             "win_rate_pct": round(len(wins) / len(all_trades) * 100, 2) if all_trades else None,
             "net": round(net, 2),
             "gross_before_costs": round(gross_before_costs, 2),
+            "gross_per_trade": round(gross_per_trade, 2) if gross_per_trade is not None else None,
+            "gross_per_trade_ci95_low": round(gross_per_trade - gross_ci95, 2)
+            if gross_ci95 is not None else None,
+            "gross_per_trade_ci95_high": round(gross_per_trade + gross_ci95, 2)
+            if gross_ci95 is not None else None,
+            "gross_per_trade_year_ci95_low": round(gross_per_trade - gross_year_ci95, 2)
+            if gross_year_ci95 is not None else None,
+            "gross_per_trade_year_ci95_high": round(gross_per_trade + gross_year_ci95, 2)
+            if gross_year_ci95 is not None else None,
+            "cost_per_trade": round(-(commissions + swaps) / n_gross, 2) if n_gross else None,
             "commissions": round(commissions, 2),
             "swaps": round(swaps, 2),
             "fees": round(commissions + swaps, 2),
@@ -402,6 +457,7 @@ def build_portfolio(pairs):
 
 def gate_checks(agg, basket, pair_errors, forward=False, control=False):
     checks = {}
+    g = agg["spec"].get("gates", GATES)
 
     checks["runs_complete"] = (
         not pair_errors
@@ -410,31 +466,46 @@ def gate_checks(agg, basket, pair_errors, forward=False, control=False):
     )
     checks["gross_positive"] = agg["aggregate"]["gross_before_costs"] > 0
     checks["net_positive"] = agg["aggregate"]["net"] > 0
-    checks["pf_ge_1_2"] = (agg["aggregate"]["profit_factor"] or 0) >= GATES["min_pf"]
+    checks["pf_ge_1_2"] = (agg["aggregate"]["profit_factor"] or 0) >= g["min_pf"]
     checks["drawdown_le_15"] = (
         agg["portfolio"]["max_drawdown_pct"] is not None
-        and abs(agg["portfolio"]["max_drawdown_pct"]) <= GATES["max_dd_pct"]
+        and abs(agg["portfolio"]["max_drawdown_pct"]) <= g["max_dd_pct"]
     )
-    checks["trades_ge_100"] = agg["aggregate"]["trades"] >= GATES["min_trades"]
+    checks["trades_ge_min"] = agg["aggregate"]["trades"] >= g["min_trades"]
     checks["positive_years_ge_6"] = (
-        agg["aggregate"]["positive_years"] >= GATES["min_positive_years"]
+        agg["aggregate"]["positive_years"] >= g["min_positive_years"]
     )
     checks["single_pair_le_30"] = (
         agg["aggregate"]["max_single_pair_share_pct"] is not None
-        and agg["aggregate"]["max_single_pair_share_pct"] <= GATES["max_single_pair_share"] * 100
+        and agg["aggregate"]["max_single_pair_share_pct"] <= g["max_single_pair_share"] * 100
     )
     checks["top3_lt_50"] = (
         agg["aggregate"]["top3_wins_pct_of_gross_profit"] is not None
-        and agg["aggregate"]["top3_wins_pct_of_gross_profit"] < GATES["max_top3_share"] * 100
+        and agg["aggregate"]["top3_wins_pct_of_gross_profit"] < g["max_top3_share"] * 100
     )
     checks["breadth_ge_8"] = (
-        agg["aggregate"]["pairs_with_trades"] >= GATES["min_pairs_with_trades"]
+        agg["aggregate"]["pairs_with_trades"] >= g["min_pairs_with_trades"]
+    )
+
+    a = agg["aggregate"]
+    gpt = a["gross_per_trade"]
+    floor = agg["spec"].get("gates", {}).get("min_gross_per_trade")
+    checks["gross_per_trade_ge_min"] = (
+        gpt is not None and floor is not None and gpt >= floor
+        and a["cost_per_trade"] is not None and gpt >= a["cost_per_trade"]
+    )
+    checks["gross_ci_excludes_zero"] = (
+        a["gross_per_trade_ci95_low"] is not None and a["gross_per_trade_ci95_low"] > 0
     )
 
     hard = [
         "runs_complete", "gross_positive", "net_positive", "pf_ge_1_2",
         "drawdown_le_15", "single_pair_le_30", "top3_lt_50",
     ]
+    if not forward:
+        # A one-year forward check cannot carry a meaningful confidence
+        # interval; the edge gates apply to the verdict period only.
+        hard += ["gross_per_trade_ge_min", "gross_ci_excludes_zero"]
     if control:
         # A control has no hypothesis to confirm. It is a baseline, so it is
         # never a candidate and never promoted; the gates stay as diagnostics.
@@ -447,7 +518,7 @@ def gate_checks(agg, basket, pair_errors, forward=False, control=False):
         # One year cannot pass the six-positive-years gate. The edge and
         # concentration gates above are the forward check.
         tier = "forward-pass"
-    elif not checks["trades_ge_100"] or not checks["breadth_ge_8"]:
+    elif not checks["trades_ge_min"] or not checks["breadth_ge_8"]:
         tier = "needs-more-data"
     else:
         tier = "candidate"
@@ -577,7 +648,7 @@ def main():
         "spread": args.spread,
         "commission": args.commission,
         "parameters": dict(expected),
-        "gates": dict(GATES),
+        "gates": {**GATES, **GATES_BY_BOT.get(args.bot, {})},
         "forward_check": args.forward_check,
         "control": args.control,
     }
@@ -823,6 +894,15 @@ def write_basket_md(out_root, result):
     p(f"| Net | **{money(a['net'])}** | {money(a['equal_weight_portfolio_net'])} "
       f"({pct(a['equal_weight_portfolio_return_pct'])}) |")
     p(f"| Gross before costs | {money(a['gross_before_costs'])} | {money(a['gross_before_costs'] / n)} |")
+    if a.get("gross_per_trade") is not None:
+        lo, hi = a["gross_per_trade_ci95_low"], a["gross_per_trade_ci95_high"]
+        p(f"| Gross per trade (95% CI) | **{money(a['gross_per_trade'])}** "
+          f"[{money(lo)}, {money(hi)}] | — |")
+        ylo, yhi = (a["gross_per_trade_year_ci95_low"],
+                    a["gross_per_trade_year_ci95_high"])
+        p(f"| Gross per trade, year-clustered 95% CI | — | "
+          f"[{money(ylo)}, {money(yhi)}] |")
+        p(f"| Cost per trade (commission + swap) | {money(a['cost_per_trade'])} | — |")
     p(f"| Commission / swap | {money(a['commissions'])} / {money(a['swaps'])} | "
       f"{money(a['commissions'] / n)} / {money(a['swaps'] / n)} |")
     win_rate = (f"{a['win_rate_pct']:.2f}%"
