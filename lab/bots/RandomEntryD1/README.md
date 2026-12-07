@@ -121,6 +121,11 @@ could detect."** The next experiment should attack the cost side of the ratio �
 holds (swap is 96% of the cost and scales with time), or a carry-positive side — and
 should be pre-registered with a required gross-per-trade floor derived from this number.
 
+Both of those were then measured rather than guessed: `research/carry.md` prices the
+swap schedule directly and closes the carry side (best available +0.87%/yr against a
+4.80%/yr markup), so "shorter holds" is the only lever left — and it lowers the bill
+without creating an edge.
+
 ## What the control cannot tell you
 
 - **One seed is one realisation.** The ten pairs are ten independent streams and the

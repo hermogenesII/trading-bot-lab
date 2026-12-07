@@ -295,6 +295,13 @@ reproducible.
   Everything written since the migration is repo-relative. The next legitimate
   re-freeze regenerates the stale columns; editing them by hand is not a fix.
 - **Small samples.** Under ~100 trades is an anecdote. Say so.
+- **Swap is a per-day tax, and it is the cost.** Measured on 1,587 closed trades
+  (`research/carry.md`, `review.md` §10): swap is 96% of the cost bill at ~11-day holds,
+  linear in time, and the schedule pays a positive rate on only 3 of 20 pair-sides —
+  best +0.87%/yr against a 4.80%/yr markup. Consequences worth remembering before
+  proposing an experiment: a higher timeframe with the same hold time *increases* cost;
+  "trade less often" only helps if the hold shortens too; and no pair-side is paid enough
+  to fund the hedge leg. Commission is rounding error by comparison (€0.22/trade).
 - **One side carries the result.** TrendRider's shorts were positive while longs lost
   €278. Always split.
 - **`parameterValues` is ignored.** cTrader 5.9.162 runs `Backtesting.Start` with the

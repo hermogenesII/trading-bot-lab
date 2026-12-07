@@ -12,7 +12,8 @@ falsify it.
    is better than a six-month engineering project.
 3. **Match the frequency to the cost that dominates.** Commission is per trade, so a
    slower system pays less of it. Swap is per *day*, so a slower system pays **more** of
-   it. In this lab swap was 96% of the cost at ~11-day holds (`review.md` §9), so
+   it. In this lab swap was 96% of the cost at ~11-day holds (`review.md` §10, which
+   measures the schedule directly), so
    "trade less often" is not a cost fix here — it makes the dominant cost bigger. Prefer
    shorter holds, or a side that is paid to be held.
 4. **Keep the parameter count small.** Two or three is a test; ten is a curve-fit.
@@ -91,6 +92,14 @@ produce a clean, reproducible result.
 Not a standalone bot. Measure how much swap helps or hurts a holding period, and whether
 a "carry" idea survives the retail swap schedule. Useful as a cost study even if it never
 becomes a bot.
+
+**Measured, 2015–2024, on the 1,587 trades the two D1 baskets already froze: closed.**
+See `carry.md` and `review.md` §10. Three of twenty pair-sides are ever paid, the best is
++0.87%/yr, the markup on the two sides together is 4.80%/yr, and the hedge leg costs
+16.29%/yr. The payment is real and correctly signed; it is simply smaller than the fee
+charged to collect it, and about 6% of the volatility you take to earn it. Do not
+re-open this family without a different cost model — the answer is a property of the
+account, not of the idea.
 
 ### 8. Negative controls
 

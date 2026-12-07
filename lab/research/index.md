@@ -7,7 +7,8 @@ failure is edge size versus cost, not one bad parameter. The seventh row is the
 `TrendBasketD1` breadth experiment: 689 trades, ten pairs, ten years, aggregate gross
 negative. `review.md` §9 then calibrates that result against a random-entry control:
 the breakout has no measurable edge, and the cost bill is ~3× the largest effect this
-sample can resolve.
+sample can resolve. `review.md` §10 then prices that cost bill directly: it is 96%
+swap, and the swap schedule never pays enough to be worth trading for (`carry.md`).
 
 | Bot | Pair | TF | Period | Trades | Net | Gross | PF | Max DD | Fees | Verdict | Repro |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---|---|
@@ -35,6 +36,15 @@ Baselines, not strategies. A control is frozen like any run but can never be pro
 The control's gross is −€1.46 per trade with a 95% CI of [−€4.48, +€1.57]; the treatment
 was −€3.58, a difference of −€2.12 that is not significant (Welch t = −0.91). Cost per
 trade is €5.03, 96% swap.
+
+## Cost studies
+
+Not strategies. Measurements of what the account is charged, made from the trades the
+runs above already froze. They produce no new run folder, so they have no row above.
+
+| Study | Question | Answer | Artifact |
+|---|---|---|---|
+| Carry | What does the retail swap schedule actually pay? | 3 of 20 pair-sides pay, best **+0.87%/yr** against a **4.80%/yr** markup. Swap is linear in days and 96% of the cost bill. Not available to this account. | [`carry.md`](carry.md) + [`carry.csv`](carry.csv), from `lab/tools/carry.py` |
 
 ## In flight
 

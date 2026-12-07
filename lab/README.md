@@ -16,6 +16,7 @@ connected without copy-pasting context between chats.
 | Bot experiments | `lab/bots/<BotName>/` | Independent, parallel, one config family per session |
 | Parameter campaigns | `lab/campaigns/` + `tools/campaign.py` | A pre-registered grid, scored and advanced automatically |
 | Pair baskets | `lab/tools/basket.py` | One canonical bot run across a pre-registered pair universe, aggregated |
+| Cost studies | `lab/tools/carry.py` | Prices the swap schedule from trades already frozen — no new runs |
 | Lab operations | `lab/` + a lab-ops session | Shared tools, protocol, index |
 | Verification | any frozen `repro/` folder + a review session | Independent check before a claim |
 
@@ -42,6 +43,7 @@ lab/
   tools/campaign.py          # grid runner: slot rebuild, gates, OOS, registry
   tools/basket.py            # multi-pair runner: ten frozen runs + aggregate report
   tools/verify_basket.py     # independent recompute + hash check of a basket
+  tools/carry.py             # price the swap schedule from frozen trades
   tools/align.py             # repo mirror <-> cTrader's deployed source
   tools/labrunner/           # LabRunner plugin + auto-start helper
   campaigns/_template.json   # copy for a pre-registered parameter grid
@@ -50,6 +52,7 @@ lab/
     campaign.md              # campaign protocol + ChatGPT/Codex instruction
     index.md                 # one row per frozen run
     review.md                # what six rejected screens taught the lab
+    carry.md                 # what the swap schedule actually pays (generated)
     runs.jsonl               # append-only registry
     leaderboard.md           # generated view of the registry
     first-experiment.md      # the $50 constraint and one candidate

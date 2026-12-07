@@ -236,3 +236,41 @@ mean the treatment is "actively losing", without defining a noise band. The cont
 land at ≈ 0 (CI includes zero) but the difference is not significant, so the lab adopts
 the weaker claim. Future pre-registrations must state the comparison test and the band
 before the run.
+
+## 10. The cost bill, priced directly
+
+§8 and §9 left one number unexplained: €4.68 of swap per trade, 96% of the cost bill.
+`carry.md` measures it from the swap actually booked on all 1,587 closed trades in the
+two D1 runs, and the answer closes the carry family:
+
+| | Value |
+|---|---:|
+| Pair-sides that are ever paid | 3 of 20 |
+| Best carry available | +0.87%/yr (NZDUSD long) |
+| Broker markup on the two sides together | 4.80%/yr |
+| Cheapest short (the hedge leg) | −0.35%/yr |
+| Paid side's carry as a share of its own volatility | 6% |
+
+Three findings matter for what the lab does next:
+
+- **Swap is linear in time.** Median swap per day is flat from 0–2 days to 40+ days, so
+  hold time cannot be gamed. Every day in the market costs the same, which is why §7's
+  higher-timeframe route is only a saving if the hold shortens with it — a W1 rule with
+  60-day holds pays more, not less.
+- **The payment is real but cannot be collected.** The three paid sides are correctly
+  signed (long NZD, AUD, USD-vs-CHF) and recur every year from 2016, so this is a
+  structural differential rather than noise. It is worth 0.4–0.9%/yr, against 12–14%
+  annualised volatility — and the only hedge, the short side of the same pair, costs
+  16.29%/yr. A hedged position loses 15.42%/yr before the price moves.
+- **The schedule barely follows rates.** Across ten years in which policy differentials
+  moved by whole percentage points, no pair's long−short spread changed sign except
+  GBPUSD, where both sides sit within a fraction of a percent of zero. There is no year
+  in which the expensive side becomes the paid one, so carry cannot be timed either.
+
+Family 7 is therefore closed, and closed for a reason the lab can state with numbers
+rather than opinion. The consequence for the remaining candidates is narrower than it
+looks: cost reduction cannot rescue a zero edge (§8, §9), and the one cost that responds
+to anything is time in the market. Any future hypothesis has to earn its gross edge in
+**days, not months** — and then still beat a control, because the control already showed
+that the management alone produces the same shape.
+
