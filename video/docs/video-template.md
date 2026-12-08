@@ -250,32 +250,59 @@ python3 videokit/audio.py --film 02 --video ../out/summary_all_runs_9x16.mp4 \
 | 01 | 56.50 | chart cut 1.83 · caption beats 18.35 / 39.08 / 42.33 · hold 45.17 · result 46.0 · end 53.0 |
 | 02 | 52.75 | hook 2.46 · ladder 8.75 (one row every 1.167) · bill 22.75 · exception 30.75 · verdict 39.75 · end 47.25 |
 
-**The score is the data.** Film 01 gets one struck note per closed trade, placed
-on the frame that trade closes on: a win is C5, a loss is C3, and the level
-follows the size of the loss. Buys lean left and sells lean right. A woodblock
-marks each calendar month. Film 02 gets one note per ladder row as the row
-lands, keyed to whether that run lost before costs — the single gross-positive
-run is the only bright note in the film. Both films use the same two notes, so a
-C5 means the same thing in either.
+**The score is three layers, and only three.** Film 01 uses all of them; film 02
+uses the first two and its own row notes.
 
-That means the sound cannot be reused on another run and cannot drift from the
-picture: both are read from the same frozen folder, and `film01_cues()` refuses
-to build if the renderer's card lengths no longer add up to the file on disk.
+1. **The signature.** Three struck notes — C3, G3, C5 — over a 55 Hz hit, at the
+   top of the hook. 1.1 s. It is the same in every film, which is what makes it a
+   signature rather than a cue. Measured: the sting's envelope in film 01 and
+   film 02 correlates at 0.999, so the two films really do open on the same mark.
+2. **The chart clock.** A low hit every 1.15 s (52 BPM) running *only* while the
+   chart is on screen, plus a woodblock each time the calendar month turns. It has
+   a start and an end, so it is a clock and not a bed. 52 BPM is inside the
+   50–65 BPM band trading-focus playlists converge on, and the hit carries a
+   150 Hz body because a phone speaker will not reproduce the 55 Hz fundamental.
+3. **The order tick.** One sound per order, at the frame the order appears, found
+   by bisecting the frame clock against `trade.entry` — not by assuming a holding
+   time. A buy rises 392 → 784 Hz and leans left; a sell falls 784 → 392 Hz, is
+   duller, and leans right. Verified on the rendered file: buys measured
+   445 → 780 Hz, sells 686 → 393 Hz. The glide is the same convention every
+   trading terminal uses, and the timbre difference means the two still read
+   apart on a phone speaker where the pitch bands overlap.
+
+`--outcomes` adds a fourth layer: a note on each *close*, C5 for a winner and C3
+for a loser, louder the bigger the loss. It is off by default, because it doubles
+the event count and blurs which sound belongs to which decision. Turn it on when
+the film has to make a losing streak audible:
+
+```bash
+python3 videokit/audio.py --film 01 --outcomes \
+    --video ../out/trendrider_2024_9x16_cut.mp4 \
+    --out ../out/trendrider_2024_9x16_cut_sound.mp4
+```
+
+Film 02 gets one note per ladder row as the row lands, keyed to whether that run
+lost before costs — the single gross-positive run is the only bright note in the
+film.
+
+Both films read their cue points from the renderer modules, and `film01_cues()`
+refuses to build if the card lengths no longer add up to the file on disk, so the
+score cannot drift from the picture.
 
 The mapping is not a taste call; it follows the sonification literature and the
 conventions of trading content. The reasoning, the sources, and what was rejected
 are in `docs/audio-notes.md`. The four decisions that matter here:
 
 - **C3–C5, because of phone speakers.** A phone cannot reproduce much below C3,
-  so the loss note sits at the bottom of the range rather than under it.
+  so the lowest note sits at the bottom of the range rather than under it. The
+  order tick lives at 392–784 Hz, entirely inside it.
 - **Struck bars, not sines.** Pure sines test as unpleasant and are exactly what
-  hums. The ticks are marimba bars with inharmonic partials, so they decay to
+  hums. The notes are marimba bars with inharmonic partials, so they decay to
   nothing and read as an instrument.
-- **A month woodblock.** Axis context is what makes a sonified chart readable —
+- **A month woodblock.** Axis context is what makes a chart readable by ear —
   Smith and Walker (2005) tested a click track on the x axis against *stock price
-  data* and it improved point estimation. The months also give the film a slow
-  layer under the trade density.
-- **Panning, not delay.** The two channels differ only in trade amplitude. A
+  data* and it improved point estimation.
+- **Panning, not delay.** The two channels differ only in tick amplitude. A
   few-sample delay between sides would be a comb filter, which is another way to
   sound hollow.
 

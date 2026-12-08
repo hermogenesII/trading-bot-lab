@@ -59,16 +59,17 @@ this score:
 
 | Event | Sound | Source |
 |---|---|---|
-| Trade closes, net > 0 | C5 marimba, amplitude by size | `run.trades` |
-| Trade closes, net ≤ 0 | C3 marimba, amplitude by size | `run.trades` |
-| Buy vs sell | pan left / right | `trade.direction` |
+| Film opens | C3–G3–C5 sting over a 55 Hz hit, identical in every film | constant |
 | Calendar month turns | woodblock at −12 dB | chart clock |
-| Caption beat | low hit with a 150 Hz body | `beats.for_run()` |
+| Chart is on screen | 52 BPM low hit, 150 Hz body for phone speakers | chart clock |
+| Order placed, buy | 392 → 784 Hz rise, brighter, panned left | `trade.entry` |
+| Order placed, sell | 784 → 392 Hz fall, duller, panned right | `trade.entry` |
+| Trade closes (opt-in) | C5 win / C3 loss, amplitude by size | `run.trades` |
 | Ladder row (film 02) | C3, or C5 + fifth for the gross-positive run | manifest `gross` |
 | Card landing | low hit | renderer frame counts |
 
-Both films use the same two notes, so the second film inherits the language of
-the first: a C5 in either film means the same thing.
+Both films share the sting and the clock, so the second film inherits the
+language of the first.
 
 ## What was rejected
 
@@ -93,7 +94,8 @@ python3 videokit/auditions.py --variant terminal \
 
 | Variant | What it is |
 |---|---|
-| `data` | the shipped score: struck note per trade, C3/C5, month woodblock |
+| `layers` | the shipping score: sting, chart clock, one tick per buy/sell |
+| `layers_closes` | the same, plus a C5/C3 note on every closed trade |
 | `sparse` | losses only — no win notes at all |
 | `terminal` | a 55 BPM sub pulse under the chart, trade notes pulled back |
 | `piano` | 60 BPM broken chord, no drums, stereo by pitch |

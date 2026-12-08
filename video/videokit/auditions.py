@@ -10,7 +10,8 @@ later instead of argued about from memory.
 
 | variant | what it is |
 |---|---|
-| `data` | the shipped score: one struck note per trade, C3/C5, month woodblock |
+| `layers` | the shipping score: sting, chart clock, one tick per buy/sell |
+| `layers_closes` | the same, plus a C5/C3 note on every closed trade |
 | `sparse` | losses only — no win notes at all — plus months and card hits |
 | `terminal` | a 55 BPM sub pulse under the chart, notes pulled back |
 | `piano` | 60 BPM broken chord, no drums; struck string, stereo by pitch |
@@ -527,7 +528,8 @@ def cinematic(run, dur):
 
 
 VARIANTS = {
-    "data": lambda run, dur: audio.score_01(run, dur),
+    "layers": lambda run, dur: audio.score_01(run, dur),
+    "layers_closes": lambda run, dur: audio.score_01(run, dur, outcomes=True),
     "sparse": sparse,
     "terminal": terminal,
     "arpeggio": arpeggio,

@@ -8,28 +8,34 @@
         --video ../out/trendrider_2024_9x16_cut.mp4 \
         --out ../out/trendrider_2024_9x16_cut_sound.mp4
 
-Two films, two scores, and neither is a song. The cue points are the card
-boundaries, and the events are the trades themselves:
+Two films, two scores, and neither is a song. The score is three layers, and the
+cue points are read from the renderer:
 
-- film 01 gets one struck note per closed trade, at the frame that trade closes
-  on. A win is C5, a loss is C3, and the level follows the size of the loss.
-  What you hear is the run's own trade sequence: the losing stretches thin out
-  to low notes and the chart's last six trades are all low.
-- film 02 gets one note per ladder row as the row lands, keyed to whether that
-  run lost before costs. The one gross-positive run is the only bright note in
-  the film.
+1. **The signature.** C3-G3-C5 on struck bars over a 55 Hz hit, at the top of the
+   hook. Identical in every film — that repetition is the whole point.
+2. **The chart clock.** A low hit every 1.15 s (52 BPM), running only while the
+   chart is on screen, plus a woodblock wherever the calendar month turns.
+3. **The order tick.** One per order, at the frame the order appears: a buy rises
+   392 -> 784 Hz and leans left, a sell falls 784 -> 392 Hz, duller, and leans
+   right. 114 orders on film 01, 56 buys and 58 sells.
 
-Both films use the same two notes, so a C5 means the same thing in each.
+`--outcomes` adds a note on each close as well (C5 win, C3 loss, level by size),
+which is what makes a losing streak audible. It is off by default: one sound per
+decision is clearer than two.
+
+Film 02 uses the same sting and the same clock, then one note per ladder row as
+the row lands, keyed to whether that run lost before costs. The one gross-positive
+run is the only bright note in the film.
 
 That is the whole arrangement. No chords, no arpeggio, nothing sustained, so
 there is no tail to smear into the next section and nothing to sound echoey.
-Both channels carry the same low bed; only the trades are panned, and panning is
-amplitude, not delay, so it cannot comb-filter.
+Both channels carry the same low material; only the orders are panned, and
+panning is amplitude, not delay, so it cannot comb-filter.
 
 The mapping is not arbitrary: the notes sit in C3-C5 because a phone speaker
 cannot reproduce much below C3, the ticks are struck bars rather than sines
 because sines test as unpleasant, and a woodblock marks each calendar month
-because axis context is what makes a sonified chart readable. The sources are in
+because axis context is what makes a chart readable by ear. The sources are in
 `docs/audio-notes.md`.
 
 Timelines are read from the renderer modules and checked against the film's
@@ -37,6 +43,7 @@ duration. If a card length changes, the score fails loudly instead of drifting.
 """
 
 import argparse
+import bisect
 import os
 import re
 import subprocess
@@ -134,15 +141,17 @@ def bed(buf, t0, t1, f=82.41, amp=0.035, attack=1.2, release=1.6):
     _add(buf, t0, sig * env, amp)
 
 
-def hit(buf, at, amp, f=52.0, dur=1.1):
-    """A section landing: sub plus a 150 Hz body so a phone speaker can hear it."""
+def hit(buf, at, amp, f=52.0, dur=1.1, body=0.5):
+    """A section landing: sub plus a 150 Hz body so a phone speaker can hear it.
+    `body` raises the mid companion when the hit has to read on a phone rather
+    than be felt in the chest."""
     n = int(dur * SR)
     tt = _t(n)
     glide = f * (1.0 + 0.45 * np.exp(-tt / 0.05))
     phase = 2 * np.pi * np.cumsum(glide) / SR
     sub = np.sin(phase) * np.exp(-tt / 0.34)
-    body = 0.5 * np.sin(2 * np.pi * 150 * tt) * np.exp(-tt / 0.17)
-    _add(buf, at, sub + body, amp)
+    mid = body * np.sin(2 * np.pi * 150 * tt) * np.exp(-tt / 0.17)
+    _add(buf, at, sub + mid, amp)
 
 
 def air(buf, t0, t1, amp=0.006, cutoff=600.0, seed=20240101):
@@ -166,6 +175,58 @@ def air(buf, t0, t1, amp=0.006, cutoff=600.0, seed=20240101):
     env[:fade] = np.linspace(0.0, 1.0, fade)
     env[-fade:] *= np.linspace(1.0, 0.0, fade)
     _add(buf, t0, noise * env, amp)
+
+
+def order_tick(amp, up=True, dur=0.11):
+    """One order, at the moment it is placed.
+
+    Direction is carried by the glide: a buy rises, a sell falls. That is the
+    convention every trading terminal already uses, so it needs no explaining.
+    The sell is also duller (its second partial is pulled down), which means the
+    two read differently even on a phone speaker where the pitch may sit in the
+    same band.
+    """
+    n = int(dur * SR)
+    tt = _t(n)
+    f0, f1 = (392.00, 783.99) if up else (783.99, 392.00)
+    f = f0 * (f1 / f0) ** np.minimum(tt / 0.055, 1.0)
+    phase = 2 * np.pi * np.cumsum(f) / SR
+    env = np.exp(-tt / 0.038)
+    ramp = _attack(n, 0.0015)
+    env[:len(ramp)] *= ramp
+    second = 0.28 if up else 0.09
+    sig = np.sin(phase) + second * np.sin(2 * phase)
+    return amp * sig * env
+
+
+def sting(mono, at, amp=0.15):
+    """The show's signature, identical at the top of every film.
+
+    Root, fifth, octave on the same struck bars the trades use, so the logo is
+    made of the same material as the score. It outlines a tonic triad, which is
+    why it resolves rather than asking a question: this is the sound of the
+    film starting, not of something being wrong.
+    """
+    for k, (f, level) in enumerate(((LOSS_NOTE, 1.00),
+                                    (LOSS_NOTE * 1.5, 0.70),
+                                    (WIN_NOTE, 0.92))):
+        _add(mono, at + k * 0.135, marimba(amp * level, f, dur=0.90), 1.0)
+    hit(mono, at, 0.22, f=55.0, dur=1.5)
+
+
+def pulse(mono, t0, t1, bpm=52.0, amp=0.038):
+    """The chart's clock: a low hit on the beat, running only under the chart.
+
+    Tempo is the one thing trading-focus playlists agree on, 50-65 BPM. The hit
+    carries a 150 Hz body as well as the sub, so a phone speaker gets something
+    even though the 55 Hz fundamental is gone. This is a clock, not a bed: it
+    stops when the chart stops.
+    """
+    beat = 60.0 / bpm
+    at = t0
+    while at < t1 - 1e-6:
+        hit(mono, at, amp, f=55.0, dur=0.62, body=0.75)
+        at += beat
 
 
 def tick(buf, at, amp, f=2400.0, dur=0.05):
@@ -228,6 +289,17 @@ def film01_cues(run, dur):
                 events.append((t, trades[k]))
             prev = done
 
+    # Entries: the frame where the order becomes visible, found by bisecting the
+    # frame clock rather than by guessing a holding time. A trade that is already
+    # open when the chart starts lands on frame 0.
+    clock = [t for t, _, _ in rows]
+    entries = []
+    for trade in trades:
+        ms = trade.entry.timestamp() * 1000.0
+        i = bisect.bisect_left(clock, ms)
+        i = min(max(i, 0), n - 1)
+        entries.append((chart_start + chart_dur * i / max(n - 1, 1), trade))
+
     # Captions are dated in chart time; map them the same way the chart does, so
     # the hit lands under the caption rather than at a number typed here.
     beat_times = []
@@ -257,6 +329,7 @@ def film01_cues(run, dur):
         "cost": cost_at,
         "end": end_at,
         "events": events,
+        "entries": entries,
         "beats": beat_times,
         "months": months,
     }
@@ -286,35 +359,55 @@ def film02_cues(facts, dur):
 
 # ---------------------------------------------------------------- scores
 
-def score_01(run, dur):
+def score_01(run, dur, outcomes=False):
+    """Three layers, in the order they matter.
+
+    1. the sting, identical in every film, at the top
+    2. the chart clock, only while the chart is on screen
+    3. one tick per order, rising for a buy and falling for a sell
+
+    `outcomes` adds a fourth layer: a note per closed trade, C5 if it made money
+    and C3 if it lost. It is off by default because it doubles the events and
+    blurs which sound belongs to which decision; turn it on for the version that
+    makes the losing stretches audible.
+    """
     c = film01_cues(run, dur)
     left = np.zeros(int(round(dur * SR)))
     right = np.zeros_like(left)
     mono = np.zeros_like(left)
 
-    riser(mono, 0.0, c["chart_start"] - 0.06, amp=0.07)
+    sting(mono, 0.0, amp=0.15)
     air(mono, 0.0, dur, amp=0.010)
+    pulse(mono, c["chart_start"], c["chart_end"], bpm=52.0, amp=0.040)
 
-    # One note per closed trade. Buys lean left, sells right: that is amplitude,
-    # so the two sides never comb-filter.
-    for at, trade in c["events"]:
-        size = min(1.0, abs(trade.net) / 8.0)
-        amp = 0.11 + 0.06 * size
-        note = WIN_NOTE if trade.net > 0 else LOSS_NOTE
-        sig = marimba(amp, note, dur=0.50 if trade.net > 0 else 0.62)
-        pan = 0.30 if trade.direction == "buy" else -0.30
+    # One tick per order. Buys lean left, sells right: amplitude, not delay, so
+    # the two sides cannot comb-filter.
+    for at, trade in c["entries"]:
+        up = trade.direction == "buy"
+        sig = order_tick(0.062, up=up)
+        pan = 0.34 if up else -0.34
         _add(left, at, sig, 1.0 - pan)
         _add(right, at, sig, 1.0 + pan)
 
+    if outcomes:
+        for at, trade in c["events"]:
+            size = min(1.0, abs(trade.net) / 8.0)
+            amp = 0.095 + 0.045 * size
+            note = WIN_NOTE if trade.net > 0 else LOSS_NOTE
+            sig = marimba(amp, note, dur=0.50 if trade.net > 0 else 0.62)
+            pan = 0.26 if trade.direction == "buy" else -0.26
+            _add(left, at, sig, 1.0 - pan)
+            _add(right, at, sig, 1.0 + pan)
+
     # Axis context: a woodblock on each month boundary, well under the trades.
     for at in c["months"]:
-        _add(mono, at, wood(0.030), 1.0)
+        _add(mono, at, wood(0.026), 1.0)
 
     # Editorial hits, on the caption beats and the cards.
     for at in c["beats"]:
         hit(mono, at, 0.18)
 
-    # Tension into the hold, then a hard stop: the chart freezes and the bed
+    # Tension into the hold, then a hard stop: the chart freezes and the clock
     # stops with it for eight tenths of a second before the result lands.
     riser(mono, c["chart_end"] - 1.8, c["chart_end"] - 0.04,
           amp=0.05, f0=90, f1=210)
@@ -336,8 +429,15 @@ def score_02(facts, dur):
     right = np.zeros_like(left)
     mono = np.zeros_like(left)
 
-    riser(mono, 0.0, c["hook"] - 0.08, amp=0.06)
+    # The same sting as film 01, at the same narrative moment: the top of the
+    # hook. That repetition is the point — it is the only thing the two films
+    # are required to share.
+    sting(mono, c["hook"], amp=0.15)
     air(mono, 0.0, dur, amp=0.010, seed=20250101)
+
+    # The ladder gets the same clock as a chart. The rows land on their own
+    # notes over it.
+    pulse(mono, c["ladder"], c["cost"], bpm=52.0, amp=0.040)
     riser(mono, c["ladder"] - 2.0, c["ladder"] - 0.08, amp=0.06, f0=170, f1=780)
 
     # One note per ladder row as it lands. The single gross-positive run is the
@@ -463,6 +563,9 @@ def main():
     ap.add_argument("--video", default=None)
     ap.add_argument("--wav", default=None)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--outcomes", dest="outcomes", action="store_true",
+                    help="also place a note on every closed trade (C5 win, "
+                         "C3 loss); off by default so each order has one sound")
     args = ap.parse_args()
 
     dur = args.dur or (duration_of(args.video) if args.video else None)
@@ -472,9 +575,9 @@ def main():
     if args.film == "01":
         run = Run.load(args.run)
         cues = film01_cues(run, dur)
-        left, right = score_01(run, dur)
-        print(f"film 01: {len(run.trades)} trades, {len(cues['events'])} placed, "
-              f"{len(cues['beats'])} caption hits")
+        left, right = score_01(run, dur, outcomes=args.outcomes)
+        print(f"film 01: {len(run.trades)} trades, {len(cues['events'])} closed, "
+              f"{len(cues['entries'])} orders, {len(cues['beats'])} caption hits")
     else:
         facts = summary.load(args.manifest)
         cues = film02_cues(facts, dur)
