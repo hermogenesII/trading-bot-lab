@@ -149,7 +149,7 @@ edge.
 - [ ] Demo-only disclosure visible in the first two lines of the description
 - [ ] No audio track on the vertical; optional voiceover only on 16:9
 - [ ] Spot-check one frame: net −€240.38, 114 trades, 29.8%, PF 0.67
-- [ ] Captions land at 0:16, 0:37 and 0:40 and never cover the result cards
+- [ ] Captions land at 0:16, 0:38 and 0:41 and never cover the result cards
 - [ ] URL added to `video/published.md` and the README Watch table
 
 ---
@@ -183,10 +183,15 @@ ends on the same card: `github.com/hermogenesII/trading-bot-lab`, the run's
 result, and "not financial advice".
 
 Three captions play over the chart run, so the story lands before the result
-cards:
+cards. Measured from the rendered cut, not estimated:
 
 | Video time | Caption |
 |---|---|
-| ~0:16 | `20 long losses in a row` · `23 JAN → 2 MAY` |
-| ~0:37 | `28.6% drawdown` · `€1,050.01 peak → €749.50` |
-| ~0:40 | `−€161.15 before costs` · `fees €79.23 on top` |
+| 0:16.4 – 0:20.3 | `20 long losses in a row` · `23 JAN → 2 MAY` |
+| 0:37.8 – 0:40.3 | `28.6% drawdown` · `€1,050.01 peak → €749.50` |
+| 0:40.8 – 0:43.8 | `−€161.15 before costs` · `fees €79.23 on top` |
+
+The windows are fractions of the *chart* period (`videokit/beats.py`), not fixed
+seconds, so they move with the run: a re-freeze with a different drawdown or
+streak moves the caption, and a run with no streak or no drawdown gets fewer
+captions rather than an invented one.
