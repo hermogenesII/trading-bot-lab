@@ -57,19 +57,36 @@ this score:
 
 ## The mapping, as implemented
 
-| Event | Sound | Source |
-|---|---|---|
-| Film opens | C3–G3–C5 sting over a 55 Hz hit, identical in every film | constant |
-| Calendar month turns | woodblock at −12 dB | chart clock |
-| Chart is on screen | 52 BPM low hit, 150 Hz body for phone speakers | chart clock |
-| Position added (buy) | metallic cling at G6, 160 ms, panned left | `trade.entry` |
-| Position closed (sell) | the same cling a fifth lower at C6, 150 ms, panned right | `trade.entry` |
-| Trade closes (opt-in) | C5 win / C3 loss, amplitude by size | `run.trades` |
-| Ladder row (film 02) | C3, or C5 + fifth for the gross-positive run | manifest `gross` |
-| Card landing | low hit | renderer frame counts |
+| Event | Sound | Source | In the film |
+|---|---|---|---|
+| Film opens | C3–G3–C5 sting over a 55 Hz hit, identical in every film | constant | yes |
+| Whole film | surf: swell every 7.5 s, foam on the crest, 45–1500 Hz body | constant | yes |
+| Position added (buy) | metallic cling at G6, 160 ms, panned left | `trade.entry` | yes |
+| Position closed (sell) | the same cling a fifth lower at C6, 150 ms, panned right | `trade.entry` | yes |
+| Trade closes (opt-in) | C5 win / C3 loss, amplitude by size | `run.trades` | off |
+| Ladder row (film 02) | C3, or C5 + fifth for the gross-positive run | manifest `gross` | yes |
+| Bill adds up (film 02) | four high dry ticks, 1.4 kHz | renderer frame counts | yes |
+| Chart is on screen | 52 BPM low hit, 150 Hz body | chart clock | **cut** |
+| Calendar month turns | woodblock | chart clock | **cut** |
+| Caption / card landing | low hit, riser, 98 Hz bed | renderer frame counts | **cut** |
 
-Both films share the sting and the clock, so the second film inherits the
-language of the first.
+Both films share the sting and the surf, so the second film inherits the language
+of the first.
+
+### Why the pulse was cut
+
+It was the one layer added specifically to match the lane — focus playlists sit
+at 50–65 BPM — and it is the one a listener identified as a drum. The measured
+reason is simple: 99.5% of the clock's energy is below 200 Hz, which is a kick.
+The judgement reason is better: at 114 orders in 43 seconds the film already has
+a fast, irregular rhythm, and that rhythm is the data. A 52 BPM pulse on top is a
+second rhythm, and the one that carries no information. Cutting it takes the
+film's low end from 6% to 0% of its energy, and the strongest envelope
+periodicity in the chart window moves from a tempo to the trades' own spacing.
+
+The surf replaces the old noise floor because the hiss answered "don't let the
+gaps feel like a dropout" and nothing else. A swell does the same job and gives
+the ear a floor to hear the clings against without ever suggesting a beat.
 
 ## The stems
 
@@ -82,10 +99,12 @@ python3 videokit/stems.py        # -> ../out/stems/*.wav, out/stems.html
 
 Each stem is the whole film with one layer of `score_01` enabled, written with
 the master's own static gain so the balance is the film's and not a normalised
-preview. The one consequence worth knowing: the **chart clock** dominates the low
-end — 38 hits of 55 Hz, 99.5% of its energy below 200 Hz, one every 1.15 s. If a
-listener says "there is a drum", it is that, not the order cling, which measures
-0% below 200 Hz.
+preview. What the stems settled: the **chart clock** is what a listener hears as
+a drum — 38 hits of 55 Hz, 99.5% of its energy below 200 Hz, one every 1.15 s —
+and the order cling measures 0% below 200 Hz, so it cannot be the culprit however
+loud it gets. That is why the clock is out and the clings are in. The clock and
+the card landings are still rendered as stems, marked as cut, so the removal can
+be heard rather than trusted.
 
 ## What was rejected
 
@@ -110,7 +129,8 @@ python3 videokit/auditions.py --variant terminal \
 
 | Variant | What it is |
 |---|---|
-| `layers` | the shipping score: sting, chart clock, one cling per order |
+| `layers` | the shipping score: sting, surf, one cling per order |
+| `layers_full` | the previous arrangement: same, plus the 52 BPM clock, months and card hits |
 | `layers_closes` | the same, plus a C5/C3 note on every closed trade |
 | `layers_single` | the same, but G6 for every order — direction only in the pan |
 | `layers_drum` | the same, but a mechanical shut on the close (rejected as a drum) |

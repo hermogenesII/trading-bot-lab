@@ -42,25 +42,20 @@ DUR = 56.5
 STEMS = [
     ("01-sting", "sting",
      "The signature. Three struck notes, C3 G3 C5, over a 55 Hz hit. 1.1 s at the "
-     "top of the hook, identical in every film."),
-    ("02-clock", "clock",
-     "The chart clock. A low hit every 1.15 s (52 BPM), with a 150 Hz body, for "
-     "as long as the chart is on screen."),
-    ("03-orders", "orders",
-     "One cling per order. G6 when a position is added, C6 when it is closed."),
-    ("04-months", "months",
-     "A woodblock wherever the calendar month turns. Axis context, well under "
-     "the trades."),
-    ("05-captions", "beats",
-     "The three caption beats, each a low hit with a 150 Hz body."),
-    ("06-cards", "cards",
-     "The section landings: a riser into the hold, the result hit and its 98 Hz "
-     "bed, three ticks on the cost card, and the last hit at the end."),
-    ("07-air", "air",
-     "The noise floor. Low-passed noise at about -44 dB that stops the gaps "
-     "reading as a dropout."),
+     "top of the hook, identical in every film.", True),
+    ("02-orders", "orders",
+     "One cling per order. G6 when a position is added, C6 when it is closed. "
+     "This is the only event the film makes, 114 times.", True),
+    ("03-surf", "waves",
+     "The bed: surf with no pulse. Swells every 7.5 s, decorrelated left and "
+     "right, foam only where a wave breaks.", True),
+    ("04-clock", "clock",
+     "REMOVED. The 52 BPM low hit that ran under the whole chart. This is the "
+     "drum, and the only layer that repeats on a beat.", False),
+    ("05-cards", "cards",
+     "REMOVED. The section landings: riser, result hit and its 98 Hz bed, cost "
+     "ticks, closing hit.", False),
 ]
-
 
 def raw(path, left, right):
     audio.write_wav(path, left, right)
@@ -93,7 +88,7 @@ def main():
           f"peak {peak:.2f}")
 
     rows = []
-    for name, key, desc in STEMS:
+    for name, key, desc, shipped in STEMS:
         left, right = audio.score_01(run, DUR, only=(key,))
         left = left * gain
         right = right * gain
@@ -113,7 +108,7 @@ def main():
         lufs = audio.measure_lufs(path)
         note = f"trim {trim:+.1f} dB" if trim else ""
         print(f"{name:12} peak {p:.3f}  {lufs:6.1f} LUFS  {note}  {desc.split('.')[0]}")
-        rows.append((name, desc))
+        rows.append((name, desc, shipped))
 
     print(f"\n{len(rows)} stems -> {os.path.abspath(args.out)}")
 

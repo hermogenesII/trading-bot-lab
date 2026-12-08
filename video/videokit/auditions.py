@@ -4,13 +4,15 @@
         --video ../out/trendrider_2024_9x16_cut.mp4 \
         --out ../out/auditions/01_terminal.mp4
 
-`audio.py` holds the score the films actually ship with. This file holds the
-other four directions that were tried, so the choice can be re-listened to
-later instead of argued about from memory.
+`audio.py` holds the score the films actually ship with: a signature, one cling
+per order, and a surf bed. This file holds everything that was tried and did not
+win - including `layers_full`, the arrangement with the 52 BPM clock, so a cut
+layer can always be re-heard instead of argued about from memory.
 
 | variant | what it is |
 |---|---|
-| `layers` | the shipping score: sting, chart clock, one cling per order (G6 add / C6 close) |
+| `layers` | the shipping score: sting, surf, one cling per order (G6 add / C6 close) |
+| `layers_full` | the previous arrangement: same, plus the 52 BPM clock, months and card hits |
 | `layers_closes` | the same, plus a C5/C3 note on every closed trade |
 | `layers_single` | the same, but G6 for every order — direction only in the pan |
 | `layers_drum` | the same, but a mechanical shut on the close (rejected: it read as a drum) |
@@ -531,6 +533,7 @@ def cinematic(run, dur):
 
 VARIANTS = {
     "layers": lambda run, dur: audio.score_01(run, dur),
+    "layers_full": lambda run, dur: audio.score_01(run, dur, layers=audio.LAYERS_FULL),
     "layers_closes": lambda run, dur: audio.score_01(run, dur, outcomes=True),
     "layers_single": lambda run, dur: audio.score_01(run, dur, orders="single"),
     "layers_drum": lambda run, dur: audio.score_01(run, dur, orders="drum"),

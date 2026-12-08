@@ -8,36 +8,34 @@
         --video ../out/trendrider_2024_9x16_cut.mp4 \
         --out ../out/trendrider_2024_9x16_cut_sound.mp4
 
-Two films, two scores, and neither is a song. The score is three layers, and the
-cue points are read from the renderer:
+Two films, two scores, and neither is a song. The score is two sounds and a bed:
 
 1. **The signature.** C3-G3-C5 on struck bars over a 55 Hz hit, at the top of the
-   hook. Identical in every film — that repetition is the whole point.
-2. **The chart clock.** A low hit every 1.15 s (52 BPM), running only while the
-   chart is on screen, plus a woodblock wherever the calendar month turns.
-3. **The order sound.** One cling, twice. Placing a position is G6 (1,568 Hz);
-   closing one is the same cling a fifth lower at C6 (1,046 Hz). 6 ms click into
-   a struck disc, 160 ms, inharmonic partials at 2.52 and 4.18. One family with
-   two pitches, rather than a bell on the way in and a drum on the way out. 114
-   orders on film 01: 56 at G6, 58 at C6.
+   hook. Identical in every film - that repetition is the whole point.
+2. **The order clings.** One per order, at the frame the order appears: G6 when a
+   position is added, C6 when one is closed, a fifth apart. 114 orders on film
+   01: 56 adds, 58 closes.
+3. **The surf.** An irregular swell every 7.5 s, foam on the crest, a low rumble
+   beneath, independent noise left and right. No pulse, no pitch, and it sits
+   about 6 dB under the clings.
 
-`--outcomes` adds a note on each close as well (C5 win, C3 loss, level by size),
-which is what makes a losing streak audible. It is off by default: one sound per
-decision is clearer than two.
+That is the shipped arrangement (`LAYERS_SIMPLE`). The 52 BPM chart clock, the
+month woodblocks, the caption and card hits and the riser are still in the file
+behind `layers=LAYERS_FULL`, because it is easier to switch a layer off than to
+argue about it - but they are off. The clock especially: at 114 orders in 43
+seconds the trades are already a fast rhythm, and a pulse under them is a second
+one that carries no information. It is what a listener calls "a drum".
 
-Film 02 uses the same sting and the same clock, then one note per ladder row as
-the row lands, keyed to whether that run lost before costs. The one gross-positive
-run is the only bright note in the film.
+`--outcomes` adds a note on each close as well (C5 win, C3 loss, level by size).
+Off by default: one sound per decision is clearer than two.
 
-That is the whole arrangement. No chords, no arpeggio, nothing sustained, so
-there is no tail to smear into the next section and nothing to sound echoey.
-Both channels carry the same low material; only the orders are panned, and
-panning is amplitude, not delay, so it cannot comb-filter.
+Film 02 uses the same sting and the same surf, then one note per ladder row as
+the row lands. That film has nine rows, not 114, so a marker costs nothing there.
 
-The mapping is not arbitrary: the notes sit in C3-C5 because a phone speaker
+The mapping is not arbitrary: the notes sit in C3-C6 because a phone speaker
 cannot reproduce much below C3, the ticks are struck bars rather than sines
-because sines test as unpleasant, and a woodblock marks each calendar month
-because axis context is what makes a chart readable by ear. The sources are in
+because sines test as unpleasant, and the bed is surf rather than a hiss because
+a swell gives the ear a floor without suggesting a beat. The sources are in
 `docs/audio-notes.md`.
 
 Timelines are read from the renderer modules and checked against the film's
@@ -156,6 +154,68 @@ def hit(buf, at, amp, f=52.0, dur=1.1, body=0.5):
     _add(buf, at, sub + mid, amp)
 
 
+def _sshape(n, lo, hi, seed, order=2.0):
+    """Seeded noise shaped into a band, with soft skirts. Normalised to 1."""
+    rng = np.random.default_rng(seed)
+    spec = np.fft.rfft(rng.standard_normal(n))
+    f = np.fft.rfftfreq(n, 1 / SR)
+    low = 1.0 / (1.0 + (lo / np.maximum(f, 1e-9)) ** order) if lo > 0 else 1.0
+    high = 1.0 / (1.0 + (f / hi) ** order) if hi < SR / 2 else 1.0
+    y = np.fft.irfft(spec * low * high, n)
+    return y / max(np.abs(y).max(), 1e-9)
+
+
+def waves(left, right, t0, t1, amp=0.044, period=7.5, seed=77031):
+    """Surf in place of a hiss: the room tone the film sits in.
+
+    Three layers, which is what makes it read as water rather than as noise:
+
+    - body, 45-1500 Hz, amplitude-modulated by an irregular swell;
+    - foam, 2.2-9 kHz, gated hard by the crest of the swell, so it only appears
+      as a wave breaks;
+    - rumble, 30-180 Hz, under the crest only.
+
+    The swell is a slow sine mixed with a seeded random walk, so the waves are
+    irregular instead of metronomic — a periodic swell would be a rhythm, and a
+    rhythm is the thing being removed. Each channel gets its own noise and its
+    own slightly different swell, which is width from decorrelation, not delay:
+    there is nothing to comb-filter.
+
+    Seeded, so the film's surf is byte-reproducible.
+    """
+    n = int(round((t1 - t0) * SR))
+    if n <= 0:
+        return
+    m = max(8, int(n / (SR / 40.0)) + 4)  # 40 Hz control rate
+
+    def swell(sd):
+        rng = np.random.default_rng(sd)
+        slow = np.sin(2 * np.pi * np.arange(m) / (period * 40.0)
+                      + rng.uniform(0.0, 2 * np.pi))
+        walk = np.cumsum(rng.standard_normal(m))
+        walk -= walk.mean()
+        walk /= max(walk.std(), 1e-9)
+        walk = np.tanh(0.9 * walk)
+        e = 0.74 * (0.5 + 0.5 * slow) + 0.26 * (0.5 + 0.5 * walk)
+        e = 0.10 + 0.90 * np.clip(e, 0.0, 1.0) ** 1.25
+        return np.interp(np.linspace(0.0, m - 1, n), np.arange(m), e)
+
+    gate = np.ones(n)
+    fade = min(n // 2, int(2.0 * SR))
+    gate[:fade] = np.linspace(0.0, 1.0, fade)
+    gate[-fade:] *= np.linspace(1.0, 0.0, fade)
+
+    for buf, sd in ((left, seed), (right, seed + 17)):
+        env = swell(sd)
+        body = _sshape(n, 45.0, 1500.0, sd + 1)
+        foam = _sshape(n, 2200.0, 9000.0, sd + 2)
+        rumble = _sshape(n, 30.0, 180.0, sd + 3)
+        sig = (body * env ** 1.5
+               + 0.24 * foam * env ** 5
+               + 0.35 * rumble * env ** 2)
+        _add(buf, t0, sig * gate, amp)
+
+
 def air(buf, t0, t1, amp=0.006, cutoff=600.0, seed=20240101):
     """Low-passed noise at about -44 dB. Not a tone and not a drone: it is the
     room the ticks happen in, and it stops the gaps between trades reading as a
@@ -264,7 +324,7 @@ def sting(mono, at, amp=0.15):
                                     (LOSS_NOTE * 1.5, 0.70),
                                     (WIN_NOTE, 0.92))):
         _add(mono, at + k * 0.135, marimba(amp * level, f, dur=0.90), 1.0)
-    hit(mono, at, 0.22, f=55.0, dur=1.5)
+    hit(mono, at, amp * 1.47, f=55.0, dur=1.5)
 
 
 def pulse(mono, t0, t1, bpm=52.0, amp=0.027):
@@ -412,31 +472,42 @@ def film02_cues(facts, dur):
 
 # ---------------------------------------------------------------- scores
 
-def score_01(run, dur, outcomes=False, orders="pair", only=None):
+# What the films ship: a mark, the orders, and a bed with no pulse.
+LAYERS_SIMPLE = ("sting", "waves", "orders")
+# Everything the score can do, including the clock and the card hits.
+LAYERS_FULL = ("sting", "waves", "clock", "orders", "closes", "months",
+               "beats", "cards")
+
+def score_01(run, dur, outcomes=False, orders="pair", only=None, layers=None):
     """Three layers, in the order they matter.
 
     1. the sting, identical in every film, at the top
-    2. the chart clock, only while the chart is on screen
-    3. one cling per order: G6 when a position is added, C6 when one is closed
+    2. the order clings: G6 when a position is added, C6 when one is closed
+    3. the surf, a bed with no pulse, under both
+
+    That is the shipped arrangement (`LAYERS_SIMPLE`). Everything else the score
+    can make - the 52 BPM clock, the month woodblocks, the caption and card hits,
+    the riser - is still here, behind `layers=LAYERS_FULL`, because it is easier
+    to switch a layer off than to argue about it. It is off: at 114 events in 43
+    seconds the film is already fast, and a pulse on top of that is a second
+    rhythm competing with the one the trades make.
 
     `orders` picks the voice pair: "pair" (the default, two pitches of the same
     cling), "single" (G6 both ways), or "drum" (the rejected shut, kept so the
     difference can be re-heard).
 
-    `outcomes` adds a fourth layer: a note per closed trade, C5 if it made money
-    and C3 if it lost. It is off by default because it doubles the events and
-    blurs which sound belongs to which decision; turn it on for the version that
-    makes the losing stretches audible.
+    `outcomes` adds a note per closed trade, C5 if it made money and C3 if it
+    lost. Off by default: one sound per decision is clearer than two.
 
-    `only` renders a subset of the layers, by name, for the stems in
-    `stems.py`: "sting", "air", "clock", "orders", "closes", "months", "beats",
-    "cards". Every block below is guarded rather than rewritten, so the full mix
-    sums in the same order as before and stays byte-identical.
+    `only` renders a single layer, by name, for the stems in `stems.py`.
     """
-    only = None if only is None else set(only)
+    chosen = set(only) if only is not None else set(
+        LAYERS_SIMPLE if layers is None else layers)
+    if outcomes:
+        chosen.add("closes")
 
     def want(name):
-        return only is None or name in only
+        return name in chosen
 
     c = film01_cues(run, dur)
     left = np.zeros(int(round(dur * SR)))
@@ -444,7 +515,9 @@ def score_01(run, dur, outcomes=False, orders="pair", only=None):
     mono = np.zeros_like(left)
 
     if want("sting"):
-        sting(mono, 0.0, amp=0.15)
+        sting(mono, 0.0, amp=0.070)
+    if want("waves"):
+        waves(left, right, 0.0, dur)
     if want("air"):
         air(mono, 0.0, dur, amp=0.010)
     if want("clock"):
@@ -466,7 +539,7 @@ def score_01(run, dur, outcomes=False, orders="pair", only=None):
             _add(left, at, sig, 1.0 - pan)
             _add(right, at, sig, 1.0 + pan)
 
-    if outcomes and want("closes"):
+    if want("closes"):
         for at, trade in c["events"]:
             size = min(1.0, abs(trade.net) / 8.0)
             amp = 0.095 + 0.045 * size
@@ -512,16 +585,12 @@ def score_02(facts, dur):
     # The same sting as film 01, at the same narrative moment: the top of the
     # hook. That repetition is the point — it is the only thing the two films
     # are required to share.
-    sting(mono, c["hook"], amp=0.15)
-    air(mono, 0.0, dur, amp=0.010, seed=20250101)
-
-    # The ladder gets the same clock as a chart. The rows land on their own
-    # notes over it.
-    pulse(mono, c["ladder"], c["cost"], bpm=52.0, amp=0.027)
-    riser(mono, c["ladder"] - 2.0, c["ladder"] - 0.08, amp=0.06, f0=170, f1=780)
+    sting(mono, c["hook"], amp=0.070)
+    waves(left, right, 0.0, dur, seed=20250101)
 
     # One note per ladder row as it lands. The single gross-positive run is the
-    # only bright note in the film, and it is the only one that gets one.
+    # only bright note in the film, and it is the only one that gets one. These
+    # are the data, and they are sparse: nine rows, not a pulse.
     for at, entry in c["rows"]:
         if entry.gross > 0:
             _add(mono, at, marimba(0.13, WIN_NOTE), 1.0)
@@ -529,16 +598,10 @@ def score_02(facts, dur):
         else:
             _add(mono, at, marimba(0.12, LOSS_NOTE, dur=0.62), 1.0)
 
-    # The bill adds up in four heavy ticks, one a second.
+    # The bill adds up in four ticks, one a second: high, dry, nothing like a
+    # drum, and it is the only section that gets a marker.
     for k in range(4):
         tick(mono, c["cost"] + 0.55 + k * 1.0, 0.09, f=1400.0)
-
-    hit(mono, c["cost"], 0.20)
-    hit(mono, c["exception"], 0.14)
-    hit(mono, c["verdict"], 0.18)
-    bed(mono, c["verdict"], c["end"], amp=0.04, f=82.41,
-        attack=0.6, release=2.0)
-    hit(mono, c["end"], 0.16)
 
     left += mono
     right += mono

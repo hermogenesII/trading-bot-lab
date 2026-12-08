@@ -250,34 +250,42 @@ python3 videokit/audio.py --film 02 --video ../out/summary_all_runs_9x16.mp4 \
 | 01 | 56.50 | chart cut 1.83 · caption beats 18.35 / 39.08 / 42.33 · hold 45.17 · result 46.0 · end 53.0 |
 | 02 | 52.75 | hook 2.46 · ladder 8.75 (one row every 1.167) · bill 22.75 · exception 30.75 · verdict 39.75 · end 47.25 |
 
-**The score is three layers, and only three.** Film 01 uses all of them; film 02
-uses the first two and its own row notes.
+**The score is two sounds and a bed.** Nothing else ships. Film 01 uses all
+three; film 02 uses the signature and the surf, and its own row notes.
 
 1. **The signature.** Three struck notes — C3, G3, C5 — over a 55 Hz hit, at the
    top of the hook. 1.1 s. It is the same in every film, which is what makes it a
    signature rather than a cue. Measured: the sting's envelope in film 01 and
    film 02 correlates at 0.999, so the two films really do open on the same mark.
-2. **The chart clock.** A low hit every 1.15 s (52 BPM) running *only* while the
-   chart is on screen, plus a woodblock each time the calendar month turns. It has
-   a start and an end, so it is a clock and not a bed. 52 BPM is inside the
-   50–65 BPM band trading-focus playlists converge on, and the hit carries a
-   150 Hz body because a phone speaker will not reproduce the 55 Hz fundamental.
-3. **The order sound.** One cling, twice. Placing a position is G6 (1,568 Hz);
-   closing one is the same cling a fifth lower at C6 (1,046 Hz). Both are a 6 ms
-   broadband click into a struck disc — inharmonic partials at 2.52 and 4.18, not
-   a string — decaying in 75 ms, which is the shape of the till/coin sound every
-   app and terminal already uses for "that went through". One family, two
-   pitches: a bell in one direction and a mechanical thunk in the other meant two
-   instruments to learn, and the thunk read as a drum fighting the clock. Buys
-   lean left, sells lean right (amplitude, not delay, so the channels cannot
-   comb-filter). Measured on the rendered file: adds peak at 1,570 Hz, closes at
-   1,049 Hz; only 2 of 56 add windows and 6 of 58 close windows read as the wrong
-   pitch. `--orders single` and `--orders drum` keep the alternatives.
+2. **The order clings.** One per order, at the frame the order appears, found by
+   bisecting the frame clock against `trade.entry` — not by assuming a holding
+   time. Placing a position is G6 (1,568 Hz); closing one is the same cling a
+   fifth lower at C6 (1,046 Hz). Both are a 6 ms broadband click into a struck
+   disc — inharmonic partials at 2.52 and 4.18, not a string — decaying in 75 ms,
+   which is the shape of the till/coin sound every app and terminal already uses
+   for "that went through". Buys lean left, sells lean right (amplitude, not
+   delay, so the channels cannot comb-filter). Measured on the rendered file:
+   adds peak at 1,570 Hz, closes at 1,049 Hz; only 2 of 56 add windows and 6 of
+   58 close windows read as the wrong pitch. `--orders single` and
+   `--orders drum` keep the rejected alternatives.
+3. **The surf.** A bed, not a clock: body 45–1500 Hz with an irregular swell every
+   7.5 s, foam gated to the crest, a low rumble under it, and independent noise
+   left and right. Swell is a slow sine plus a seeded random walk, so it is not
+   metronomic. It carries no pulse and no pitch, and it is about 6 dB under the
+   clings.
 
-`--outcomes` adds a fourth layer: a note on each *close*, C5 for a winner and C3
-for a loser, louder the bigger the loss. It is off by default, because it doubles
-the event count and blurs which sound belongs to which decision. Turn it on when
-the film has to make a losing streak audible:
+**Everything else is off, and deliberately.** The score can still make the 52 BPM
+chart clock, the month woodblocks, the caption and card hits and the riser — they
+are behind `layers=LAYERS_FULL` — but they are not in the film. At 114 orders in
+43 seconds the events already provide a fast rhythm; adding a 52 BPM pulse under
+that was a second rhythm competing with the first, and the clock is what a
+listener hears as "a drum". The month woodblocks measured 16 dB under everything,
+so they were never audible anyway.
+
+`--outcomes` adds a note on each *close* as well, C5 for a winner and C3 for a
+loser. It is off by default, because it doubles the event count and blurs which
+sound belongs to which decision. Turn it on when the film has to make a losing
+streak audible:
 
 ```bash
 python3 videokit/audio.py --film 01 --outcomes \
@@ -287,7 +295,7 @@ python3 videokit/audio.py --film 01 --outcomes \
 
 Film 02 gets one note per ladder row as the row lands, keyed to whether that run
 lost before costs — the single gross-positive run is the only bright note in the
-film.
+film — plus four high dry ticks as the bill adds up.
 
 Both films read their cue points from the renderer modules, and `film01_cues()`
 refuses to build if the card lengths no longer add up to the file on disk, so the
@@ -295,27 +303,28 @@ score cannot drift from the picture.
 
 The mapping is not a taste call; it follows the sonification literature and the
 conventions of trading content. The reasoning, the sources, and what was rejected
-are in `docs/audio-notes.md`. The four decisions that matter here:
+are in `docs/audio-notes.md`. The three decisions that matter here:
 
-- **C3–C5, because of phone speakers.** A phone cannot reproduce much below C3,
+- **C3–C6, because of phone speakers.** A phone cannot reproduce much below C3,
   so the lowest note sits at the bottom of the range rather than under it. The
-  order tick lives at 392–784 Hz, entirely inside it.
+  clings live at 1,046–1,568 Hz, well above it.
 - **Struck bars, not sines.** Pure sines test as unpleasant and are exactly what
   hums. The notes are marimba bars with inharmonic partials, so they decay to
   nothing and read as an instrument.
-- **A month woodblock.** Axis context is what makes a chart readable by ear —
-  Smith and Walker (2005) tested a click track on the x axis against *stock price
-  data* and it improved point estimation.
-- **Panning, not delay.** The two channels differ only in tick amplitude. A
-  few-sample delay between sides would be a comb filter, which is another way to
-  sound hollow.
+- **No pulse of our own.** The rhythm should be the trades, not the edit. A tempo
+  makes a losing run feel like a montage; the surf gives the ear a floor to hear
+  the clings against without telling it when to nod.
+
+To hear any layer alone, or to settle "which sound is that", render the stems:
+`python3 videokit/stems.py` writes one file per layer, at the balance it has in
+the film, plus `out/stems.html`.
 
 Two mix notes:
 
-- **Nothing sustains.** Detuned pads beat against each other and their tails
-  overlapped at every section boundary; that is the echo the first version was
-  accused of. A low-passed noise floor at about −40 dB keeps the gaps from
-  reading as a dropout.
+- **Nothing sustains and nothing repeats.** Detuned pads beat against each other
+  and their tails overlapped at every section boundary; that is the echo the
+  first version was accused of. The surf is the only continuous element and its
+  level moves, so it reads as a room rather than a drone.
 - **Gain to about −18 LUFS, peaks limited only above 0.72.** Loudnorm pumps a
   sparse bed. The script measures with `ebur128`, applies one gain, and curves
   only the peaks into the ceiling so the notes stay linear. A sparse score lands
