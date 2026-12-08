@@ -82,7 +82,7 @@ the first: a C5 in either film means the same thing.
 
 ## The audition
 
-Five directions were built and compared on the same picture, because the choice
+Nine directions were built and compared on the same picture, because the choice
 between them is a taste call that the research only narrows, not settles:
 
 ```bash
@@ -96,16 +96,47 @@ python3 videokit/auditions.py --variant terminal \
 | `data` | the shipped score: struck note per trade, C3/C5, month woodblock |
 | `sparse` | losses only — no win notes at all |
 | `terminal` | a 55 BPM sub pulse under the chart, trade notes pulled back |
+| `piano` | 60 BPM broken chord, no drums, stereo by pitch |
+| `lofi` | 72 BPM boom-bap with an FM electric piano and vinyl crackle |
+| `techno` | 110 BPM four-on-the-floor, no melody |
+| `cinematic` | staccato low strings, timpani on the cards, key drop per section |
 | `arpeggio` | the dry plucked 100 BPM bed |
 | `pads` | the sustained detuned pads, kept as the echoey reference |
 
-`out/auditions.html` plays all five next to the silent master. Every file is
-muxed onto the same video stream, so the picture is identical and any difference
-you hear is the audio.
+`out/auditions.html` plays all nine next to the silent master, grouped as music,
+data-derived, and the two earlier attempts. Every file is muxed onto the same
+video stream, so the picture is identical and any difference you hear is the
+audio.
 
 The rejected variants live in `videokit/auditions.py`, not `audio.py`: the films
 ship one score, and the alternatives stay as a tool for re-listening rather than
 as dead branches in the renderer.
+
+### The four music beds
+
+All four are synthesised from oscillators and noise, so there is still no
+licensed music anywhere in the repo, and each one is tempo-locked to a film
+length rather than looped.
+
+|  | Piano | Lo-fi | Techno | Cinematic |
+|---|---|---|---|---|
+| Tempo | 60 BPM, eighths | 72 BPM | 110 BPM | 100 BPM, eighths |
+| Drums | none | kick 1 & 3, snare 2 & 4 | kick every beat, snare backbeat | timpani on cards |
+| Harmony | one broken Am chord | Am–F–Dm, FM electric piano | none | low string bar, key drops per section |
+| Texture | hammer noise, no sustain | vinyl crackle, seeded | sub hit per bar | staccato bow, no pad |
+| Integrated | −18.0 LUFS | −18.0 LUFS | −18.0 LUFS | −19.1 LUFS |
+| Crest | 17.1 dB | 18.9 dB | 17.9 dB | 19.0 dB |
+
+None of them uses a sustained pad: piano and electric piano decay, the low
+strings are bowed short on purpose, and the vinyl crackle is seeded so it is the
+same on every rebuild. That keeps the one artefact the first version was accused
+of out of all four.
+
+The trade notes are deliberately **absent** from these four. A music bed and a
+data score at the same time is two competing signals; if a bed wins, the film
+becomes atmosphere, and the numbers stop being the thing you hear. That is the
+trade the `data` direction refuses to make, and it is the real choice on the
+page.
 
 ## What is still unverified
 

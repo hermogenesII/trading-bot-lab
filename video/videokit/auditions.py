@@ -13,6 +13,10 @@ later instead of argued about from memory.
 | `data` | the shipped score: one struck note per trade, C3/C5, month woodblock |
 | `sparse` | losses only — no win notes at all — plus months and card hits |
 | `terminal` | a 55 BPM sub pulse under the chart, notes pulled back |
+| `piano` | 60 BPM broken chord, no drums; struck string, stereo by pitch |
+| `lofi` | 72 BPM boom-bap, FM electric piano, seeded vinyl crackle |
+| `techno` | 110 BPM four-on-the-floor, no melody |
+| `cinematic` | staccato low strings, timpani on the cards, key drop per section |
 | `arpeggio` | a dry plucked 100 BPM bed (the second attempt) |
 | `pads` | sustained detuned pads (the first attempt, the one that echoed) |
 
@@ -249,12 +253,289 @@ def pads(run, dur):
     return left, right
 
 
+# ---------------------------------------------------------------- music
+
+def _chord_at(sections, t):
+    for t0, t1, name in sections:
+        if t0 <= t < t1:
+            return name
+    return sections[-1][2]
+
+
+def _piano(amp, f, dur=1.9):
+    """Struck string: inharmonic partials, per-partial decay, and a hammer tick.
+    Decays on its own, so overlapping notes bloom instead of smearing."""
+    n = int(dur * SR)
+    tt = audio._t(n)
+    sig = np.zeros(n)
+    for k in range(1, 11):
+        fk = f * k * np.sqrt(1.0 + 0.0004 * k * k)
+        if fk > 11000:
+            break
+        sig += (1.0 / k ** 1.7) * np.sin(2 * np.pi * fk * tt) * np.exp(
+            -tt / (0.85 / k ** 0.65))
+    ramp = audio._attack(n, 0.004)
+    sig[:len(ramp)] *= ramp
+    return amp * sig
+
+
+def _ep(amp, f, dur=1.4):
+    """Electric piano: two-operator FM with a decaying index."""
+    n = int(dur * SR)
+    tt = audio._t(n)
+    index = 2.6 * np.exp(-tt / 0.22)
+    mod = np.sin(2 * np.pi * 2 * f * tt) * index
+    sig = np.sin(2 * np.pi * f * tt + mod) * np.exp(-tt / 0.55)
+    ramp = audio._attack(n, 0.006)
+    sig[:len(ramp)] *= ramp
+    return amp * sig
+
+
+def _strings(amp, f, dur=0.55):
+    """Staccato low string section: sawtooth-ish harmonics with a short bow.
+    Short on purpose — a long bowed note is the thing that smears."""
+    n = int(dur * SR)
+    tt = audio._t(n)
+    sig = np.zeros(n)
+    for k in range(1, 9):
+        sig += (1.0 / k) * np.sin(2 * np.pi * f * k * tt + k * 0.4)
+    env = np.exp(-tt / 0.13)
+    ramp = audio._attack(n, 0.012)
+    env[:len(ramp)] *= ramp
+    return amp * sig * env
+
+
+def _snare(amp, at, seed=1):
+    n = int(0.20 * SR)
+    tt = audio._t(n)
+    rng = np.random.default_rng(seed)
+    noise = rng.standard_normal(n) * np.exp(-tt / 0.055)
+    body = 0.35 * np.sin(2 * np.pi * 190 * tt) * np.exp(-tt / 0.045)
+    return amp * (noise * 0.6 + body)
+
+
+def _hat(amp, seed=1):
+    n = int(0.045 * SR)
+    tt = audio._t(n)
+    rng = np.random.default_rng(seed)
+    return amp * np.diff(rng.standard_normal(n), prepend=0.0) * np.exp(-tt / 0.008)
+
+
+def _vinyl(mono, t0, t1, amp=0.004):
+    """Crackle and hiss. Seeded, and far below the music."""
+    n = int(round((t1 - t0) * SR))
+    if n <= 0:
+        return
+    rng = np.random.default_rng(7)
+    hiss = rng.standard_normal(n) * 0.25
+    pops = np.zeros(n)
+    for _ in range(int((t1 - t0) * 6)):
+        i = int(rng.uniform(0, n - 1))
+        pops[i] = rng.uniform(-1.0, 1.0)
+    audio._add(mono, t0, hiss + pops, amp)
+
+
+def piano(run, dur):
+    """60 BPM, one broken chord, no drums. The quietest of the music options."""
+    c = audio.film01_cues(run, dur)
+    left, right, mono = _canvas(dur)
+
+    VOICE = {
+        "Am": (220.00, 261.63, 329.63, 440.00),
+        "F": (174.61, 220.00, 261.63, 349.23),
+        "Dm": (293.66, 349.23, 440.00, 523.25),
+    }
+    ROOT = {"Am": 110.00, "F": 87.31, "Dm": 146.83}
+    sections = [(0.00, c["chart_start"], "Am"),
+                (c["chart_start"], 16.4, "Am"),
+                (16.4, 37.8, "F"),
+                (37.8, c["chart_end"], "Dm"),
+                (c["result"], c["cost"], "Am"),
+                (c["cost"], c["end"], "F"),
+                (c["end"], dur, "Am")]
+
+    audio.air(mono, 0.0, dur, amp=0.006)
+
+    bar, eighth = 4.0, 0.5
+    pattern = (0, 2, 1, 3, 2, 1, 3, 2)
+    at = c["chart_start"]
+    i = 0
+    while at < c["chart_end"]:
+        name = _chord_at(sections, at)
+        notes = VOICE[name]
+        f = notes[pattern[i % len(pattern)]]
+        # Low notes lean left, high notes right: a piano's own geometry.
+        pan = (f - 300.0) / 900.0
+        sig = _piano(1.0, f)
+        audio._add(left, at, sig, 0.085 * (1.0 - pan))
+        audio._add(right, at, sig, 0.085 * (1.0 + pan))
+        if i % 8 == 0:
+            audio._add(left, at, _piano(1.0, ROOT[name], 2.4), 0.10)
+            audio._add(right, at, _piano(1.0, ROOT[name], 2.4), 0.10)
+        at += eighth
+        i += 1
+
+    for t0, t1 in ((c["result"], c["cost"]), (c["cost"], c["end"]),
+                   (c["end"], dur)):
+        audio._add(mono, t0, _piano(1.0, 110.00, 3.0), 0.11)
+        audio._add(mono, t0, _piano(1.0, 164.81, 3.0), 0.07)
+
+    _cards(c, mono, dur)
+    left += mono
+    right += mono
+    return left, right
+
+
+def techno(run, dur):
+    """110 BPM, four on the floor, no melody. The energy option."""
+    c = audio.film01_cues(run, dur)
+    left, right, mono = _canvas(dur)
+
+    bpm = 110.0
+    beat = 60.0 / bpm
+    at = c["chart_start"]
+    i = 0
+    while at < c["chart_end"]:
+        n = int(0.34 * SR)
+        tt = audio._t(n)
+        f = 46.0 + (120.0 - 46.0) * np.exp(-tt / 0.030)
+        phase = 2 * np.pi * np.cumsum(f) / SR
+        body = np.sin(phase) * np.exp(-tt / 0.085)
+        click = 0.25 * np.sin(2 * np.pi * 1800 * tt) * np.exp(-tt / 0.003)
+        audio._add(mono, at, body + click, 0.34)
+
+        audio._add(mono, at + beat / 2, _hat(1.0, seed=i + 11), 0.05)
+        if i % 4 in (1, 3):
+            audio._add(mono, at, _snare(1.0, at, seed=i + 101), 0.11)
+        if i % 4 == 0:
+            n2 = int(1.5 * SR)
+            t2 = audio._t(n2)
+            sub = np.sin(2 * np.pi * 55.0 * t2) * np.exp(-t2 / 0.45)
+            audio._add(mono, at, sub, 0.20)
+        at += beat
+        i += 1
+
+    _cards(c, mono, dur)
+    left += mono
+    right += mono
+    return left, right
+
+
+def lofi(run, dur):
+    """72 BPM boom-bap with an electric piano and vinyl crackle. Warm, familiar,
+    and the only one that sounds like something a trader already listens to."""
+    c = audio.film01_cues(run, dur)
+    left, right, mono = _canvas(dur)
+
+    CH = {"Am": (220.00, 261.63, 329.63),
+          "F": (174.61, 220.00, 261.63),
+          "Dm": (293.66, 349.23, 440.00)}
+    ROOT = {"Am": 110.00, "F": 87.31, "Dm": 146.83}
+    sections = [(0.00, 16.4, "Am"), (16.4, 37.8, "F"),
+                (37.8, c["chart_end"], "Dm"),
+                (c["result"], c["cost"], "Am"),
+                (c["cost"], c["end"], "F"),
+                (c["end"], dur, "Am")]
+
+    _vinyl(mono, 0.0, dur, amp=0.006)
+    audio.air(mono, 0.0, dur, amp=0.004)
+
+    bpm = 72.0
+    beat = 60.0 / bpm
+    at = c["chart_start"]
+    i = 0
+    while at < c["chart_end"]:
+        name = _chord_at(sections, at)
+        step = i % 4
+        if step in (0, 2):
+            n = int(0.30 * SR)
+            tt = audio._t(n)
+            f = 44.0 + (100.0 - 44.0) * np.exp(-tt / 0.030)
+            phase = 2 * np.pi * np.cumsum(f) / SR
+            audio._add(mono, at,
+                       np.sin(phase) * np.exp(-tt / 0.10), 0.26)
+        if step in (1, 3):
+            audio._add(mono, at, _snare(1.0, at, seed=i + 7), 0.10)
+            for f in CH[name]:
+                audio._add(mono, at, _ep(1.0, f, 1.0), 0.055)
+        audio._add(mono, at, _hat(1.0, seed=i + 3), 0.030)
+        audio._add(mono, at + beat * 0.5, _hat(1.0, seed=i + 19), 0.045)
+        if step == 0:
+            audio._add(mono, at, _ep(1.0, ROOT[name], 1.6), 0.10)
+        at += beat
+        i += 1
+
+    _cards(c, mono, dur)
+    left += mono
+    right += mono
+    return left, right
+
+
+def cinematic(run, dur):
+    """Staccato low strings, timpani on the turns, no pad. Drama without the
+    sustained string wash that smears."""
+    c = audio.film01_cues(run, dur)
+    left, right, mono = _canvas(dur)
+
+    audio.riser(mono, 0.0, c["chart_start"] - 0.06, amp=0.09)
+    audio.air(mono, 0.0, dur, amp=0.006)
+
+    bpm = 100.0
+    eighth = 60.0 / bpm / 2
+    at = c["chart_start"]
+    i = 0
+    # One low bar per section, so the harmony moves with the story.
+    sections = [(c["chart_start"], 16.4, 55.00),
+                (16.4, 37.8, 43.65),
+                (37.8, c["chart_end"], 73.42)]
+    while at < c["chart_end"]:
+        f = _chord_at(sections, at)
+        amp = 0.115 if i % 4 == 0 else 0.075
+        if i % 2 == 0:
+            audio._add(left, at, _strings(amp, f), 1.0)
+            audio._add(right, at, _strings(amp, f), 1.0)
+            audio._add(left, at, _strings(amp * 0.5, f * 1.5), 1.0)
+            audio._add(right, at, _strings(amp * 0.5, f * 1.5), 1.0)
+        else:
+            audio._add(left, at, _strings(amp * 0.6, f * 1.5), 1.0)
+            audio._add(right, at, _strings(amp * 0.6, f * 1.5), 1.0)
+        at += eighth
+        i += 1
+
+    def timpani(t, amp=0.28, f=62.0):
+        n = int(1.3 * SR)
+        tt = audio._t(n)
+        glide = f * (1.0 + 0.25 * np.exp(-tt / 0.06))
+        phase = 2 * np.pi * np.cumsum(glide) / SR
+        sig = np.sin(phase) * np.exp(-tt / 0.42)
+        rng = np.random.default_rng(int(t * 100))
+        sig += 0.10 * rng.standard_normal(n) * np.exp(-tt / 0.02)
+        audio._add(mono, t, sig, amp)
+
+    for at in c["beats"]:
+        timpani(at, 0.22, 78.0)
+    timpani(c["chart_end"] - 0.02, 0.26, 62.0)
+    timpani(c["result"], 0.30, 55.0)
+    timpani(c["cost"], 0.18, 62.0)
+    timpani(c["end"], 0.24, 49.0)
+    audio.riser(mono, c["chart_end"] - 1.9, c["chart_end"] - 0.04,
+                amp=0.09, f0=70, f1=260)
+
+    left += mono
+    right += mono
+    return left, right
+
+
 VARIANTS = {
     "data": lambda run, dur: audio.score_01(run, dur),
     "sparse": sparse,
     "terminal": terminal,
     "arpeggio": arpeggio,
     "pads": pads,
+    "piano": piano,
+    "techno": techno,
+    "lofi": lofi,
+    "cinematic": cinematic,
 }
 
 
