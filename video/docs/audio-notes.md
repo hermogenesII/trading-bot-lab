@@ -80,6 +80,33 @@ the first: a C5 in either film means the same thing.
 - **Phonk / drill / lo-fi.** Wrong lane, and it undercuts the credibility of a
   film whose whole point is that the numbers are checkable.
 
+## The audition
+
+Five directions were built and compared on the same picture, because the choice
+between them is a taste call that the research only narrows, not settles:
+
+```bash
+python3 videokit/auditions.py --variant terminal \
+    --video ../out/trendrider_2024_9x16_cut.mp4 \
+    --out ../out/auditions/01_terminal.mp4
+```
+
+| Variant | What it is |
+|---|---|
+| `data` | the shipped score: struck note per trade, C3/C5, month woodblock |
+| `sparse` | losses only — no win notes at all |
+| `terminal` | a 55 BPM sub pulse under the chart, trade notes pulled back |
+| `arpeggio` | the dry plucked 100 BPM bed |
+| `pads` | the sustained detuned pads, kept as the echoey reference |
+
+`out/auditions.html` plays all five next to the silent master. Every file is
+muxed onto the same video stream, so the picture is identical and any difference
+you hear is the audio.
+
+The rejected variants live in `videokit/auditions.py`, not `audio.py`: the films
+ship one score, and the alternatives stay as a tool for re-listening rather than
+as dead branches in the renderer.
+
 ## What is still unverified
 
 Nobody has listened to the result critically. The measurements below say the
