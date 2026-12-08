@@ -71,6 +71,22 @@ this score:
 Both films share the sting and the clock, so the second film inherits the
 language of the first.
 
+## The stems
+
+Variants answer "which score". Stems answer "which sound" — the argument that
+cannot be settled in words:
+
+```bash
+python3 videokit/stems.py        # -> ../out/stems/*.wav, out/stems.html
+```
+
+Each stem is the whole film with one layer of `score_01` enabled, written with
+the master's own static gain so the balance is the film's and not a normalised
+preview. The one consequence worth knowing: the **chart clock** dominates the low
+end — 38 hits of 55 Hz, 99.5% of its energy below 200 Hz, one every 1.15 s. If a
+listener says "there is a drum", it is that, not the order cling, which measures
+0% below 200 Hz.
+
 ## What was rejected
 
 - **A melodic bed of any kind.** It cannot be data, and per the mixing advice it

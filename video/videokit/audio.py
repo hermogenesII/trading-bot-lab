@@ -412,7 +412,7 @@ def film02_cues(facts, dur):
 
 # ---------------------------------------------------------------- scores
 
-def score_01(run, dur, outcomes=False, orders="pair"):
+def score_01(run, dur, outcomes=False, orders="pair", only=None):
     """Three layers, in the order they matter.
 
     1. the sting, identical in every film, at the top
@@ -427,32 +427,46 @@ def score_01(run, dur, outcomes=False, orders="pair"):
     and C3 if it lost. It is off by default because it doubles the events and
     blurs which sound belongs to which decision; turn it on for the version that
     makes the losing stretches audible.
+
+    `only` renders a subset of the layers, by name, for the stems in
+    `stems.py`: "sting", "air", "clock", "orders", "closes", "months", "beats",
+    "cards". Every block below is guarded rather than rewritten, so the full mix
+    sums in the same order as before and stays byte-identical.
     """
+    only = None if only is None else set(only)
+
+    def want(name):
+        return only is None or name in only
+
     c = film01_cues(run, dur)
     left = np.zeros(int(round(dur * SR)))
     right = np.zeros_like(left)
     mono = np.zeros_like(left)
 
-    sting(mono, 0.0, amp=0.15)
-    air(mono, 0.0, dur, amp=0.010)
-    pulse(mono, c["chart_start"], c["chart_end"], bpm=52.0, amp=0.027)
+    if want("sting"):
+        sting(mono, 0.0, amp=0.15)
+    if want("air"):
+        air(mono, 0.0, dur, amp=0.010)
+    if want("clock"):
+        pulse(mono, c["chart_start"], c["chart_end"], bpm=52.0, amp=0.027)
 
     # One cling per order, at both ends of the film's language: G6 when a
     # position is added, C6 when one is closed. Buys lean left and sells right
     # (amplitude, not delay, so the channels cannot comb-filter).
-    for at, trade in c["entries"]:
-        up = trade.direction == "buy"
-        if orders == "drum":
-            sig = order_add(0.060) if up else order_drum(0.062)
-        elif orders == "single":
-            sig = order_add(0.060)
-        else:
-            sig = order_add(0.060) if up else order_exit(0.058)
-        pan = 0.34 if up else -0.34
-        _add(left, at, sig, 1.0 - pan)
-        _add(right, at, sig, 1.0 + pan)
+    if want("orders"):
+        for at, trade in c["entries"]:
+            up = trade.direction == "buy"
+            if orders == "drum":
+                sig = order_add(0.060) if up else order_drum(0.062)
+            elif orders == "single":
+                sig = order_add(0.060)
+            else:
+                sig = order_add(0.060) if up else order_exit(0.058)
+            pan = 0.34 if up else -0.34
+            _add(left, at, sig, 1.0 - pan)
+            _add(right, at, sig, 1.0 + pan)
 
-    if outcomes:
+    if outcomes and want("closes"):
         for at, trade in c["events"]:
             size = min(1.0, abs(trade.net) / 8.0)
             amp = 0.095 + 0.045 * size
@@ -463,23 +477,26 @@ def score_01(run, dur, outcomes=False, orders="pair"):
             _add(right, at, sig, 1.0 + pan)
 
     # Axis context: a woodblock on each month boundary, well under the trades.
-    for at in c["months"]:
-        _add(mono, at, wood(0.026), 1.0)
+    if want("months"):
+        for at in c["months"]:
+            _add(mono, at, wood(0.026), 1.0)
 
     # Editorial hits, on the caption beats and the cards.
-    for at in c["beats"]:
-        hit(mono, at, 0.18)
+    if want("beats"):
+        for at in c["beats"]:
+            hit(mono, at, 0.18)
 
     # Tension into the hold, then a hard stop: the chart freezes and the clock
     # stops with it for eight tenths of a second before the result lands.
-    riser(mono, c["chart_end"] - 1.8, c["chart_end"] - 0.04,
-          amp=0.05, f0=90, f1=210)
-    hit(mono, c["result"], 0.20)
-    bed(mono, c["result"], c["result"] + 3.0, amp=0.05, f=98.00,
-        attack=0.04, release=1.5)
-    for k in range(3):
-        tick(mono, c["cost"] + 0.35 + k * 0.42, 0.05, f=1900.0)
-    hit(mono, c["end"], 0.17)
+    if want("cards"):
+        riser(mono, c["chart_end"] - 1.8, c["chart_end"] - 0.04,
+              amp=0.05, f0=90, f1=210)
+        hit(mono, c["result"], 0.20)
+        bed(mono, c["result"], c["result"] + 3.0, amp=0.05, f=98.00,
+            attack=0.04, release=1.5)
+        for k in range(3):
+            tick(mono, c["cost"] + 0.35 + k * 0.42, 0.05, f=1900.0)
+        hit(mono, c["end"], 0.17)
 
     left += mono
     right += mono
