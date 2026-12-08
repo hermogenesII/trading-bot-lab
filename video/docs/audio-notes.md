@@ -62,8 +62,8 @@ this score:
 | Film opens | C3–G3–C5 sting over a 55 Hz hit, identical in every film | constant |
 | Calendar month turns | woodblock at −12 dB | chart clock |
 | Chart is on screen | 52 BPM low hit, 150 Hz body for phone speakers | chart clock |
-| Order placed, buy | 392 → 784 Hz rise, brighter, panned left | `trade.entry` |
-| Order placed, sell | 784 → 392 Hz fall, duller, panned right | `trade.entry` |
+| Position added (buy) | metallic cling at G6, 160 ms, panned left | `trade.entry` |
+| Position closed (sell) | 300 Hz–2 kHz shut over a 165 Hz body, 130 ms, panned right | `trade.entry` |
 | Trade closes (opt-in) | C5 win / C3 loss, amplitude by size | `run.trades` |
 | Ladder row (film 02) | C3, or C5 + fifth for the gross-positive run | manifest `gross` |
 | Card landing | low hit | renderer frame counts |

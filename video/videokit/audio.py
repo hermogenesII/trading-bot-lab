@@ -15,9 +15,11 @@ cue points are read from the renderer:
    hook. Identical in every film — that repetition is the whole point.
 2. **The chart clock.** A low hit every 1.15 s (52 BPM), running only while the
    chart is on screen, plus a woodblock wherever the calendar month turns.
-3. **The order tick.** One per order, at the frame the order appears: a buy rises
-   392 -> 784 Hz and leans left, a sell falls 784 -> 392 Hz, duller, and leans
-   right. 114 orders on film 01, 56 buys and 58 sells.
+3. **The order sounds.** One per order, at the frame the order appears. Adding a
+   position is a bright metallic cling (G6 plus inharmonic partials, 160 ms);
+   closing one is a dull mechanical shut (300 Hz-2 kHz noise over a 165 Hz body,
+   130 ms). Two different sounds, not one sound at two pitches. 114 orders on
+   film 01: 56 clings, 58 shuts.
 
 `--outcomes` adds a note on each close as well (C5 win, C3 loss, level by size),
 which is what makes a losing streak audible. It is off by default: one sound per
@@ -177,26 +179,66 @@ def air(buf, t0, t1, amp=0.006, cutoff=600.0, seed=20240101):
     _add(buf, t0, noise * env, amp)
 
 
-def order_tick(amp, up=True, dur=0.11):
-    """One order, at the moment it is placed.
+def _bandnoise(n, lo, hi, seed=1):
+    """Seeded noise inside a band. Sixth-order skirts, so the result is a click
+    with a character rather than a hiss."""
+    rng = np.random.default_rng(seed)
+    x = rng.standard_normal(n)
+    spec = np.fft.rfft(x)
+    f = np.fft.rfftfreq(n, 1 / SR)
+    low = 1.0 / (1.0 + (lo / np.maximum(f, 1e-9)) ** 6)
+    high = 1.0 / (1.0 + (f / hi) ** 6)
+    y = np.fft.irfft(spec * low * high, n)
+    return y / max(np.abs(y).max(), 1e-9)
 
-    Direction is carried by the glide: a buy rises, a sell falls. That is the
-    convention every trading terminal already uses, so it needs no explaining.
-    The sell is also duller (its second partial is pulled down), which means the
-    two read differently even on a phone speaker where the pitch may sit in the
-    same band.
+
+def order_add(amp, dur=0.16):
+    """A position is added: the cling of a coin landing in a till.
+
+    A two-millisecond metal click, then a bell with inharmonic partials (1, 2.52,
+    4.18 — a struck disc, not a string). Fast decay, so 114 of them still leave
+    gaps. This is the sound every shop, app and trading terminal already uses for
+    "that went through".
     """
     n = int(dur * SR)
     tt = _t(n)
-    f0, f1 = (392.00, 783.99) if up else (783.99, 392.00)
-    f = f0 * (f1 / f0) ** np.minimum(tt / 0.055, 1.0)
-    phase = 2 * np.pi * np.cumsum(f) / SR
-    env = np.exp(-tt / 0.038)
-    ramp = _attack(n, 0.0015)
-    env[:len(ramp)] *= ramp
-    second = 0.28 if up else 0.09
-    sig = np.sin(phase) + second * np.sin(2 * phase)
-    return amp * sig * env
+
+    click_n = int(0.006 * SR)
+    click = _bandnoise(click_n, 2200.0, 7000.0, seed=41) * np.exp(-_t(click_n) / 0.0025)
+
+    f = 1567.98  # G6: bright, and high enough to survive a phone speaker
+    bell = (1.00 * np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.075)
+            + 0.52 * np.sin(2 * np.pi * f * 2.52 * tt) * np.exp(-tt / 0.038)
+            + 0.14 * np.sin(2 * np.pi * f * 4.18 * tt) * np.exp(-tt / 0.020))
+    ramp = _attack(n, 0.0012)
+    bell[:len(ramp)] *= ramp
+
+    out = 0.62 * bell
+    out[:click_n] += 0.55 * click
+    return amp * out
+
+
+def order_exit(amp, dur=0.13):
+    """A position is closed: a dull mechanical shut, deliberately not a bell.
+
+    Selling gets a different sound rather than the same sound at a lower pitch,
+    so the ear never has to compare two members of one family. Broadband 300 Hz
+    to 2 kHz, a 25 ms decay, a 165 Hz body for the weight, and a short downward
+    sweep so the gesture still ends low.
+    """
+    n = int(dur * SR)
+    tt = _t(n)
+
+    shut_n = int(0.028 * SR)
+    shut = _bandnoise(shut_n, 300.0, 2100.0, seed=53) * np.exp(-_t(shut_n) / 0.011)
+
+    body = np.sin(2 * np.pi * 165.0 * tt) * np.exp(-tt / 0.055)
+    glide = 420.0 * (200.0 / 420.0) ** np.minimum(tt / 0.045, 1.0)
+    sweep = np.sin(2 * np.pi * np.cumsum(glide) / SR) * np.exp(-tt / 0.035)
+
+    out = 0.55 * body + 0.22 * sweep
+    out[:shut_n] += 1.00 * shut
+    return amp * out
 
 
 def sting(mono, at, amp=0.15):
@@ -214,7 +256,7 @@ def sting(mono, at, amp=0.15):
     hit(mono, at, 0.22, f=55.0, dur=1.5)
 
 
-def pulse(mono, t0, t1, bpm=52.0, amp=0.038):
+def pulse(mono, t0, t1, bpm=52.0, amp=0.027):
     """The chart's clock: a low hit on the beat, running only under the chart.
 
     Tempo is the one thing trading-focus playlists agree on, 50-65 BPM. The hit
@@ -378,13 +420,14 @@ def score_01(run, dur, outcomes=False):
 
     sting(mono, 0.0, amp=0.15)
     air(mono, 0.0, dur, amp=0.010)
-    pulse(mono, c["chart_start"], c["chart_end"], bpm=52.0, amp=0.040)
+    pulse(mono, c["chart_start"], c["chart_end"], bpm=52.0, amp=0.027)
 
-    # One tick per order. Buys lean left, sells right: amplitude, not delay, so
-    # the two sides cannot comb-filter.
+    # One sound per order. A buy clings like a coin in a till; a sell shuts with
+    # a dull mechanical thunk. Different sounds, not one sound at two pitches.
+    # Buys lean left, sells right: amplitude, not delay, so no comb filtering.
     for at, trade in c["entries"]:
         up = trade.direction == "buy"
-        sig = order_tick(0.062, up=up)
+        sig = order_add(0.060) if up else order_exit(0.066)
         pan = 0.34 if up else -0.34
         _add(left, at, sig, 1.0 - pan)
         _add(right, at, sig, 1.0 + pan)
@@ -437,7 +480,7 @@ def score_02(facts, dur):
 
     # The ladder gets the same clock as a chart. The rows land on their own
     # notes over it.
-    pulse(mono, c["ladder"], c["cost"], bpm=52.0, amp=0.040)
+    pulse(mono, c["ladder"], c["cost"], bpm=52.0, amp=0.027)
     riser(mono, c["ladder"] - 2.0, c["ladder"] - 0.08, amp=0.06, f0=170, f1=780)
 
     # One note per ladder row as it lands. The single gross-positive run is the

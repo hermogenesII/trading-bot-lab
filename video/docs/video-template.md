@@ -262,13 +262,16 @@ uses the first two and its own row notes.
    a start and an end, so it is a clock and not a bed. 52 BPM is inside the
    50–65 BPM band trading-focus playlists converge on, and the hit carries a
    150 Hz body because a phone speaker will not reproduce the 55 Hz fundamental.
-3. **The order tick.** One sound per order, at the frame the order appears, found
-   by bisecting the frame clock against `trade.entry` — not by assuming a holding
-   time. A buy rises 392 → 784 Hz and leans left; a sell falls 784 → 392 Hz, is
-   duller, and leans right. Verified on the rendered file: buys measured
-   445 → 780 Hz, sells 686 → 393 Hz. The glide is the same convention every
-   trading terminal uses, and the timbre difference means the two still read
-   apart on a phone speaker where the pitch bands overlap.
+3. **The order sounds.** One per order, at the frame the order appears, found by
+   bisecting the frame clock against `trade.entry` — not by assuming a holding
+   time. Adding a position is a bright metallic **cling**: G6 with inharmonic
+   partials at 2.52 and 4.18 (a struck disc, not a string) plus a 6 ms broadband
+   click, decaying in 75 ms. Closing one is a dull mechanical **shut**: 300 Hz to
+   2 kHz noise over a 165 Hz body with a short downward sweep, nothing pitched at
+   the top. Two different sounds rather than one sound at two pitches, so the ear
+   never has to compare two members of one family. Buys lean left, sells lean
+   right. Measured on the rendered file: cling centroid 1,630 Hz, shut centroid
+   248 Hz; the two voices correlate at −0.02.
 
 `--outcomes` adds a fourth layer: a note on each *close*, C5 for a winner and C3
 for a loser, louder the bigger the loss. It is off by default, because it doubles
