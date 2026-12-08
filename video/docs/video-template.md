@@ -247,27 +247,39 @@ python3 videokit/audio.py --film 02 --video ../out/summary_all_runs_9x16.mp4 \
 
 | Film | Length | Cue points (s) |
 |---|---:|---|
-| 01 | 56.50 | chart cut 1.83 · streak 16.4 · drawdown 37.8 · result 46.0 · end 53.0 |
-| 02 | 52.75 | hook 2.46 · ladder 8.75 · bill 22.75 · exception 30.75 · verdict 39.75 · end 47.25 |
+| 01 | 56.50 | chart cut 1.83 · caption beats 18.35 / 39.08 / 42.33 · hold 45.17 · result 46.0 · end 53.0 |
+| 02 | 52.75 | hook 2.46 · ladder 8.75 (one row every 1.167) · bill 22.75 · exception 30.75 · verdict 39.75 · end 47.25 |
 
-What the score is: a dry plucked arpeggio at 100 BPM, one bass note and a soft
-kick per bar, hats on the offbeats, one tick per ladder row, and a handful of
-hits. Everything is sine-based, so there are no samples to license.
+**The score is the data.** Film 01 gets one tick per closed trade, placed on the
+frame that trade closes on: a win is a short bright blip, a loss a dull falling
+thud, and the level follows the size of the loss. Buys lean left and sells lean
+right. Film 02 gets one hit per ladder row as the row lands, keyed to whether
+that run lost before costs — the single gross-positive run is the only bright
+note in the film.
 
-Two mix decisions worth keeping:
+That means the sound cannot be reused on another run and cannot drift from the
+picture: both are read from the same frozen folder, and `film01_cues()` refuses
+to build if the renderer's card lengths no longer add up to the file on disk.
+
+Three mix decisions worth keeping:
 
 - **Nothing sustains.** The first version used detuned pads with long releases.
   The detune beat against itself and the tails overlapped at every section
-  boundary, which read as an echo. The plucks now decay to near silence before
-  the next note, and the two channels are identical on purpose — a delay would
-  be a comb filter.
+  boundary, which read as an echo. The second version was a plucked arpeggio:
+  dry, but generic music over a data film. What is left is the trades and the
+  card landings, plus a low-passed noise floor at about −40 dB so the gaps do
+  not read as a dropout.
+- **Panning, not delay.** The two channels differ only in tick amplitude. A
+  few-sample delay between sides would be a comb filter, which is another way
+  to sound hollow.
 - **Gain to about −18 LUFS, peaks limited only above 0.72.** Loudnorm pumps a
   sparse bed. The script measures with `ebur128`, applies one gain, and curves
-  only the peaks into the ceiling so the plucks stay linear. The result is about
-  −18 LUFS at −1 dBFS.
+  only the peaks into the ceiling so the ticks stay linear. A sparse score
+  lands around −19 to −20 LUFS at −1 dBFS; that is the material, not a miss.
 
 The WAV is written to `out/` (ignored), never committed. Re-running the script
-reproduces it. The mux copies the video stream, so the picture is unchanged.
+reproduces it. The mux copies the video stream, so the picture is unchanged —
+verified by comparing the video stream md5 of the silent and scored files.
 
 ---
 

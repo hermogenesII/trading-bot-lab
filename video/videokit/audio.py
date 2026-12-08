@@ -1,22 +1,32 @@
-"""A synthesized score for each film. No samples, no licensed audio.
+"""A score derived from the run, not written over it.
 
     # write the bed on its own
-    python3 videokit/audio.py --film 02 --wav ../out/score_02.wav
+    python3 videokit/audio.py --film 01 --wav ../out/score_01.wav
 
     # or mux it onto a rendered cut (video is copied, not re-encoded)
-    python3 videokit/audio.py --film 02 \
-        --video ../out/summary_all_runs_9x16.mp4 \
-        --out ../out/summary_all_runs_9x16_sound.mp4
+    python3 videokit/audio.py --film 01 \
+        --video ../out/trendrider_2024_9x16_cut.mp4 \
+        --out ../out/trendrider_2024_9x16_cut_sound.mp4
 
-The first version of this used sustained detuned pads. Detuned sines beat against
-each other and the long releases overlapped at every section boundary, which read
-as an echo. This version is dry on purpose: short plucks that decay to silence
-before the next note, one bass note per bar, a soft kick, and nothing sustaining.
-If it rings, it is the room you are playing it in, not the file.
+Two films, two scores, and neither is a song. The cue points are the card
+boundaries, and the events are the trades themselves:
 
-Cues are the card boundaries and the caption beats, so a re-timed film needs a
-re-timed score. Everything is deterministic apart from the hat noise, which is
-seeded per hit.
+- film 01 gets one tick per closed trade, at the frame that trade closes on.
+  A win is a short bright blip, a loss a dull falling thud, and the level
+  follows the size of the loss. What you hear is the run's own trade sequence:
+  the losing stretches thin out to thuds and the chart's last six trades are
+  all thuds.
+- film 02 gets one hit per ladder row as the row lands, keyed to whether that
+  run lost before costs. The one gross-positive run is the only bright note in
+  the film.
+
+That is the whole arrangement. No chords, no arpeggio, nothing sustained, so
+there is no tail to smear into the next section and nothing to sound echoey.
+Both channels carry the same low bed; only the ticks are panned, and panning is
+amplitude, not delay, so it cannot comb-filter.
+
+Timelines are read from the renderer modules and checked against the film's
+duration. If a card length changes, the score fails loudly instead of drifting.
 """
 
 import argparse
@@ -29,24 +39,20 @@ from pathlib import Path
 
 import numpy as np
 
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if os.path.dirname(_HERE) not in sys.path:
+    sys.path.insert(0, os.path.dirname(_HERE))
+
+from videokit import beats, feed, stats, summary, vertical, wide  # noqa: E402
+from videokit.run import Run  # noqa: E402
+
 SR = 48000
-TARGET_LUFS = -16.0
+TARGET_LUFS = -18.0
 PEAK_CEILING = 0.89          # about -1 dBFS
 
-# A minor. The arp sits in the 165-590 Hz range: a phone speaker rolls off below
-# ~300 Hz, so the melody has to live above the bass, not in it.
-ARP = {
-    "Am": (220.00, 261.63, 329.63, 440.00),
-    "F":  (174.61, 220.00, 261.63, 349.23),
-    "Dm": (293.66, 349.23, 440.00, 587.33),
-    "Em": (164.81, 196.00, 246.94, 329.63),
-    "C":  (261.63, 329.63, 392.00, 523.25),
-    "G":  (196.00, 246.94, 293.66, 392.00),
-}
-BASS = {
-    "Am": 110.00, "F": 87.31, "Dm": 146.83,
-    "Em": 82.41, "C": 130.81, "G": 98.00,
-}
+REPO = Path(_HERE).parents[1]
+DEFAULT_RUN = REPO / "lab/bots/TrendRiderBot/repro/2024-eurusd-h1"
+DEFAULT_MANIFEST = REPO / "video/summaries/all-runs.json"
 
 
 # ---------------------------------------------------------------- primitives
@@ -65,214 +71,291 @@ def _add(buf, at, sig, amp=1.0):
         buf[i:i + n] += amp * sig[:n]
 
 
-def _attack(n, seconds=0.005):
+def _attack(n, seconds=0.004):
     a = min(n, max(1, int(seconds * SR)))
-    ramp = np.linspace(0.0, 1.0, a)
-    return ramp
+    return np.linspace(0.0, 1.0, a)
 
 
 # ---------------------------------------------------------------- voices
 
-def pluck(buf, at, f, amp=0.10, dur=0.55, decay=0.17, bright=0.30):
-    """Short, dry, decays to near silence before the next note."""
+def blip(amp, f=880.00, dur=0.11):
+    """A win: short, bright, gone in a tenth of a second."""
     n = int(dur * SR)
     tt = _t(n)
-    env = np.exp(-tt / decay)
-    ramp = _attack(n)
+    env = np.exp(-tt / 0.020)
+    ramp = _attack(n, 0.002)
     env[:len(ramp)] *= ramp
-    sig = (np.sin(2 * np.pi * f * tt)
-           + bright * np.sin(2 * np.pi * 2 * f * tt)
-           + 0.10 * np.sin(2 * np.pi * 3 * f * tt)
-           + 0.05 * np.sin(2 * np.pi * 4 * f * tt))
-    _add(buf, at, sig * env, amp)
+    sig = np.sin(2 * np.pi * f * tt) + 0.32 * np.sin(2 * np.pi * 2 * f * tt)
+    return amp * sig * env
 
 
-def bass_note(buf, at, f, amp=0.16, dur=0.85):
-    n = int(dur * SR)
-    tt = _t(n)
-    env = np.exp(-tt / 0.30)
-    ramp = _attack(n, 0.008)
-    env[:len(ramp)] *= ramp
-    sig = np.sin(2 * np.pi * f * tt) + 0.22 * np.sin(2 * np.pi * 2 * f * tt)
-    _add(buf, at, sig * env, amp)
-
-
-def kick(buf, at, amp=0.20, f0=105.0, f1=44.0, dur=0.32):
+def thud(amp, f0=300.0, f1=96.0, dur=0.17):
+    """A loss: no click, just a short fall. The streak reads as a run of these."""
     n = int(dur * SR)
     tt = _t(n)
     f = f1 + (f0 - f1) * np.exp(-tt / 0.028)
     phase = 2 * np.pi * np.cumsum(f) / SR
-    body = np.sin(phase) * np.exp(-tt / 0.09)
-    click = 0.18 * np.sin(2 * np.pi * 1600 * tt) * np.exp(-tt / 0.004)
-    _add(buf, at, body + click, amp)
+    env = np.exp(-tt / 0.055)
+    ramp = _attack(n, 0.003)
+    env[:len(ramp)] *= ramp
+    sig = np.sin(phase) + 0.20 * np.sin(2 * phase)
+    return amp * sig * env
 
 
-def hat(buf, at, amp=0.030, dur=0.06):
+def bed(buf, t0, t1, f=82.41, amp=0.035, attack=1.2, release=1.6):
+    """One low note for a landing. Not a pad and not a bed under the whole film:
+    no detune, so it cannot beat against itself, and short enough that it is a
+    gesture rather than a drone."""
+    n = int(round((t1 - t0) * SR))
+    if n <= 0:
+        return
+    tt = _t(n)
+    sig = np.sin(2 * np.pi * f * tt) + 0.22 * np.sin(2 * np.pi * 2 * f * tt)
+    env = np.ones(n)
+    a = min(n, max(1, int(attack * SR)))
+    r = min(n, max(1, int(release * SR)))
+    env[:a] = np.linspace(0.0, 1.0, a) ** 2
+    env[-r:] *= np.linspace(1.0, 0.0, r) ** 2
+    _add(buf, t0, sig * env, amp)
+
+
+def hit(buf, at, amp, f=52.0, dur=1.1):
+    """A section landing: sub plus a 150 Hz body so a phone speaker can hear it."""
     n = int(dur * SR)
     tt = _t(n)
-    rng = np.random.default_rng(int(at * 1000) % (2 ** 31))
-    noise = np.diff(rng.standard_normal(n), prepend=0.0) * 0.25
-    _add(buf, at, noise * np.exp(-tt / 0.010), amp)
+    glide = f * (1.0 + 0.45 * np.exp(-tt / 0.05))
+    phase = 2 * np.pi * np.cumsum(glide) / SR
+    sub = np.sin(phase) * np.exp(-tt / 0.34)
+    body = 0.5 * np.sin(2 * np.pi * 150 * tt) * np.exp(-tt / 0.17)
+    _add(buf, at, sub + body, amp)
 
 
-def tick(buf, at, amp=0.06, f=2100.0, dur=0.05):
+def air(buf, t0, t1, amp=0.006, cutoff=600.0, seed=20240101):
+    """Low-passed noise at about -44 dB. Not a tone and not a drone: it is the
+    room the ticks happen in, and it stops the gaps between trades reading as a
+    dropout. Seeded, so the file is reproducible."""
+    n = int(round((t1 - t0) * SR))
+    if n <= 0:
+        return
+    rng = np.random.default_rng(seed)
+    noise = rng.standard_normal(n)
+    # Fourth-order low-pass in the frequency domain: gentle enough to stay a
+    # hiss rather than a hum, and fast enough to be a one-liner.
+    spec = np.fft.rfft(noise)
+    freqs = np.fft.rfftfreq(n, 1 / SR)
+    spec *= 1.0 / (1.0 + (freqs / cutoff) ** 4)
+    noise = np.fft.irfft(spec, n)
+    noise /= max(np.abs(noise).max(), 1e-9)
+    fade = min(n // 2, int(1.5 * SR))
+    env = np.ones(n)
+    env[:fade] = np.linspace(0.0, 1.0, fade)
+    env[-fade:] *= np.linspace(1.0, 0.0, fade)
+    _add(buf, t0, noise * env, amp)
+
+
+def tick(buf, at, amp, f=2400.0, dur=0.05):
     n = int(dur * SR)
     tt = _t(n)
     _add(buf, at, np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.009), amp)
 
 
-def boom(buf, at, amp=0.26, f=46.0, dur=1.2):
-    n = int(dur * SR)
-    tt = _t(n)
-    glide = f * (1.0 + 0.5 * np.exp(-tt / 0.05))
-    phase = 2 * np.pi * np.cumsum(glide) / SR
-    sub = np.sin(phase) * np.exp(-tt / 0.38)
-    body = 0.45 * np.sin(2 * np.pi * 150 * tt) * np.exp(-tt / 0.20)
-    _add(buf, at, sub + body, amp)
-
-
-def riser(buf, t0, t1, amp=0.10, f0=140.0, f1=720.0):
+def riser(buf, t0, t1, amp=0.07, f0=150.0, f1=760.0):
     n = int(round((t1 - t0) * SR))
     if n <= 0:
         return
     tt = _t(n)
     f = f0 * (f1 / f0) ** (tt / max(t1 - t0, 1e-6))
     phase = 2 * np.pi * np.cumsum(f) / SR
-    e = (tt / max(t1 - t0, 1e-6)) ** 2
-    _add(buf, t0, np.sin(phase) * e, amp)
+    env = (tt / max(t1 - t0, 1e-6)) ** 2
+    _add(buf, t0, np.sin(phase) * env, amp)
 
 
-# ---------------------------------------------------------------- groove
+# ---------------------------------------------------------------- timeline
 
-def _section(sections, t):
-    for t0, t1, chords in sections:
-        if t0 <= t < t1:
-            return chords
-    return sections[-1][2]
+def check_timeline(dur, chart_frames, modules=(vertical, wide, feed)):
+    """All three cuts of film 01 must share one timeline, or one score cannot
+    serve all three. Also confirms the total the renderer emits is the length of
+    the file we are about to score. The chart run is as many frames as the run
+    captured, so it is passed in rather than read from a constant."""
+    lengths = []
+    for m in modules:
+        total = (m.HOOK_FRAMES + getattr(m, "HOOK_HOLD", 0) + chart_frames
+                 + m.HOLD_FRAMES + m.RESULT_FRAMES + m.COST_FRAMES + m.END_FRAMES)
+        lengths.append(total / m.FPS)
+    if max(lengths) - min(lengths) > 1e-9:
+        raise SystemExit(f"film 01 cuts disagree on length: {sorted(set(lengths))}")
+    if abs(lengths[0] - dur) > 0.5 / modules[0].FPS:
+        raise SystemExit(
+            f"film 01 is {lengths[0]:.3f}s by the renderer but {dur:.3f}s on disk"
+        )
 
 
-def groove(buf, t0, t1, sections, bpm=100.0,
-           arp=0.10, bass=0.16, kick_amp=0.18, hat_amp=0.045, hats=True):
-    """One arp note per beat, one bass note and kick per bar. Nothing sustains,
-    so there is no tail to overlap the next section."""
-    beat = 60.0 / bpm
-    t = t0
-    i = 0
-    while t < t1 - 1e-6:
-        chords = _section(sections, t)
-        chord = chords[(i // 4) % len(chords)]
-        notes = ARP[chord]
-        pluck(buf, t, notes[i % len(notes)], amp=arp)
-        if i % 4 == 0:
-            bass_note(buf, t, BASS[chord], amp=bass)
-            kick(buf, t, amp=kick_amp)
-        if hats and i % 2 == 1:
-            hat(buf, t, amp=hat_amp)
-        t += beat
-        i += 1
+def film01_cues(run, dur):
+    """Where each trade lands, in seconds of the finished film."""
+    m = vertical
+    n = len(run.frames)
+    check_timeline(dur, n)
+    chart_start = (m.HOOK_FRAMES + getattr(m, "HOOK_HOLD", 0)) / m.FPS
+    chart_dur = n / m.FPS
+    hold = m.HOLD_FRAMES / m.FPS
+    result_at = chart_start + chart_dur + hold
+    cost_at = result_at + m.RESULT_FRAMES / m.FPS
+    end_at = cost_at + m.COST_FRAMES / m.FPS
+
+    rows = stats.series(run.report, n)
+    trades = run.trades
+    events = []
+    prev = 0
+    for i, (_, _, done) in enumerate(rows):
+        if done > prev:
+            t = chart_start + chart_dur * i / max(n - 1, 1)
+            for k in range(prev, min(done, len(trades))):
+                events.append((t, trades[k]))
+            prev = done
+
+    # Captions are dated in chart time; map them the same way the chart does, so
+    # the hit lands under the caption rather than at a number typed here.
+    beat_times = []
+    for beat in beats.for_run(run):
+        inside = [i for i, (t, _, _) in enumerate(rows)
+                  if beat.at <= stats.dt(t) <= beat.end]
+        if inside:
+            i = inside[len(inside) // 2]
+            beat_times.append(chart_start + chart_dur * i / max(n - 1, 1))
+
+    return {
+        "chart_start": chart_start,
+        "chart_end": chart_start + chart_dur,
+        "result": result_at,
+        "cost": cost_at,
+        "end": end_at,
+        "events": events,
+        "beats": beat_times,
+    }
+
+
+def film02_cues(facts, dur):
+    m = summary
+    total = (m.TITLE + m.HOOK + m.LADDER + m.COST
+             + m.EXCEPTION + m.VERDICT + m.END) / m.FPS
+    if abs(total - dur) > 0.5 / m.FPS:
+        raise SystemExit(f"film 02 is {total:.3f}s by the renderer but {dur:.3f}s on disk")
+    t = lambda frames: frames / m.FPS
+    ladder_at = t(m.TITLE + m.HOOK)
+    rows = []
+    for k, entry in enumerate(facts.entries):
+        rows.append((ladder_at + k * m.ROW_STEP / m.FPS, entry))
+    return {
+        "hook": t(m.TITLE),
+        "ladder": ladder_at,
+        "cost": t(m.TITLE + m.HOOK + m.LADDER),
+        "exception": t(m.TITLE + m.HOOK + m.LADDER + m.COST),
+        "verdict": t(m.TITLE + m.HOOK + m.LADDER + m.COST + m.EXCEPTION),
+        "end": t(m.TITLE + m.HOOK + m.LADDER + m.COST + m.EXCEPTION + m.VERDICT),
+        "rows": rows,
+    }
 
 
 # ---------------------------------------------------------------- scores
 
-def score_01(dur):
-    """TrendRider 2024, 1,356 frames.
+def score_01(run, dur):
+    c = film01_cues(run, dur)
+    left = np.zeros(int(round(dur * SR)))
+    right = np.zeros_like(left)
+    mono = np.zeros_like(left)
 
-    hook 0.00-1.83 · chart 1.83-45.17 · hold 45.17-46.00
-    result 46.00-49.00 · cost 49.00-53.00 · end 53.00-56.50
-    caption beats at 16.4 (streak) and 37.8 (drawdown).
-    """
-    buf = np.zeros(int(round(dur * SR)))
-    sec = [
-        (0.00, 1.83, ["Am"]),
-        (1.83, 16.4, ["Am"]),
-        (16.4, 37.8, ["F", "Am"]),
-        (37.8, 45.17, ["Dm"]),
-        (46.0, 49.0, ["Am"]),
-        (49.0, 53.0, ["F"]),
-        (53.0, dur, ["Am"]),
-    ]
+    riser(mono, 0.0, c["chart_start"] - 0.06, amp=0.07)
+    air(mono, 0.0, dur, amp=0.010)
 
-    riser(buf, 0.0, 1.75, amp=0.09)
+    # One tick per closed trade. Buys lean left, sells right: that is amplitude,
+    # so the two sides never comb-filter.
+    for at, trade in c["events"]:
+        size = min(1.0, abs(trade.net) / 8.0)
+        amp = 0.085 + 0.060 * size
+        sig = blip(amp) if trade.net > 0 else thud(amp)
+        pan = 0.30 if trade.direction == "buy" else -0.30
+        _add(left, at, sig, 1.0 - pan)
+        _add(right, at, sig, 1.0 + pan)
 
-    groove(buf, 1.83, 16.4, sec, arp=0.10, bass=0.16, kick_amp=0.17)
-    groove(buf, 16.4, 37.8, sec, arp=0.10, bass=0.16, kick_amp=0.17)
-    # The drawdown drops the hats and the kick: the chart is falling, the bed
-    # should not be driving.
-    groove(buf, 37.8, 45.17, sec, arp=0.08, bass=0.18, kick_amp=0.0, hats=False)
-    groove(buf, 46.0, 49.0, sec, arp=0.11, bass=0.17, kick_amp=0.19, hats=False)
-    groove(buf, 49.0, 53.0, sec, arp=0.10, bass=0.15, kick_amp=0.15)
-    groove(buf, 53.0, dur, sec, arp=0.09, bass=0.14, kick_amp=0.0, hats=False)
+    # Editorial hits, on the caption beats and the cards.
+    for at in c["beats"]:
+        hit(mono, at, 0.18)
 
-    riser(buf, 43.4, 45.10, amp=0.08, f0=180, f1=860)
-    boom(buf, 16.4, amp=0.22)
-    boom(buf, 37.8, amp=0.26)
-    boom(buf, 46.0, amp=0.24)
-    return buf
+    # Tension into the hold, then a hard stop: the chart freezes and the bed
+    # stops with it for eight tenths of a second before the result lands.
+    riser(mono, c["chart_end"] - 1.8, c["chart_end"] - 0.04,
+          amp=0.05, f0=90, f1=210)
+    hit(mono, c["result"], 0.20)
+    bed(mono, c["result"], c["result"] + 3.0, amp=0.05, f=98.00,
+        attack=0.04, release=1.5)
+    for k in range(3):
+        tick(mono, c["cost"] + 0.35 + k * 0.42, 0.05, f=1900.0)
+    hit(mono, c["end"], 0.17)
 
-
-def score_02(dur):
-    """7 strategies, 1 coin flip, 1,266 frames.
-
-    title 0.00-2.46 · hook 2.46-8.75 · ladder 8.75-22.75
-    bill 22.75-30.75 · exception 30.75-39.75 · verdict 39.75-47.25
-    end 47.25-52.75. Ladder rows land every 28 frames from 8.75.
-    """
-    buf = np.zeros(int(round(dur * SR)))
-    sec = [
-        (0.00, 2.46, ["Am"]),
-        (2.46, 8.75, ["F"]),
-        (8.75, 22.75, ["Dm", "Am"]),
-        (22.75, 30.75, ["Am"]),
-        (30.75, 39.75, ["F"]),
-        (39.75, 47.25, ["Dm"]),
-        (47.25, dur, ["Am"]),
-    ]
-
-    riser(buf, 0.0, 2.35, amp=0.08)
-    riser(buf, 6.7, 8.65, amp=0.08, f0=160, f1=800)
-
-    groove(buf, 2.46, 8.75, sec, arp=0.09, bass=0.15, kick_amp=0.15)
-    groove(buf, 8.75, 22.75, sec, arp=0.10, bass=0.16, kick_amp=0.17)
-    groove(buf, 22.75, 30.75, sec, arp=0.09, bass=0.17, kick_amp=0.14)
-    groove(buf, 30.75, 39.75, sec, arp=0.11, bass=0.17, kick_amp=0.18)
-    groove(buf, 39.75, 47.25, sec, arp=0.09, bass=0.16, kick_amp=0.15)
-    groove(buf, 47.25, dur, sec, arp=0.08, bass=0.13, kick_amp=0.0, hats=False)
-
-    # One tick per ladder row, then a low hit as the last row lands.
-    for k in range(9):
-        at = 8.75 + k * (28 / 24)
-        tick(buf, at, amp=0.05 if k < 8 else 0.07)
-    kick(buf, 8.75 + 8 * (28 / 24), amp=0.20)
-
-    boom(buf, 8.75, amp=0.22)
-    boom(buf, 30.75, amp=0.22)
-    boom(buf, 39.75, amp=0.20)
-    return buf
+    left += mono
+    right += mono
+    return left, right
 
 
-SCORES = {"01": score_01, "02": score_02}
+def score_02(facts, dur):
+    c = film02_cues(facts, dur)
+    left = np.zeros(int(round(dur * SR)))
+    right = np.zeros_like(left)
+    mono = np.zeros_like(left)
+
+    riser(mono, 0.0, c["hook"] - 0.08, amp=0.06)
+    air(mono, 0.0, dur, amp=0.010, seed=20250101)
+    riser(mono, c["ladder"] - 2.0, c["ladder"] - 0.08, amp=0.06, f0=170, f1=780)
+
+    # One hit per ladder row as it lands. The single gross-positive run is the
+    # only bright note in the film, and it is the only one that gets one.
+    for at, entry in c["rows"]:
+        if entry.gross > 0:
+            _add(mono, at, blip(0.12, f=1046.50), 1.0)
+            _add(mono, at + 0.09, blip(0.08, f=1567.98), 1.0)
+        else:
+            _add(mono, at, thud(0.10, f0=260, f1=88), 1.0)
+
+    # The bill adds up in four heavy ticks, one a second.
+    for k in range(4):
+        tick(mono, c["cost"] + 0.55 + k * 1.0, 0.09, f=1400.0)
+
+    hit(mono, c["cost"], 0.20)
+    hit(mono, c["exception"], 0.14)
+    hit(mono, c["verdict"], 0.18)
+    bed(mono, c["verdict"], c["end"], amp=0.04, f=82.41,
+        attack=0.6, release=2.0)
+    hit(mono, c["end"], 0.16)
+
+    left += mono
+    right += mono
+    return left, right
 
 
 # ---------------------------------------------------------------- master
 
-def build(film, dur):
-    mono = SCORES[film](dur)
-    mono -= mono.mean()
-    peak = max(np.abs(mono).max(), 1e-9)
-    # Slight stereo: the pluck bus delayed by a few samples on one side would
-    # be a comb filter, so the sides are identical here on purpose.
-    return mono / peak * 0.7
+def _limit(data, thr=0.72):
+    """Only the peaks move: below the threshold the ticks stay linear, above it
+    they curve into the ceiling instead of clipping."""
+    mag = np.abs(data)
+    out = data.copy()
+    over = mag > thr
+    if over.any():
+        out[over] = np.sign(data[over]) * (
+            thr + (1.0 - thr) * np.tanh((mag[over] - thr) / (1.0 - thr))
+        )
+    return out
 
 
-def write_wav(path, mono):
+def write_wav(path, l, r):
     import wave
-    pcm = (np.clip(mono, -1.0, 1.0) * 32767.0).astype("<i2")
-    stereo = np.stack([pcm, pcm], axis=1)
+    pcm = np.stack([np.clip(l, -1.0, 1.0), np.clip(r, -1.0, 1.0)], axis=1)
+    pcm = (pcm * 32767.0).astype("<i2")
     with wave.open(path, "wb") as w:
         w.setnchannels(2)
         w.setsampwidth(2)
         w.setframerate(SR)
-        w.writeframes(stereo.tobytes())
+        w.writeframes(pcm.tobytes())
 
 
 def measure_lufs(path):
@@ -285,24 +368,9 @@ def measure_lufs(path):
     return float(hits[-1]) if hits else None
 
 
-def _limit(data, thr=0.72):
-    """Only the peaks move: below the threshold the plucks stay linear, above it
-    they are curved into the ceiling instead of clipped."""
-    mag = np.abs(data)
-    out = data.copy()
-    over = mag > thr
-    if over.any():
-        out[over] = np.sign(data[over]) * (
-            thr + (1.0 - thr) * np.tanh((mag[over] - thr) / (1.0 - thr))
-        )
-    return out
-
-
 def normalise(path, target=TARGET_LUFS):
-    """Gain toward the target, then a soft knee so the plucks do not set the
-    ceiling on their own. Loudnorm would pump a bed like this; a fixed gain plus
-    a tanh knee does not. Each pass starts from the untouched file, so the knee
-    is not applied twice."""
+    """One gain from an ebur128 measurement, then a peak-only limiter. Loudnorm
+    would pump a sparse bed; a constant gain does not."""
     import wave
     with wave.open(path, "rb") as w:
         n = w.getnframes()
@@ -317,13 +385,11 @@ def normalise(path, target=TARGET_LUFS):
             w.setframerate(SR)
             w.writeframes(pcm.tobytes())
 
-    data = base.copy()
     for _ in range(3):
         measured = measure_lufs(path)
         if measured is None or abs(measured - target) < 0.4:
             break
-        gain = 10 ** ((target - measured) / 20.0)
-        data = _limit(base * gain)
+        data = _limit(base * 10 ** ((target - measured) / 20.0))
         peak = np.abs(data).max()
         if peak > PEAK_CEILING:
             data = data * (PEAK_CEILING / peak)
@@ -333,14 +399,13 @@ def normalise(path, target=TARGET_LUFS):
 
 def mux(video, audio, out):
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-    cmd = [
+    subprocess.run([
         "ffmpeg", "-y", "-loglevel", "error",
         "-i", video, "-i", audio,
         "-map", "0:v:0", "-map", "1:a:0",
         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", str(SR),
         "-movflags", "+faststart", "-shortest", out,
-    ]
-    subprocess.run(cmd, check=True)
+    ], check=True)
     return out
 
 
@@ -355,7 +420,11 @@ def duration_of(video):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--film", required=True, choices=sorted(SCORES))
+    ap.add_argument("--film", required=True, choices=("01", "02"))
+    ap.add_argument("--run", default=str(DEFAULT_RUN),
+                    help="frozen run behind film 01")
+    ap.add_argument("--manifest", default=str(DEFAULT_MANIFEST),
+                    help="manifest behind film 02")
     ap.add_argument("--dur", type=float, default=None,
                     help="seconds; read from --video when omitted")
     ap.add_argument("--video", default=None)
@@ -367,9 +436,22 @@ def main():
     if dur is None:
         raise SystemExit("give --dur or --video")
 
-    mono = build(args.film, dur)
+    if args.film == "01":
+        run = Run.load(args.run)
+        cues = film01_cues(run, dur)
+        left, right = score_01(run, dur)
+        print(f"film 01: {len(run.trades)} trades, {len(cues['events'])} placed, "
+              f"{len(cues['beats'])} caption hits")
+    else:
+        facts = summary.load(args.manifest)
+        cues = film02_cues(facts, dur)
+        left, right = score_02(facts, dur)
+        bright = sum(1 for _, e in cues["rows"] if e.gross > 0)
+        print(f"film 02: {facts.runs} runs, {bright} bright, "
+              f"{len(cues['rows'])} rows")
+
     wav = args.wav or os.path.join(tempfile.gettempdir(), f"score_{args.film}.wav")
-    write_wav(wav, mono)
+    write_wav(wav, left, right)
     lufs = normalise(wav)
     print(f"score {args.film}: {dur:.2f}s  {lufs:.1f} LUFS  -> {wav}")
 
