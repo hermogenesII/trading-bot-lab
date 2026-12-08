@@ -1,0 +1,106 @@
+# What audio fits a trading film
+
+Notes behind `videokit/audio.py`. Written because the first two scores were
+chosen by taste and both were wrong in the same way: they were *music*, and the
+audience for these films is traders who came for evidence.
+
+Everything below is either a cited finding or a measurement on our own files.
+Nothing here is a claim that a mix sounds good — that still needs ears.
+
+## Three lanes of trading content, three audio conventions
+
+| Lane | Example | Audio | Why |
+|---|---|---|---|
+| Focus playlists | "Focus jazz for market analysis", "Deep work music — trading sessions" | Continuous lo-fi / jazz, no vocals, 50–65 BPM | Made for someone *trading*, not watching. The music is the product. |
+| Short-form hype | TikTok/Reels "made $10k today" | Phonk, drill, hard cuts on the beat | The music carries the trend signal; the content is secondary. |
+| Serious analysis | The Chart Guys, Steven Hart, Adam Khoo | Voice first, little or no music | Music competes with the explanation. Backtest walkthroughs are chart-first. |
+
+Our films sit in the third lane with no voice, which is the gap: there is nothing
+to explain, so the film needs *something*, and the first two lanes are wrong for
+it. A phonk bed over a −€240 autopsy reads as a guru selling a course. A lo-fi
+bed reads as background for someone else's work.
+
+## What traders actually do with sound
+
+- Pit traders read the market by ear. In *How Noise Matters to Finance*, traders
+  judge a market "heavy" or "light" from "the rhythms of the numbers as they run
+  in the pits" — the rhythm carries information, not mood. An audience trained on
+  that reads a data-derived rhythm as data, not as decoration.
+- Trading-focus playlists cluster at **50–65 BPM**. That is a tempo convention of
+  the audience: slow, even, no drops.
+- General video-mixing advice is blunt: if the viewer notices the bed, the mix is
+  wrong; a bed should be "a room tone replacement". That argues for the bed being
+  either absent or inaudible as music.
+
+## What the sonification research says
+
+Nick Evershed's summary of Nees & Walker (2007), Brown et al. (2003), Flowers
+(2005) and Smith & Walker (2005) gives seven guidelines. Four of them changed
+this score:
+
+1. **Add audio context to the axes.** Smith & Walker tested this on *stock price
+   data*: a click track on the x axis improved listeners' ability to estimate a
+   value. → we added a woodblock on every calendar-month boundary.
+2. **Keep it in a comfortable range across devices.** Their default is
+   130.81–523.25 Hz (C3–C5), because phone speakers cannot reproduce low pitches.
+   → the loss note is C3 and the win note is C5; nothing melodic sits below C3.
+3. **Use instrument-like sounds.** Pure sines test as "unpleasant"; marimba and
+   glockenspiel work well. → the ticks are struck bars with inharmonic partials,
+   not sine beeps.
+4. **Polarity must match intuition.** For "number of dollars", pitch *increases*
+   with the value. → a win is high, a loss is low.
+5. **1 or 4 data points per second** is best for point estimation. Our chart runs
+   at about 2.6 trades/s, between the two, and the month marks give the slower
+   layer.
+6. **Panning separates series.** → buys lean left, sells lean right.
+7. **Offer modes for different tasks.** Not applicable to a fixed film.
+
+## The mapping, as implemented
+
+| Event | Sound | Source |
+|---|---|---|
+| Trade closes, net > 0 | C5 marimba, amplitude by size | `run.trades` |
+| Trade closes, net ≤ 0 | C3 marimba, amplitude by size | `run.trades` |
+| Buy vs sell | pan left / right | `trade.direction` |
+| Calendar month turns | woodblock at −12 dB | chart clock |
+| Caption beat | low hit with a 150 Hz body | `beats.for_run()` |
+| Ladder row (film 02) | C3, or C5 + fifth for the gross-positive run | manifest `gross` |
+| Card landing | low hit | renderer frame counts |
+
+Both films use the same two notes, so the second film inherits the language of
+the first: a C5 in either film means the same thing.
+
+## What was rejected
+
+- **A melodic bed of any kind.** It cannot be data, and per the mixing advice it
+  is either unnoticed or wrong.
+- **Sustained pads.** Detuned sines beat against each other; that is the "echo"
+  the first version was accused of, and it is a real artefact, not a taste.
+- **A 100 BPM plucked arpeggio.** Dry, but generic: any run could carry it.
+- **Phonk / drill / lo-fi.** Wrong lane, and it undercuts the credibility of a
+  film whose whole point is that the numbers are checkable.
+
+## What is still unverified
+
+Nobody has listened to the result critically. The measurements below say the
+material is in the right band and the events land on the right frames; they do
+not say it sounds good.
+
+| File | Integrated | Peak | A-weighted energy 300–1000 Hz |
+|---|---:|---:|---:|
+| film 01 | −19.5 LUFS | −1.0 dBFS | 81% |
+| film 02 | −18.2 LUFS | −1.0 dBFS | 81% |
+
+## Sources
+
+- Evershed, N. (2024). *Design guidelines for data sonification* — summarising
+  Nees & Walker (2007), Brown et al. (2003), Flowers (2005), Smith & Walker
+  (2005).
+- *How Noise Matters to Finance* (Manifold) — pit traders and the rhythm of
+  numbers.
+- Duomo Initiative, *What is the right kind of music for trading?* — the studies
+  conflict; the practical answer is low stimulation.
+- Riot Anthem Studios, *Why your background music fights your dialogue* — the
+  "if they notice it, it is too loud" rule.
+- Trading-focus playlists (TradingView "Zero In", TradingTunez, "Deep Idle
+  Room") — the 50–65 BPM convention.

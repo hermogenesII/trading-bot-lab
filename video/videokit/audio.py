@@ -11,19 +11,26 @@
 Two films, two scores, and neither is a song. The cue points are the card
 boundaries, and the events are the trades themselves:
 
-- film 01 gets one tick per closed trade, at the frame that trade closes on.
-  A win is a short bright blip, a loss a dull falling thud, and the level
-  follows the size of the loss. What you hear is the run's own trade sequence:
-  the losing stretches thin out to thuds and the chart's last six trades are
-  all thuds.
-- film 02 gets one hit per ladder row as the row lands, keyed to whether that
+- film 01 gets one struck note per closed trade, at the frame that trade closes
+  on. A win is C5, a loss is C3, and the level follows the size of the loss.
+  What you hear is the run's own trade sequence: the losing stretches thin out
+  to low notes and the chart's last six trades are all low.
+- film 02 gets one note per ladder row as the row lands, keyed to whether that
   run lost before costs. The one gross-positive run is the only bright note in
   the film.
 
+Both films use the same two notes, so a C5 means the same thing in each.
+
 That is the whole arrangement. No chords, no arpeggio, nothing sustained, so
 there is no tail to smear into the next section and nothing to sound echoey.
-Both channels carry the same low bed; only the ticks are panned, and panning is
+Both channels carry the same low bed; only the trades are panned, and panning is
 amplitude, not delay, so it cannot comb-filter.
+
+The mapping is not arbitrary: the notes sit in C3-C5 because a phone speaker
+cannot reproduce much below C3, the ticks are struck bars rather than sines
+because sines test as unpleasant, and a woodblock marks each calendar month
+because axis context is what makes a sonified chart readable. The sources are in
+`docs/audio-notes.md`.
 
 Timelines are read from the renderer modules and checked against the film's
 duration. If a card length changes, the score fails loudly instead of drifting.
@@ -49,6 +56,11 @@ from videokit.run import Run  # noqa: E402
 SR = 48000
 TARGET_LUFS = -18.0
 PEAK_CEILING = 0.89          # about -1 dBFS
+
+# Two notes, one mapping: a loss is C3, a win is C5. Pitch rises with the
+# outcome, which is the polarity listeners expect for a money axis.
+LOSS_NOTE = 130.81           # C3, the low end of the recommended chart range
+WIN_NOTE = 523.25            # C5, the high end
 
 REPO = Path(_HERE).parents[1]
 DEFAULT_RUN = REPO / "lab/bots/TrendRiderBot/repro/2024-eurusd-h1"
@@ -78,28 +90,31 @@ def _attack(n, seconds=0.004):
 
 # ---------------------------------------------------------------- voices
 
-def blip(amp, f=880.00, dur=0.11):
-    """A win: short, bright, gone in a tenth of a second."""
+def marimba(amp, f, dur=0.50):
+    """A struck bar. Pure sines test as unpleasant in the sonification
+    literature, and a sine is also the thing that hums; a struck bar has a fast
+    attack and inharmonic partials (1, 3.93, 9.24 are the bar modes), so it
+    reads as an instrument and decays to nothing."""
     n = int(dur * SR)
     tt = _t(n)
-    env = np.exp(-tt / 0.020)
+    sig = (np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.16)
+           + 0.38 * np.sin(2 * np.pi * f * 3.93 * tt) * np.exp(-tt / 0.045)
+           + 0.11 * np.sin(2 * np.pi * f * 9.24 * tt) * np.exp(-tt / 0.018))
     ramp = _attack(n, 0.002)
-    env[:len(ramp)] *= ramp
-    sig = np.sin(2 * np.pi * f * tt) + 0.32 * np.sin(2 * np.pi * 2 * f * tt)
-    return amp * sig * env
+    sig[:len(ramp)] *= ramp
+    return amp * sig
 
 
-def thud(amp, f0=300.0, f1=96.0, dur=0.17):
-    """A loss: no click, just a short fall. The streak reads as a run of these."""
+def wood(amp, dur=0.09):
+    """A woodblock, for month boundaries. Dry, short, and far quieter than a
+    trade: it is axis context, not an event."""
     n = int(dur * SR)
     tt = _t(n)
-    f = f1 + (f0 - f1) * np.exp(-tt / 0.028)
-    phase = 2 * np.pi * np.cumsum(f) / SR
-    env = np.exp(-tt / 0.055)
-    ramp = _attack(n, 0.003)
-    env[:len(ramp)] *= ramp
-    sig = np.sin(phase) + 0.20 * np.sin(2 * phase)
-    return amp * sig * env
+    sig = (np.sin(2 * np.pi * 784.0 * tt) * np.exp(-tt / 0.011)
+           + 0.45 * np.sin(2 * np.pi * 1176.0 * tt) * np.exp(-tt / 0.006))
+    ramp = _attack(n, 0.001)
+    sig[:len(ramp)] *= ramp
+    return amp * sig
 
 
 def bed(buf, t0, t1, f=82.41, amp=0.035, attack=1.2, release=1.6):
@@ -223,6 +238,18 @@ def film01_cues(run, dur):
             i = inside[len(inside) // 2]
             beat_times.append(chart_start + chart_dur * i / max(n - 1, 1))
 
+    # Axis context: one woodblock where the calendar month turns. Smith and
+    # Walker (2005) tested exactly this on stock-price sonification and found a
+    # click track on the x axis improved point estimation.
+    months = []
+    prev = None
+    for i, (t, _, _) in enumerate(rows):
+        d = stats.dt(t)
+        key = (d.year, d.month)
+        if prev is not None and key != prev:
+            months.append(chart_start + chart_dur * i / max(n - 1, 1))
+        prev = key
+
     return {
         "chart_start": chart_start,
         "chart_end": chart_start + chart_dur,
@@ -231,6 +258,7 @@ def film01_cues(run, dur):
         "end": end_at,
         "events": events,
         "beats": beat_times,
+        "months": months,
     }
 
 
@@ -267,15 +295,20 @@ def score_01(run, dur):
     riser(mono, 0.0, c["chart_start"] - 0.06, amp=0.07)
     air(mono, 0.0, dur, amp=0.010)
 
-    # One tick per closed trade. Buys lean left, sells right: that is amplitude,
+    # One note per closed trade. Buys lean left, sells right: that is amplitude,
     # so the two sides never comb-filter.
     for at, trade in c["events"]:
         size = min(1.0, abs(trade.net) / 8.0)
-        amp = 0.085 + 0.060 * size
-        sig = blip(amp) if trade.net > 0 else thud(amp)
+        amp = 0.11 + 0.06 * size
+        note = WIN_NOTE if trade.net > 0 else LOSS_NOTE
+        sig = marimba(amp, note, dur=0.50 if trade.net > 0 else 0.62)
         pan = 0.30 if trade.direction == "buy" else -0.30
         _add(left, at, sig, 1.0 - pan)
         _add(right, at, sig, 1.0 + pan)
+
+    # Axis context: a woodblock on each month boundary, well under the trades.
+    for at in c["months"]:
+        _add(mono, at, wood(0.030), 1.0)
 
     # Editorial hits, on the caption beats and the cards.
     for at in c["beats"]:
@@ -307,14 +340,14 @@ def score_02(facts, dur):
     air(mono, 0.0, dur, amp=0.010, seed=20250101)
     riser(mono, c["ladder"] - 2.0, c["ladder"] - 0.08, amp=0.06, f0=170, f1=780)
 
-    # One hit per ladder row as it lands. The single gross-positive run is the
+    # One note per ladder row as it lands. The single gross-positive run is the
     # only bright note in the film, and it is the only one that gets one.
     for at, entry in c["rows"]:
         if entry.gross > 0:
-            _add(mono, at, blip(0.12, f=1046.50), 1.0)
-            _add(mono, at + 0.09, blip(0.08, f=1567.98), 1.0)
+            _add(mono, at, marimba(0.13, WIN_NOTE), 1.0)
+            _add(mono, at + 0.10, marimba(0.09, WIN_NOTE * 1.25), 1.0)
         else:
-            _add(mono, at, thud(0.10, f0=260, f1=88), 1.0)
+            _add(mono, at, marimba(0.12, LOSS_NOTE, dur=0.62), 1.0)
 
     # The bill adds up in four heavy ticks, one a second.
     for k in range(4):

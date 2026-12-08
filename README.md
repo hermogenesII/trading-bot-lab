@@ -90,6 +90,7 @@ can be rebuilt without a cTrader install. `videokit/run.py` unpacks it once into
 - `lab/research/index.md` — every bot result, failures included.
 - `lab/sessions/` — the prompts that define each kind of session.
 - `video/docs/video-template.md` — how a frozen run becomes a video.
+- `video/docs/audio-notes.md` — what audio fits a trading film, and why.
 - `video/docs/publish-kit-2024.md` — the exact copy used for the first video.
 - `video/docs/publish-kit-02-all-runs.md` — the copy for the nine-run film.
 
