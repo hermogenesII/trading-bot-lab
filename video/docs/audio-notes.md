@@ -138,6 +138,49 @@ becomes atmosphere, and the numbers stop being the thing you hear. That is the
 trade the `data` direction refuses to make, and it is the real choice on the
 page.
 
+## Reference videos
+
+The audition compares our own ideas with each other. That answers "which of
+these", not "is any of these right". So here is what the lane actually sounds
+like. `out/reference-audio.html` is the clickable version.
+
+**Closest format (faceless, numbers-driven):**
+
+| Video | Channel | Views |
+|---|---|---:|
+| [I Backtested 10 Viral YouTube Trading Strategies](https://youtu.be/pAqir3dQfQs) | BACKTEST THE HYPE | 168K |
+| [I Backtested the 100 Most-Viewed Trading Strategies](https://youtu.be/BtQ_Ns_6XNk) | Algovibes | 36K |
+| [I Backtested 1,000 Trading Strategies](https://youtu.be/Q_1ZIqu-cB0) | Multi Strat Mark | 68K |
+| [I Backtested 10,000 Strategies](https://youtu.be/XLMG6-SATRk) | Lil Fish | 32K |
+| [20 Years of Backtesting the RSI Strategy](https://youtu.be/jTbj-InTvRw) | Chantelle - Lach Quant | 972 |
+
+**Analysis with a voice** (the lane we sit in, minus the voice):
+[Quantified Strategies](https://youtu.be/rlSkRMmycWo) (115K) ·
+[Humbled Trader](https://youtu.be/iCVFHaTAps8) (74K) ·
+[IRONCLAD TRADING](https://youtu.be/s9HV_jyeUDk) (124K).
+
+**Documentary benchmark:** [What do Wall Street quants actually do?](https://youtu.be/DuBrreMiZlA)
+(Good Work, 2.7M).
+
+**The lane we are not in:** [The Soup Room](https://youtu.be/Lfa2pAZ4kUE) (218K),
+[TRADING RUSH](https://youtu.be/PsY0EqAq1IQ).
+
+### What their descriptions said
+
+- **None of the five closest faceless backtest videos credits any music.** No
+  Epidemic Sound, no Uppbeat, no "Music:" line. In this lane the soundtrack is
+  absent, uncredited library, or buried far under narration.
+- **One has a licensed track**: YouTube attributes one song to the Quantified
+  Strategies video, and that channel is narration-led, not faceless.
+- **Every serious channel leads with a human voice.** Ours is the only
+  silent-narrator format in the set. That is the actual gap: there is no voice
+  for a bed to sit behind, and nothing for it to support.
+
+This is why the audition has two families rather than one. If the film had a
+narrator, the answer would be "a quiet bed, well under the voice" — the
+convention is unambiguous. Without one, every option is a compromise, and the
+only real question is whether the picture can carry itself.
+
 ## What is still unverified
 
 Nobody has listened to the result critically. The measurements below say the
