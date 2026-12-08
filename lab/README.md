@@ -51,6 +51,7 @@ lab/
     protocol.md              # fair-test rules
     campaign.md              # campaign protocol + ChatGPT/Codex instruction
     index.md                 # one row per frozen run
+    strategies.md            # queue + status of every strategy idea
     review.md                # what eight rejected runs taught the lab
     carry.md                 # what the swap schedule actually pays (generated)
     hold-map.md              # every frozen run on the holding-time axis (generated)
@@ -64,6 +65,7 @@ lab/
     experiment.md            # one bot, one config
     campaign.md              # one pre-registered parameter grid
     basket.md                # one pre-registered pair universe
+    queue.md                 # take the next strategy from the ledger
     review.md                # independent reviewer
   bots/<BotName>/
     README.md                # hypothesis, rules, settings, verdict

@@ -12,6 +12,7 @@ so the cTrader report folders do not collide.
 | `experiment.md` | One bot | Hypothesis → code → run → frozen result → verdict. |
 | `campaign.md` | One parameter grid | Pre-registered configs → screen → OOS → scorecard. |
 | `basket.md` | One pair universe | One canonical bot across many pairs → aggregate verdict. |
+| `queue.md` | Next from the ledger | Take the next queued strategy, run it, update `research/strategies.md`. |
 | `review.md` | Independent reviewer | Recompute a frozen run and try to break the claim. |
 
 Another thread type lives next door: the **video session**, in

@@ -2,7 +2,7 @@
 
 This is a menu, not a queue. The lab is not committed to any one family, and no family
 gets a pass because it is popular. Pick one per session, pre-register it, and try to
-falsify it.
+falsify it. The live queue and the status of each idea are in [`strategies.md`](strategies.md).
 
 ## How to choose
 

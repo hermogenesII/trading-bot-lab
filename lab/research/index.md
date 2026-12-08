@@ -1,6 +1,7 @@
 # Results index
 
-One row per frozen run. Failures stay in the table.
+One row per frozen run. Failures stay in the table. The forward queue and the
+status of every strategy idea is [`strategies.md`](strategies.md).
 
 `review.md` is the cross-run analysis. The first six rows are single-pair screens: five
 had negative gross, and the one positive gross (`TrendPullbackH4`, +€5.41/trade) was
