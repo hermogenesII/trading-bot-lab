@@ -149,7 +149,7 @@ edge.
 - [ ] Poster frame `out/stills/summary/2_hook.png` (the coin-flip comparison)
 - [ ] Pinned comment posted immediately, repo link resolves
 - [ ] Description carries the demo-only line and the data-revision caveat
-- [ ] No audio track; add a music bed in the platform editor if wanted
+- [ ] Audio is the generated score — no narration, no added track
 - [ ] Spot-check one frame: €12,881 · 81% · 8 of 9 · €5.74 · −€393
 - [ ] Do not describe €21,298 as a return — it is spend across nine runs
 - [ ] URL added to `video/published.md` and the README Watch table
@@ -170,11 +170,13 @@ edge.
 
 | Use | File |
 |---|---|
-| 9:16 master (the only cut) | `out/summary_all_runs_9x16.mp4` |
+| 9:16 master, scored (upload this) | `out/summary_all_runs_9x16_sound.mp4` |
+| 9:16 master, silent (source) | `out/summary_all_runs_9x16.mp4` |
 | Stills for review | `out/stills/summary/1_title.png` … `7_end.png` |
 | Manifest (which runs, in what order) | `video/summaries/all-runs.json` |
 | Renderer | `video/videokit/summary.py` |
+| Score | `video/videokit/audio.py --film 02` |
 | Frozen runs | the nine folders named in the manifest |
 
-1080×1920, 24 fps, 52.75 s, no audio. The end card carries
+1080×1920, 24 fps, 52.75 s, AAC stereo. The end card carries
 `github.com/hermogenesII/trading-bot-lab` and "not financial advice".

@@ -232,6 +232,44 @@ apply; a 16:9 cut needs its own composition, not a crop.
 
 ---
 
+## Audio
+
+Both films carry a generated score (`videokit/audio.py`), not a licensed track.
+The cues are the card boundaries and the caption beats, so a re-timed film gets a
+re-timed score:
+
+```bash
+python3 videokit/audio.py --film 01 --video ../out/trendrider_2024_9x16_cut.mp4 \
+    --out ../out/trendrider_2024_9x16_cut_sound.mp4
+python3 videokit/audio.py --film 02 --video ../out/summary_all_runs_9x16.mp4 \
+    --out ../out/summary_all_runs_9x16_sound.mp4
+```
+
+| Film | Length | Cue points (s) |
+|---|---:|---|
+| 01 | 56.50 | chart cut 1.83 · streak 16.4 · drawdown 37.8 · result 46.0 · end 53.0 |
+| 02 | 52.75 | hook 2.46 · ladder 8.75 · bill 22.75 · exception 30.75 · verdict 39.75 · end 47.25 |
+
+What the score is: an A-minor drone, a pad that changes chord with the section, a
+72 BPM pulse under the chart, one tick per ladder row, and a handful of hits.
+Everything is sine-based, so there are no samples to license.
+
+Two mix decisions worth keeping:
+
+- **The pad is voiced at 170–440 Hz, not at the root.** A phone speaker rolls off
+  below ~300 Hz; a pad at A2 would be felt, not heard. The drone carries the sub
+  and the pad carries the harmony, which is why A-weighted energy sits around 65%
+  in 300–1000 Hz.
+- **Static gain toward −16 LUFS, not loudnorm.** Loudnorm pumps a sparse bed. The
+  script measures with `ebur128`, applies one constant gain, caps the peak near
+  −1 dBFS, then measures again. With this crest the result lands at −18.5 LUFS —
+  a bed level that leaves room for a voice and for the platform normaliser.
+
+The WAV is written to `out/` (ignored), never committed. Re-running the script
+reproduces it. The mux copies the video stream, so the picture is unchanged.
+
+---
+
 ## Verification of the refactor
 
 The template was accepted only after a pixel comparison against the old

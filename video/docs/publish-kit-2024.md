@@ -147,7 +147,7 @@ edge.
 - [ ] Pinned comment posted immediately, repo link resolves
 - [ ] Description includes the data-revision caveat
 - [ ] Demo-only disclosure visible in the first two lines of the description
-- [ ] No audio track on the vertical; optional voiceover only on 16:9
+- [ ] Audio is the generated score — no narration, no added track
 - [ ] Spot-check one frame: net −€240.38, 114 trades, 29.8%, PF 0.67
 - [ ] Captions land at 0:16, 0:38 and 0:41 and never cover the result cards
 - [ ] URL added to `video/published.md` and the README Watch table
@@ -167,20 +167,22 @@ edge.
 
 | Use | File |
 |---|---|
-| 9:16 primary (hook F) | `trendrider_2024_9x16_cut.mp4` |
-| 9:16 alternate (hook C) | `trendrider_2024_9x16_streak.mp4` |
-| 9:16 result-first (hook A) | `trendrider_2024_9x16.mp4` |
-| 4:5 feed (hook F) | `trendrider_2024_4x5_cut.mp4` |
-| 4:5 feed alternate (hook C) | `trendrider_2024_4x5_streak.mp4` |
-| 4:5 feed result-first (hook A) | `trendrider_2024_4x5.mp4` |
-| 16:9 primary (hook F) | `trendrider_2024_16x9_cut.mp4` |
-| 16:9 result-first (hook A) | `trendrider_2024_16x9.mp4` |
+| 9:16 primary (hook F, scored) | `trendrider_2024_9x16_cut_sound.mp4` |
+| 4:5 feed (hook F, scored) | `trendrider_2024_4x5_cut_sound.mp4` |
+| 16:9 primary (hook F, scored) | `trendrider_2024_16x9_cut_sound.mp4` |
+| 9:16 alternate (hook C, silent) | `trendrider_2024_9x16_streak.mp4` |
+| 9:16 result-first (hook A, silent) | `trendrider_2024_9x16.mp4` |
+| 4:5 feed alternate (hook C, silent) | `trendrider_2024_4x5_streak.mp4` |
+| 4:5 feed result-first (hook A, silent) | `trendrider_2024_4x5.mp4` |
+| 16:9 result-first (hook A, silent) | `trendrider_2024_16x9.mp4` |
 | Preview page | `out/final.html` |
 | Frozen run | `lab/bots/TrendRiderBot/repro/2024-eurusd-h1/` |
 
-All are 1080×1920, 1080×1350 or 1920×1080, 24 fps, 56.5 s, no audio. Every cut
-ends on the same card: `github.com/hermogenesII/trading-bot-lab`, the run's
-result, and "not financial advice".
+All are 1080×1920, 1080×1350 or 1920×1080, 24 fps, 56.5 s. The `_sound` files add
+the generated score (`videokit/audio.py --film 01`); the others are silent
+masters. Every cut ends on the same card:
+`github.com/hermogenesII/trading-bot-lab`, the run's result, and "not financial
+advice".
 
 Three captions play over the chart run, so the story lands before the result
 cards. Measured from the rendered cut, not estimated:
