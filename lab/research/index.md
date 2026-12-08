@@ -2,16 +2,14 @@
 
 One row per frozen run. Failures stay in the table.
 
-See `review.md` for the cross-run analysis after the first six screens: the common
-failure is edge size versus cost, not one bad parameter. The seventh row is the
-`TrendBasketD1` breadth experiment: 689 trades, ten pairs, ten years, aggregate gross
-negative. `review.md` §9 then calibrates that result against a random-entry control:
-the breakout has no measurable edge, and the cost bill is ~3× the largest effect this
-sample can resolve. `review.md` §10 then prices that cost bill directly: it is 96%
-swap, and the swap schedule never pays enough to be worth trading for (`carry.md`).
-The eighth row, `MeanRevBasketD1`, tests the one design the cost model allows — a
-3-day hold at the same stop distance — and cuts the bill to €1.90/trade. The gross
-edge is still absent (`review.md` §11).
+`review.md` is the cross-run analysis. The first six rows are single-pair screens: five
+had negative gross, and the one positive gross (`TrendPullbackH4`, +€5.41/trade) was
+smaller than its swap bill (−€9.41/trade). The next two rows are ten-pair D1 baskets over
+2015–2024. `TrendBasketD1` was rejected at gross −€3.57/trade; `review.md` §9 calibrates
+it against a random-entry control and finds no measurable edge, and §10 prices the cost
+bill (96% swap). `MeanRevBasketD1` then tested the one holding period the cost model
+allows — a 3-day cap at the same stop distance — and cut the bill to €1.90/trade; the
+gross edge still did not appear (`review.md` §11).
 
 | Bot | Pair | TF | Period | Trades | Net | Gross | PF | Max DD | Fees | Verdict | Repro |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---|---|
@@ -26,8 +24,8 @@ edge is still absent (`review.md` §11).
 
 Basket row note: net, gross and fees are the **sum of ten independent €10,000 silos**
 (€100,000 total), not one account. Max DD is the equal-weight €10,000 portfolio
-(realized −6.09%, intratrade bound −6.29%). The per-pair and yearly tables are in
-`TrendBasketD1/repro/2015-2024-basket/basket.md`.
+(realized: −6.09% for `TrendBasketD1`, −2.50% for `MeanRevBasketD1`); the per-pair,
+yearly, drawdown and intratrade-bound tables are in each basket's `basket.md`.
 
 ## Controls
 
@@ -64,7 +62,9 @@ in the results table above.
 
 - **Gross** is before commission and swap. If gross is negative, costs are not the cause.
 - **PF** is net profit factor. Below 1.0 is a losing system.
-- **Verdict** is one of: `promising`, `rejected`, `needs more data`.
+- **Verdict** is one of: `promising`, `rejected`, `needs more data` for a single run. A
+  basket adds `candidate`, `forward-pass` / `forward-fail`, and `control` — a baseline
+  that is never promoted.
 - A row is only valid if the `Repro` folder exists and contains `SHA256SUMS`.
 
 ## Adding a row

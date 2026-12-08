@@ -51,7 +51,7 @@ lab/
     protocol.md              # fair-test rules
     campaign.md              # campaign protocol + ChatGPT/Codex instruction
     index.md                 # one row per frozen run
-    review.md                # what six rejected screens taught the lab
+    review.md                # what eight rejected runs taught the lab
     carry.md                 # what the swap schedule actually pays (generated)
     hold-map.md              # every frozen run on the holding-time axis (generated)
     runs.jsonl               # append-only registry
@@ -130,9 +130,15 @@ aggregate report answers whether the edge survives the basket.
 2015–2024, with 2025 held out. It ran and was **rejected** — aggregate gross negative,
 net −€5,836.21 over 689 trades, 1/10 positive years. See `TrendBasketD1/README.md`.
 
-`RandomEntryD1` is its negative control: same pairs, costs and management, random
-seeded entry, run with `--control`. It answers the question a rejection raises — is
-−€3.57 per trade the rule losing, or just what D1 costs? See `RandomEntryD1/README.md`.
+`MeanRevBasketD1` is the second: Bollinger mean reversion with the same stop distance
+and a 3-day cap, the cheapest holding period the cost model allows. It was **rejected**
+too — gross −€0.41/trade, 1,044 trades, at a €1.90/trade bill (€1.90 predicted before
+the run). See `MeanRevBasketD1/README.md` and `review.md` §11.
+
+`RandomEntryD1` is the negative control for `TrendBasketD1`: same pairs, costs and
+management, random seeded entry, run with `--control`. It answers the question a
+rejection raises — is −€3.57 per trade the rule losing, or just what D1 costs? See
+`RandomEntryD1/README.md`.
 
 ## The one rule that matters
 

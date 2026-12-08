@@ -47,6 +47,17 @@ runs, so an identical configuration can produce a different number by ~€17. We
 quote one run, publish its source hash, and label the caveat rather than pick
 the best-looking one.
 
+## Beyond the first result
+
+The lab has now frozen eight runs — six single-pair screens and two ten-pair D1
+baskets — plus a random-entry control. All eight ended net-negative. One
+(`TrendPullbackH4`) had positive gross, but it was smaller than its swap bill.
+The baskets tested whether breadth and a cheaper holding period could find an
+edge; neither did, and the control showed the trend entry was statistically
+indistinguishable from a coin flip. Every row, including the failures, is in
+[`lab/research/index.md`](lab/research/index.md); `lab/research/review.md` is
+the cross-run analysis.
+
 ## Reproduce the backtest
 
 1. Copy `lab/bots/TrendRiderBot/src/TrendRiderBot.cs` into a cTrader cBot.

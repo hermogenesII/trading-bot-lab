@@ -1,7 +1,9 @@
-# Lab review — six screens, one pattern
+# Lab review — eight runs, one pattern
 
-Date: 2026-12-06
-Scope: the six frozen screens in `research/index.md`. This is a review, not a new result.
+Date: 2026-12-06; last updated 2026-12-08
+Scope: the eight frozen runs and one control in `research/index.md`. §1–§7 were written
+after the first six screens; §8–§11 were appended as the first basket, its control, the
+cost study and the mean-reversion basket landed. This is a review, not a new result.
 
 ## 1. The results, per trade
 
@@ -214,8 +216,9 @@ Difference in gross per trade: −€2.12, Welch t = −0.91. Not distinguishabl
    years is inside null variation — which is exactly why the GBPJPY result in §8 is
    recorded as an observation and not a candidate.
 
-**The number the next experiment has to beat.** €5.03 per trade, of which **96% is
-swap**, ≈14 pips at the average 3,840-unit position, 8.4% of the €60 risk unit. The lab
+**The number the next experiment has to beat.** €4.90–5.03 per trade (treatment and
+control), of which **96% is swap**, ≈13 pips at the average 3,840-unit position,
+8.2–8.4% of the €60 risk unit. The lab
 can resolve a gross effect of roughly ±€1.5–1.8 per trade at this sample size, so the
 cost bill is about **three times** the largest edge the current design could detect.
 
@@ -295,7 +298,7 @@ edge but pay a bill that scales with time. Cutting holding time therefore cannot
 presented as an untested fix.
 
 The one row that leaves something open is `TrendPullbackH4`: the only positive gross in
-eight runs (+€406 at 20-hour holds), undone by a swap bill of €706. It is one pair, one
+the lab (+€406 at 20-hour holds), undone by a swap bill of €706. It is one pair, one
 year and 75 trades — an anecdote by this lab's own rule — so it is a lead, not a result.
 Any test of it has to be pre-registered as a *cost* hypothesis (same signal, shorter
 hold, stated gate), run on a held-out period, and reported even if the gate fails.
@@ -318,7 +321,7 @@ trend basket, not less. `MeanRevBasketD1` changed only the days: D1 entries, the
 
 **The prediction, made before the run:** €1.7–1.8 of swap + €0.22 commission = €1.9–2.0
 per trade. **Realised: €1.90.** The cost lever is real, it is repeatable, and it is now
-measured at three points on the same account: €6.56 (1-day H4), €5.03 (8.7-day D1),
+measured at three points on the same account: €6.56 (1-day H4), €4.90 (8.6-day D1),
 €1.90 (3-day D1).
 
 | | `TrendBasketD1` | `MeanRevBasketD1` |
@@ -326,12 +329,12 @@ measured at three points on the same account: €6.56 (1-day H4), €5.03 (8.7-d
 | Trades | 689 | 1,044 |
 | Hold (median) | 8.64 d | 4.05 d |
 | Gross/trade | −€3.58 | **−€0.41** [−2.28, +1.46] |
-| Cost/trade | €5.03 | **€1.90** |
+| Cost/trade | €4.90 | **€1.90** |
 | Net | −€5,836 | −€2,413 |
 | PF | 0.614 | 0.825 |
 | Positive years | 1/10 | 2/10 |
 
-The bill fell by 62% and the gross edge did not move: still negative, still indistinguishable
+The bill fell by 61% and the gross edge did not move: still negative, still indistinguishable
 from zero, still 2/10 positive years. The payoff explains it. The rule won 46% with a 0.96
 payoff — a coin flip — because the 3-day cap exits exactly the trades that need longer to
 revert. A mean-reversion rule whose winners are cut at three days is not the rule that was

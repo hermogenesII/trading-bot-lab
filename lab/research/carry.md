@@ -2,7 +2,7 @@
 
 Trades: **1587** (treatment 689, control 898) · pairs: 10 · years: 2015–2024
 
-Swap is charged per position, not per strategy, so both runs are pooled: they trade the same pairs with the same costs and the same management.
+Swap is charged per position, not per strategy, so the trend basket and its random-entry control are pooled: they trade the same pairs with the same costs and the same management. The mean-reversion basket is not pooled here — it has a different exit — and its own bill is priced in `review.md` §11.
 
 **What this is.** The schedule the lab's own backtests were charged, measured from the swap actually booked on 1,587 closed trades. Every annualised figure below is that observed charge spread over the days the trade was held, so it assumes the rate did not change mid-position — §5 tests exactly that assumption and finds the schedule close to fixed.
 

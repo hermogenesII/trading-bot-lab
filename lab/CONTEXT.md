@@ -56,7 +56,7 @@ in a pre-registered universe. The runner freezes each pair in its own folder, th
 writes one aggregate report: union-of-trades net/gross/PF, positive years, single-pair
 dependence, trade concentration, and equal-weight portfolio drawdown. The ten runs are
 independent €10,000 silos, not a margined multi-symbol account; the report says so.
-See `TrendBasketD1/README.md` for the first basket.
+See `TrendBasketD1/README.md` and `MeanRevBasketD1/README.md` for the two baskets.
 
 `dotnet` is installed at `/usr/local/share/dotnet/dotnet` (10.0.404) and builds both
 `net6.0` cBots and plugins. Compile new plugin code against cTrader's own
@@ -310,7 +310,7 @@ reproducible.
   "trade less often" only helps if the hold shortens too; and no pair-side is paid enough
   to fund the hedge leg. Commission is rounding error by comparison (€0.22/trade).
 - **Cost per trade ≈ risk × 5.2%/yr × days / stop-distance%.** Measured at three points on
-  the same €10,000 silo: €6.56 (1-day H4, 1.5×ATR stop), €5.03 (8.7-day D1, 2×ATR stop),
+  the same €10,000 silo: €6.56 (1-day H4, 1.5×ATR stop), €4.90 (8.6-day D1, 2×ATR stop),
   €1.90 (3-day D1, same 2×ATR stop). Cutting the hold only cuts the bill if the stop
   distance is held: shortening the *timeframe* tightens the stop, multiplies the position
   and gives the saving back. The arithmetic predicted €1.9–2.0 for the last of those and

@@ -30,14 +30,20 @@ SessionRangeBreakH1 (EURUSD and GBPUSD) and MeanRevEURGBP. Five of six had negat
 before costs; the one positive gross (TrendPullbackH4) was smaller than its swap bill.
 `review.md` explains the common failure: edge size versus cost, one pair, one year.
 
-The seventh test was not another one-off indicator rule. `TrendBasketD1` ran a
-time-series momentum basket on ten pairs over ten years, with the verdict on the
-aggregate. It was **rejected**: 689 trades, aggregate gross −€2,463.27, net −€5,836.21,
-PF 0.614, 1/10 positive years. Breadth did not rescue the rule. See `review.md` §8 before
-proposing the next experiment: the open families are volatility contraction (§5) and
-cross-sectional momentum (§6), each of which needs a pre-registered basket rather than
-another single-pair screen. The two families that used to sit beside them are closed —
-mean reversion by `MeanRevBasketD1` (§3) and carry by the swap study (§7).
+The seventh and eighth tests were baskets, not another one-off indicator rule.
+`TrendBasketD1` ran a time-series momentum basket on ten pairs over ten years, with the
+verdict on the aggregate. It was **rejected**: 689 trades, aggregate gross −€2,463.27,
+net −€5,836.21, PF 0.614, 1/10 positive years. `MeanRevBasketD1` then tested the only
+holding period the cost model allows — a 3-day cap at the same stop distance — and was
+**rejected** too: 1,044 trades, gross −€0.41/trade (CI [−€2.28, +€1.46]), 2/10 positive
+years, at a €1.90/trade bill. Breadth did not rescue the trend rule, and the cheaper hold
+did not create a reversion edge. See `review.md` §8–§11 before proposing the next
+experiment.
+
+The open families are now volatility contraction (§5) and cross-sectional momentum (§6),
+each of which needs a pre-registered basket rather than another single-pair screen. The
+two families that used to sit beside them are closed — mean reversion by
+`MeanRevBasketD1` (§3) and carry by the swap study (§7).
 
 ## The menu
 
@@ -101,7 +107,7 @@ Not a standalone bot. Measure how much swap helps or hurts a holding period, and
 a "carry" idea survives the retail swap schedule. Useful as a cost study even if it never
 becomes a bot.
 
-**Measured, 2015–2024, on the 1,587 trades the two D1 baskets already froze: closed.**
+**Measured, 2015–2024, on the 1,587 trades the trend basket and its control already froze: closed.**
 See `carry.md` and `review.md` §10. Three of twenty pair-sides are ever paid, the best is
 +0.87%/yr, the markup on the two sides together is 4.80%/yr, and the hedge leg costs
 16.29%/yr. The payment is real and correctly signed; it is simply smaller than the fee

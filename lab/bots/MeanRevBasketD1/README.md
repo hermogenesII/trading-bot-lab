@@ -26,7 +26,7 @@ but halving the stop **doubles** it, because the position doubles.
 That correction matters, and it is why this bot is D1 and not H4. A 1.5 × ATR(14) stop on
 H4 is roughly a fifth to a quarter of a 2 × ATR(20) D1 stop; the H4 mean-reversion
 screen therefore traded four to five times the notional and paid ~€4.45/day in swap at 1% risk. Its cost per trade
-(€6.56) was *higher* than the D1 trend basket's (€5.03), not lower. Shortening the hold
+(€6.56) was *higher* than the D1 trend basket's (€4.90), not lower. Shortening the hold
 alone does not lower the bar — shortening the hold **at the same stop distance** does.
 
 ## Hypothesis
@@ -73,7 +73,7 @@ the stop multiple and the time stop are set by the cost model above, not by a re
 per trade. At the measured 5.2%/yr swap rate that is **€0.55–0.60 per day**, and a 3-day
 cap is **€1.7–1.8 of swap plus €0.22 of commission ≈ €1.9–2.0 per trade**.
 
-For comparison, the same silo paid €5.03/trade in the 8.7-day trend basket. If the
+For comparison, the same silo paid €4.90/trade in the 8.6-day trend basket. If the
 realised cost per trade is not materially below €3, the design assumption is wrong and
 that is itself the finding.
 
@@ -134,9 +134,9 @@ hold is 4.05 calendar days, because three D1 bars span a weekend; swap accrues o
 three trading days, which is why the bill matched the trading-day arithmetic and not the
 calendar one.
 
-That is the useful part of this experiment. The same €10,000 silo paid **€5.03/trade** in
-the 8.7-day trend basket and **€6.56/trade** in the 1-day H4 mean-reversion screen. Cutting
-the hold to three D1 bars, with the stop distance unchanged, cut the bill by **62%**. The
+That is the useful part of this experiment. The same €10,000 silo paid **€4.90/trade** in
+the 8.6-day trend basket and **€6.56/trade** in the 1-day H4 mean-reversion screen. Cutting
+the hold to three D1 bars, with the stop distance unchanged, cut the bill by **61%**. The
 cost lever is real and it is now measured twice.
 
 ### The edge did not appear

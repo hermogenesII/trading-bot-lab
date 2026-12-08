@@ -9,9 +9,9 @@ it stays held out and untouched. Frozen aggregate:
 
 Time-series momentum in FX is a structural effect: a pair that closes beyond its
 prior N-day range tends to keep moving in that direction, and a D1 move is large
-enough to pay a low-frequency cost structure. The six rejected screens all tried to
-capture moves the same size as the round-trip cost on one pair and one year. This
-experiment changes three things at once:
+enough to pay a low-frequency cost structure. The six single-pair screens that
+preceded it all tried to capture moves the same size as the round-trip cost on one
+pair and one year. This experiment changes three things at once:
 
 - **Breadth.** Ten pre-registered pairs, not one.
 - **Time.** Ten years, not one.
