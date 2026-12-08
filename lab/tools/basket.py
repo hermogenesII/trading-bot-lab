@@ -87,10 +87,21 @@ MEAN_REV_BASKET_PARAMS = {
     "MaxSpreadPips": 2.0,
 }
 
+NR7_BREAKOUT_PARAMS = {
+    "Nr7Period": 7,
+    "AtrPeriod": 20,
+    "InitialStopAtr": 2.0,
+    "TrailingStopAtr": 2.0,
+    "MaxBarsInTrade": 5,
+    "RiskPercent": 0.6,
+    "MaxSpreadPips": 2.0,
+}
+
 EXPECTED_PARAMS_BY_BOT = {
     "TrendBasketD1": TREND_BASKET_PARAMS,
     "RandomEntryD1": RANDOM_ENTRY_PARAMS,
     "MeanRevBasketD1": MEAN_REV_BASKET_PARAMS,
+    "NR7BreakoutD1": NR7_BREAKOUT_PARAMS,
 }
 
 DEFAULT_START = "2015-01-01"
@@ -114,6 +125,11 @@ GATES_BY_BOT = {
     "MeanRevBasketD1": {
         "min_trades": 500,
         "min_gross_per_trade": 1.50,
+    },
+    "NR7BreakoutD1": {
+        "min_trades": 500,
+        "min_gross_per_trade": 2.50,
+        "require_year_clustered_ci": True,
     },
 }
 
@@ -328,12 +344,13 @@ def aggregate(pairs, spec):
 
     portfolio = build_portfolio(pairs)
 
-    # Each silo is EUR 10,000. The equal-weight EUR 10,000 portfolio has
-    # 1/10 of each silo, so its P&L is aggregate net / 10 and its return is
-    # aggregate net / 10,000.
-    total_capital = 10000.0 * len(pairs)
+    # Each pair is an independent silo at the requested starting balance.
+    # The equal-weight portfolio averages those silos, so its P&L is the
+    # aggregate net divided by the number of pairs.
+    balance = float(spec["balance"])
+    total_capital = balance * len(pairs)
     equal_weight_net = net / len(pairs)
-    equal_weight_return_pct = equal_weight_net / 10000.0 * 100
+    equal_weight_return_pct = equal_weight_net / balance * 100
 
     return {
         "spec": spec,
@@ -375,7 +392,8 @@ def aggregate(pairs, spec):
             if worst_month[0] else None,
             "longs": side([t for t in all_trades if t["direction"] == "buy"]),
             "shorts": side([t for t in all_trades if t["direction"] == "sell"]),
-            "total_capital_10_silos": round(total_capital, 2),
+            "silo_starting_balance": round(balance, 2),
+            "total_starting_capital_all_silos": round(total_capital, 2),
             "equal_weight_portfolio_net": round(equal_weight_net, 2),
             "equal_weight_portfolio_return_pct": round(equal_weight_return_pct, 2),
             "max_single_pair_share_pct": round(max_single_pair_share * 100, 1)
@@ -497,6 +515,10 @@ def gate_checks(agg, basket, pair_errors, forward=False, control=False):
     checks["gross_ci_excludes_zero"] = (
         a["gross_per_trade_ci95_low"] is not None and a["gross_per_trade_ci95_low"] > 0
     )
+    checks["gross_year_ci_excludes_zero"] = (
+        a["gross_per_trade_year_ci95_low"] is not None
+        and a["gross_per_trade_year_ci95_low"] > 0
+    )
 
     hard = [
         "runs_complete", "gross_positive", "net_positive", "pf_ge_1_2",
@@ -506,6 +528,8 @@ def gate_checks(agg, basket, pair_errors, forward=False, control=False):
         # A one-year forward check cannot carry a meaningful confidence
         # interval; the edge gates apply to the verdict period only.
         hard += ["gross_per_trade_ge_min", "gross_ci_excludes_zero"]
+        if g.get("require_year_clustered_ci", False):
+            hard.append("gross_year_ci_excludes_zero")
     if control:
         # A control has no hypothesis to confirm. It is a baseline, so it is
         # never a candidate and never promoted; the gates stay as diagnostics.
@@ -803,11 +827,11 @@ def main():
     with open(y_path, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["year", "trades", "wins", "win_rate_pct", "net_all_silos",
-                    "return_pct_equal_weight_10k"])
+                    "return_pct_equal_weight_portfolio"])
         for key, row in agg["yearly"].items():
             w.writerow([key, row["trades"], row["wins"], row["win_rate_pct"],
                         row["net"],
-                        round(row["net"] / (agg["aggregate"]["pairs"] * 10000.0) * 100, 2)])
+                        round(row["net"] / (agg["aggregate"]["pairs"] * spec["balance"]) * 100, 2)])
 
     # Pair CSV.
     p_path = os.path.join(out_root, "pairs.csv")
@@ -889,7 +913,8 @@ def write_basket_md(out_root, result):
     p("## Aggregate")
     p("")
     n = a["pairs"]
-    p(f"| Metric | {n} × €10,000 silos | Equal-weight €10,000 portfolio |")
+    balance = spec["balance"]
+    p(f"| Metric | {n} × {money(balance)} silos | Equal-weight {money(balance)} portfolio |")
     p("|---|---:|---:|")
     p(f"| Net | **{money(a['net'])}** | {money(a['equal_weight_portfolio_net'])} "
       f"({pct(a['equal_weight_portfolio_return_pct'])}) |")
@@ -962,20 +987,20 @@ def write_basket_md(out_root, result):
 
     p("## Yearly")
     p("")
-    p(f"| Year | Trades | Wins | Win rate | Net ({n} silos) | Return (€10k equal weight) |")
+    p(f"| Year | Trades | Wins | Win rate | Net ({n} silos) | Return ({money(balance)} equal weight) |")
     p("|---|---:|---:|---:|---:|---:|")
     for key, row in result["yearly"].items():
         p(f"| {key} | {row['trades']} | {row['wins']} | "
           f"{row['win_rate_pct'] if row['win_rate_pct'] is not None else '—'}% | "
-          f"{money(row['net'])} | {pct(row['net'] / (n * 10000.0) * 100)} |")
+          f"{money(row['net'])} | {pct(row['net'] / (n * balance) * 100)} |")
     p("")
 
     p("## Method and limits")
     p("")
-    p("Each pair is an independent €10,000 cTrader run at 0.6% risk. Aggregate trade")
+    p(f"Each pair is an independent {money(balance)} cTrader run at its preregistered risk settings. Aggregate trade")
     p("metrics are computed from the union of all trades. Portfolio return and drawdown")
-    p("are an equal-weight €10,000 portfolio: the mean of the ten silo balances at each")
-    p("trade-close mark, starting at €10,000. This is a breadth test, not a margined")
+    p(f"are an equal-weight {money(balance)} portfolio: the mean of the {n} silo balances at each")
+    p(f"trade-close mark, starting at {money(balance)}. This is a breadth test, not a margined")
     p("multi-symbol simulation. The intratrade bound applies every pair's interval")
     p("minimum equity at the same moment; it is a conservative upper bound, not the gate.")
     p("")

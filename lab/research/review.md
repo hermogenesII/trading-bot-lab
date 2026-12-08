@@ -352,4 +352,34 @@ Three conclusions the lab can now state without hedging:
   that. A retest needs a rule whose *shape* is different — a payoff above ~1.3 with the
   same cost bar — not a retune.
 
-Mean reversion is closed at both frequencies. Nothing is queued.
+Mean reversion is closed at both frequencies. No strategy was queued when this section
+was written; current queue status is in `strategies.md`.
+
+## 12. Volatility contraction — the breadth test also failed gross
+
+The declared `SWEEP-2026-12-08-01` tested one strict NR7(7) close-breakout configuration
+on the fixed ten-pair universe over 2015–2024. All ten pair folders were frozen before
+aggregation; `verify_basket.py` independently recomputed the aggregate and verified all
+hashes (exit 0). The row failed its pre-registered gates:
+
+| Metric | Result |
+|---|---:|
+| Trades | 1,945 |
+| Gross per trade | −€0.40 [−€1.98, €1.17] trade-level; [−€3.58, €2.77] year-clustered 95% CI |
+| Net / gross | −€5,743.05 / −€783.36 |
+| Commission / swap | −€415.68 / −€4,544.01 |
+| Cost per trade | €2.55 |
+| Profit factor | 0.813 |
+| Realized equal-weight drawdown | −6.34% (intratrade bound −6.45%) |
+| Positive years | 3 / 10 |
+
+Six pairs had positive gross, but the full pre-registered aggregate gross was negative;
+four pairs had negative gross, and aggregate net was negative. That split does not justify
+dropping pairs or selecting a side after the result. The strategy also failed the gross
+confidence-bound and cost-coverage gates. Per the pre-registration, volatility
+contraction is closed after this one variant. The 2025 holdout was not run.
+
+The two-row sweep then reached `CrossSectionalMomentumD1`, which remains blocked because
+the lab has no synchronized multi-symbol ranking and portfolio engine. The batch stopped
+there without a build or run for row #11. Current status and future queue are in
+`strategies.md`.

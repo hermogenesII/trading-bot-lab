@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="Browse demo backtests and frozen strategy results from the trading bot lab.">
+    <title>Strategy inventory · Trading Bot Lab</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to strategy results</a>
+    <header class="site-header">
+      <a class="brand" href="../index.md" aria-label="Trading Bot Lab research index">
+        <span class="brand-mark" aria-hidden="true">TL</span>
+        <span>Trading Bot Lab <small>Research</small></span>
+      </a>
+      <nav aria-label="Research links">
+        <a href="../index.md">Results index</a>
+        <a href="../strategies.md">Strategy ledger</a>
+      </nav>
+    </header>
+
+    <main id="main" class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> DEMO RESULTS · FROZEN RUNS</p>
+        <h1 id="page-title">Strategy inventory</h1>
+        <p class="lede">A searchable record of what the lab tested, how each run finished, and where its bot source lives.</p>
+      </section>
+
+      <section class="summary-grid" aria-label="Inventory totals">
+        <article class="summary-card summary-card--lead">
+          <p class="summary-label">Strategies tested</p>
+          <p class="summary-value" id="tested-count">—</p>
+          <p class="summary-note">distinct cBots</p>
+        </article>
+        <article class="summary-card">
+          <p class="summary-label">Result records</p>
+          <p class="summary-value" id="record-count">—</p>
+          <p class="summary-note">strategy configurations / markets</p>
+        </article>
+        <article class="summary-card">
+          <p class="summary-label">Demo backtests</p>
+          <p class="summary-value" id="backtest-count">—</p>
+          <p class="summary-note">including the separate control</p>
+        </article>
+        <article class="summary-card summary-card--blocked">
+          <p class="summary-label">Blocked · not run</p>
+          <p class="summary-value" id="blocked-count">—</p>
+          <p class="summary-note">queued strategies</p>
+        </article>
+      </section>
+
+      <section class="panel results-panel" aria-labelledby="results-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">FROZEN RESULTS</p>
+            <h2 id="results-title">Strategy tests</h2>
+          </div>
+          <p class="result-total" id="visible-count" aria-live="polite">Loading results…</p>
+        </div>
+
+        <div class="filters">
+          <div class="field field--search">
+            <label for="search">Search tests</label>
+            <input id="search" type="search" placeholder="Bot, pair, period, or verdict" autocomplete="off" disabled>
+          </div>
+          <div class="field field--select">
+            <label for="verdict-filter">Verdict</label>
+            <select id="verdict-filter" disabled>
+              <option value="">All verdicts</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="load-status" class="message" role="status" aria-live="polite">Reading the research index…</div>
+        <div id="load-error" class="message message--error" role="alert" hidden>
+          <strong>The inventory data could not be loaded.</strong>
+          <p>From the repository root, run <code>python3 -m http.server 8000</code>, then open <code>http://localhost:8000/lab/research/dashboard/</code>. The page reads the Markdown files over HTTP, so opening this HTML file directly will not load the data.</p>
+        </div>
+        <div id="results-empty" class="message" role="status" hidden>No strategy tests match those filters.</div>
+
+        <div class="table-scroll" role="region" aria-label="Strategy test results" tabindex="0">
+          <table>
+            <caption class="visually-hidden">Frozen strategy test results from the research index</caption>
+            <thead>
+              <tr>
+                <th scope="col">Bot</th><th scope="col">Pair</th><th scope="col">TF</th>
+                <th scope="col">Period</th><th scope="col">Trades</th><th scope="col">Net</th>
+                <th scope="col">Gross</th><th scope="col">PF</th><th scope="col">Max DD</th>
+                <th scope="col">Fees</th><th scope="col">Verdict</th><th scope="col">Code</th>
+                <th scope="col">Frozen record</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="lower-grid">
+        <section class="panel compact-panel" aria-labelledby="control-title">
+          <p class="eyebrow">BASELINE</p>
+          <h2 id="control-title">Control run</h2>
+          <div id="control-content" class="control-content">
+            <p class="muted">Loading the frozen control record…</p>
+          </div>
+        </section>
+        <section class="panel compact-panel" aria-labelledby="blocked-title">
+          <p class="eyebrow">QUEUE</p>
+          <h2 id="blocked-title">Not tested yet</h2>
+          <ul id="blocked-list" class="blocked-list">
+            <li class="muted">Loading the strategy ledger…</li>
+          </ul>
+        </section>
+      </div>
+
+      <footer class="page-footer">
+        <span>Source of truth: frozen result folders and the research index.</span>
+        <span><a href="../index.md">Markdown results</a> · <a href="../strategies.md">Strategy queue</a></span>
+      </footer>
+    </main>
+  </body>
+</html>

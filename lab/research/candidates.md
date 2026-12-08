@@ -40,10 +40,16 @@ years, at a €1.90/trade bill. Breadth did not rescue the trend rule, and the c
 did not create a reversion edge. See `review.md` §8–§11 before proposing the next
 experiment.
 
-The open families are now volatility contraction (§5) and cross-sectional momentum (§6),
-each of which needs a pre-registered basket rather than another single-pair screen. The
-two families that used to sit beside them are closed — mean reversion by
-`MeanRevBasketD1` (§3) and carry by the swap study (§7).
+The latest sweep tested volatility contraction as `NR7BreakoutD1` on the same ten pairs
+over 2015–2024 and rejected it: 1,945 trades, gross −€0.40/trade (trade-level CI
+[−€1.98, +€1.17]; year-clustered CI [−€3.58, +€2.77]), net −€5,743.05, PF 0.813,
+3/10 positive years, and €2.55 cost per trade. The family is closed; selecting only the
+six gross-positive pairs or switching to long-only would violate its pre-registration.
+
+Cross-sectional momentum (§6) is the only remaining open family. Its row is blocked until
+the multi-symbol ranking and portfolio engine exists and passes independent review. The
+other closed families are mean reversion by `MeanRevBasketD1` (§3) and carry by the swap
+study (§7).
 
 ## The menu
 
@@ -93,6 +99,11 @@ destroyed by spread and slippage, so model costs conservatively.
 
 NR7, inside bars, or a squeeze. Few trades, so the sample-size floor bites quickly. Good
 as a second test after a breakout, not as a first claim.
+
+**Tested and closed.** `NR7BreakoutD1` used a strict NR7(7) setup, next-bar close
+breakout, 2×ATR(20) stop/trail and five-bar cap across ten FX pairs. Aggregate gross was
+−€783.36 (−€0.40/trade), net −€5,743.05, PF 0.813, and only 3/10 years were positive.
+The rules and complete pair/year tables are in its [pre-registration and verdict](../bots/NR7BreakoutD1/README.md).
 
 ### 6. Cross-sectional momentum
 
@@ -149,12 +160,14 @@ EURUSD D1, session range breakout on EURUSD/GBPUSD H1, and mean reversion on EUR
 The lesson was not "try the fourth indicator"; it was "stop testing one pair for one
 year."
 
-The breadth experiment that followed is also closed: `TrendBasketD1` (rejected, gross
-negative), `RandomEntryD1` (the control, gross-flat), `MeanRevBasketD1` (rejected, gross
-flat at a €1.90/trade bill), and family 7 above (measured, no carry available). Nothing is
-queued. Before choosing the next family, read `review.md` §10 and §11 — the cost model is
-solved (the bill is linear in days at a fixed stop distance), and no entry tested so far
-has a gross edge. The open problem is the payoff shape, not the parameters.
+The breadth sequence is now `TrendBasketD1` (rejected, gross-negative), `RandomEntryD1`
+(gross-flat control), `MeanRevBasketD1` (gross-flat at a €1.90/trade bill), and
+`NR7BreakoutD1` (negative aggregate gross). Family 7 above is also closed; the retail
+swap schedule offers no carry edge. Cross-sectional momentum is the only remaining open
+family, but its queue row is blocked pending a reviewed multi-symbol engine. Before
+choosing any future family, read `review.md` §§10–12: costs are measured, and no
+aggregate entry test has shown positive gross. The open problem is the payoff shape, not
+the parameters.
 
 For a future single-pair idea, the cheapest useful spread is still:
 

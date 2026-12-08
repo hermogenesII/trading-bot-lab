@@ -1,0 +1,9 @@
+{
+  "Nr7Period": 7,
+  "AtrPeriod": 20,
+  "InitialStopAtr": 2,
+  "TrailingStopAtr": 2,
+  "MaxBarsInTrade": 5,
+  "RiskPercent": 0.6,
+  "MaxSpreadPips": 2
+}

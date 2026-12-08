@@ -1,8 +1,8 @@
 # Strategy ledger
 
-`index.md` records what was frozen. This file is the **queue and status of every
-strategy the lab has considered**, so a new session knows what to pick next and what
-not to repeat.
+[`index.md`](index.md) records what was frozen and carries the tested-strategy tally
+and source-code links. This file is the **queue and status of every strategy the lab
+has considered**, so a new session knows what to pick next and what not to repeat.
 
 ## Status
 
@@ -48,21 +48,38 @@ relative to `lab/`. To run the next row, use `lab/sessions/queue.md`.
 | 7 | TrendBasketD1 | Time-series momentum | Donchian 55/20, 2×ATR(20) trail, 0.6% risk | 10 FX pairs, D1, 2015–2024 | 689 | −€5,836.21 | `rejected` — gross −€2,463.27 | `bots/TrendBasketD1/repro/2015-2024-basket/` |
 | 8 | MeanRevBasketD1 | Mean reversion | Bollinger 20/2.0 + ADX<25, 3-bar cap, 2×ATR stop, 0.6% risk | 10 FX pairs, D1, 2015–2024 | 1,044 | −€2,412.56 | `rejected` — gross −€431.48, cost €1.90/trade | `bots/MeanRevBasketD1/repro/2015-2024-basket/` |
 | 9 | RandomEntryD1 | Control | random seeded entry, same management | 10 FX pairs, D1, 2015–2024 | 898 | −€5,830.47 | `control` — never promoted | `bots/RandomEntryD1/repro/2015-2024-control/` |
+| 10 | NR7BreakoutD1 | Volatility contraction | NR7(7), 2×ATR(20) stop/trail, 5-bar cap, 0.6% risk | 10 FX pairs, D1, 2015–2024 | 1,945 | −€5,743.05 | `rejected` — gross −€783.36, PF 0.813, 3/10 positive years | `bots/NR7BreakoutD1/repro/2015-2024-basket/` |
 
 Not results: the `TrendBasketD1/repro/sandbox-2024-euraud-d1/` smoke test (6 trades),
 and the carry / holding-time studies (`carry.md`, `hold-map.md`).
 
-**Closed families:** carry/swap, mean reversion (H4 and D1), session range breakout.
+**Closed families:** carry/swap, mean reversion (H4 and D1), session range breakout,
+volatility contraction (NR7 D1 basket; aggregate gross negative).
 
 ## Queue
 
 Pick the top row with status `idea`; do not skip ahead. A `blocked` row stays blocked
 until its dependency exists.
 
+### Declared batch — `SWEEP-2026-12-08-01`
+
+Declared on 2026-12-08 before any backtest. The batch has two rows (2 of the three-row
+limit). Both are the only open candidate families and both test breadth over the same
+ten-pair FX universe with distinct mechanisms: volatility contraction on each pair,
+then cross-sectional ranking across pairs. The order is fixed, and neither row is
+optional.
+
+| Order | Queue row | Bot | Family | Planned test | Initial status |
+|---:|---:|---|---|---|---|
+| 1 | #10 | NR7BreakoutD1 | Volatility contraction | NR7(7) close breakout, 10 FX pairs, D1, 2015–2024 | `idea` |
+| 2 | #11 | CrossSectionalMomentumD1 | Cross-sectional momentum | 63-day return rank, long top 2 / short bottom 2, weekly, 10 FX pairs, 2015–2024 | `blocked` — non-optional; stop if still blocked |
+
+**Outcome:** #10 was rejected after its complete basket was frozen and verified. #11
+remains blocked, so the non-optional batch stops at row 2 without building or running it.
+
 | # | Strategy | Family | Configuration | Market / TF / period | Status | Note |
 |---|---|---|---|---|---|---|
-| 10 | Volatility contraction | Volatility contraction | to be pre-registered — NR7, inside bar or squeeze, one variant only | 10 FX pairs, D1, 2015–2024 | `idea` | Cheapest untested family: single-symbol rule, no new engine, wide-stop/short-hold cost model. If gross is negative, close the family rather than trying a second variant. |
-| 11 | Cross-sectional momentum | Cross-sectional momentum | to be pre-registered — rank the universe, long top / short bottom, rebalance weekly or monthly | 10 FX pairs, D1/W1, 2015–2024 | `blocked` | Needs a portfolio/ranking engine; `basket.py` runs one pair at a time. Build and review the engine before spending a run. |
+| 11 | CrossSectionalMomentumD1 | Cross-sectional momentum | 63-day return rank; long top 2 / short bottom 2; 5-session rebalance | 10 FX pairs, D1, 2015–2024 | `blocked` | Batch `SWEEP-2026-12-08-01`, order 2/2, non-optional. Requires a multi-symbol ranking engine and independent review; stop the sweep if still blocked. Rules/gates: [`bots/CrossSectionalMomentumD1/README.md`](../bots/CrossSectionalMomentumD1/README.md). |
 
 ## Adding an idea
 

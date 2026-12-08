@@ -2,39 +2,64 @@
 
 One row per frozen run. Failures stay in the table. The forward queue and the
 status of every strategy idea is [`strategies.md`](strategies.md).
+For the browser UI, see the [strategy dashboard](dashboard/) and its
+[local / GitHub Pages instructions](dashboard/README.md).
+
+## Tested strategy tally
+
+As of 2026-12-08:
+
+- **8 distinct cBots tested**, across **9 frozen strategy records**: 6 single-pair
+  screens and 3 ten-pair basket experiments (36 demo backtests).
+- **1 separate control** (`RandomEntryD1`): one ten-pair record (10 demo backtests).
+- **1 strategy not tested**: `CrossSectionalMomentumD1` is declared but blocked
+  before a run.
+
+`SessionRangeBreakH1` accounts for two strategy records because it was screened on
+EURUSD and GBPUSD. There are 46 underlying demo backtests total when the control is
+included.
+
+The **Code** links point to each bot's source mirror on GitHub's default branch.
+The exact source used for a result remains in its frozen repro folder. The current
+`NR7BreakoutD1` source has not been published to GitHub yet; its local source is
+linked until that happens.
 
 `review.md` is the cross-run analysis. The first six rows are single-pair screens: five
 had negative gross, and the one positive gross (`TrendPullbackH4`, +€5.41/trade) was
-smaller than its swap bill (−€9.41/trade). The next two rows are ten-pair D1 baskets over
+smaller than its swap bill (−€9.41/trade). The next three rows are ten-pair D1 baskets over
 2015–2024. `TrendBasketD1` was rejected at gross −€3.57/trade; `review.md` §9 calibrates
 it against a random-entry control and finds no measurable edge, and §10 prices the cost
 bill (96% swap). `MeanRevBasketD1` then tested the one holding period the cost model
 allows — a 3-day cap at the same stop distance — and cut the bill to €1.90/trade; the
-gross edge still did not appear (`review.md` §11).
+gross edge still did not appear (`review.md` §11). `NR7BreakoutD1` was rejected at
+gross −€0.40/trade and net −€5,743.05 (`review.md` §12); the volatility-contraction
+family is closed.
 
-| Bot | Pair | TF | Period | Trades | Net | Gross | PF | Max DD | Fees | Verdict | Repro |
-|---|---|---|---|---|---:|---:|---:|---:|---:|---|---|
-| TrendRider (20/50 EMA cross) | EURUSD | H1 | 2024 | 114 | −€240.38 | −€161.15 | 0.675 | 28.62% | −€79.23 | Rejected — video #1 | `TrendRiderBot/repro/2024-eurusd-h1/` (mirror: `../lab/bots/TrendRiderBot/repro/2024-eurusd-h1/`) |
-| ChannelBreakD1 (Donchian 20/10) | EURUSD | D1 | 2025 screen | 9 | −€413.82 | −€234.45 | 0.281 | 4.14% | −€179.37 | Rejected — negative gross; not advanced | `ChannelBreakD1/repro/2025-eurusd-d1/` |
-| TrendPullbackH4 (EMA 50/200 pullback) | EURUSD | H4 | 2025 screen | 75 | −€393.11 | +€405.50 | 0.847 | 11.73% | −€798.61 | Rejected — gross edge eaten by swap; not advanced | `TrendPullbackH4/repro/2025-eurusd-h4/` |
-| SessionRangeBreakH1 (Asian range 00–07 UTC) | EURUSD | H1 | 2025 screen | 235 | −€2,050.42 | −€1,178.66 | 0.86 | 25.47% | −€871.76 | Rejected — negative gross; not advanced | `SessionRangeBreakH1/repro/2025-eurusd-h1/` |
-| SessionRangeBreakH1 (second market) | GBPUSD | H1 | 2025 screen | 246 | −€3,678.05 | −€2,889.43 | 0.74 | 39.61% | −€788.62 | Rejected — negative gross on both pairs; family closed | `SessionRangeBreakH1/repro/2025-gbpusd-h1/` |
-| MeanRevEURGBP (Bollinger 20/2.0, ADX<25) | EURGBP | H4 | 2025 screen | 44 | −€443.50 | −€154.69 | 0.771 | 6.23% | −€288.81 | Rejected — negative gross; small sample; not advanced | `MeanRevEURGBP/repro/2025-eurgbp-h4/` |
-| TrendBasketD1 (Donchian 55/20, 2×ATR trail, 0.6% risk) | 10 FX pairs (basket) | D1 | 2015–2024 | 689 | −€5,836.21 | −€2,463.27 | 0.614 | 6.09% | −€3,372.94 | Rejected — aggregate gross negative, 1/10 positive years; 2025 not run | `TrendBasketD1/repro/2015-2024-basket/` |
-| MeanRevBasketD1 (Bollinger 20/2.0 + ADX<25, 3-bar cap) | 10 FX pairs (basket) | D1 | 2015–2024 | 1044 | −€2,412.56 | −€431.48 | 0.825 | 2.50% | −€1,981.08 | Rejected — gross flat, CI [−€2.28, +€1.46]/trade, 2/10 positive years; cost bar €1.90/trade | `MeanRevBasketD1/repro/2015-2024-basket/` |
+| Bot | Pair | TF | Period | Trades | Net | Gross | PF | Max DD | Fees | Verdict | Code | Repro |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---|---|---|
+| TrendRider (20/50 EMA cross) | EURUSD | H1 | 2024 | 114 | −€240.38 | −€161.15 | 0.675 | 28.62% | −€79.23 | Rejected — video #1 | [GitHub](https://github.com/hermogenesII/trading-bot-lab/blob/main/lab/bots/TrendRiderBot/src/TrendRiderBot.cs) | `TrendRiderBot/repro/2024-eurusd-h1/` (mirror: `../lab/bots/TrendRiderBot/repro/2024-eurusd-h1/`) |
+| ChannelBreakD1 (Donchian 20/10) | EURUSD | D1 | 2025 screen | 9 | −€413.82 | −€234.45 | 0.281 | 4.14% | −€179.37 | Rejected — negative gross; not advanced | [GitHub](https://github.com/hermogenesII/trading-bot-lab/blob/main/lab/bots/ChannelBreakD1/src/ChannelBreakD1.cs) | `ChannelBreakD1/repro/2025-eurusd-d1/` |
+| TrendPullbackH4 (EMA 50/200 pullback) | EURUSD | H4 | 2025 screen | 75 | −€393.11 | +€405.50 | 0.847 | 11.73% | −€798.61 | Rejected — gross edge eaten by swap; not advanced | [GitHub](https://github.com/hermogenesII/trading-bot-lab/blob/main/lab/bots/TrendPullbackH4/src/TrendPullbackH4.cs) | `TrendPullbackH4/repro/2025-eurusd-h4/` |
+| SessionRangeBreakH1 (Asian range 00–07 UTC) | EURUSD | H1 | 2025 screen | 235 | −€2,050.42 | −€1,178.66 | 0.86 | 25.47% | −€871.76 | Rejected — negative gross; not advanced | [GitHub](https://github.com/hermogenesII/trading-bot-lab/blob/main/lab/bots/SessionRangeBreakH1/src/SessionRangeBreakH1.cs) | `SessionRangeBreakH1/repro/2025-eurusd-h1/` |
+| SessionRangeBreakH1 (second market) | GBPUSD | H1 | 2025 screen | 246 | −€3,678.05 | −€2,889.43 | 0.74 | 39.61% | −€788.62 | Rejected — negative gross on both pairs; family closed | [GitHub](https://github.com/hermogenesII/trading-bot-lab/blob/main/lab/bots/SessionRangeBreakH1/src/SessionRangeBreakH1.cs) | `SessionRangeBreakH1/repro/2025-gbpusd-h1/` |
+| MeanRevEURGBP (Bollinger 20/2.0, ADX<25) | EURGBP | H4 | 2025 screen | 44 | −€443.50 | −€154.69 | 0.771 | 6.23% | −€288.81 | Rejected — negative gross; small sample; not advanced | [GitHub](https://github.com/hermogenesII/trading-bot-lab/blob/main/lab/bots/MeanRevEURGBP/src/MeanRevEURGBP.cs) | `MeanRevEURGBP/repro/2025-eurgbp-h4/` |
+| TrendBasketD1 (Donchian 55/20, 2×ATR trail, 0.6% risk) | 10 FX pairs (basket) | D1 | 2015–2024 | 689 | −€5,836.21 | −€2,463.27 | 0.614 | 6.09% | −€3,372.94 | Rejected — aggregate gross negative, 1/10 positive years; 2025 not run | [GitHub](https://github.com/hermogenesII/trading-bot-lab/blob/main/lab/bots/TrendBasketD1/src/TrendBasketD1.cs) | `TrendBasketD1/repro/2015-2024-basket/` |
+| MeanRevBasketD1 (Bollinger 20/2.0 + ADX<25, 3-bar cap) | 10 FX pairs (basket) | D1 | 2015–2024 | 1044 | −€2,412.56 | −€431.48 | 0.825 | 2.50% | −€1,981.08 | Rejected — gross flat, CI [−€2.28, +€1.46]/trade, 2/10 positive years; cost bar €1.90/trade | [GitHub](https://github.com/hermogenesII/trading-bot-lab/blob/main/lab/bots/MeanRevBasketD1/src/MeanRevBasketD1.cs) | `MeanRevBasketD1/repro/2015-2024-basket/` |
+| NR7BreakoutD1 (NR7(7), 2×ATR(20) stop/trail, 5-bar cap) | 10 FX pairs (basket) | D1 | 2015–2024 | 1945 | −€5,743.05 | −€783.36 | 0.813 | 6.34% | −€4,959.69 | Rejected — negative gross, 3/10 positive years; 2025 not run | [local source — pending GitHub](../bots/NR7BreakoutD1/src/NR7BreakoutD1.cs) | `NR7BreakoutD1/repro/2015-2024-basket/` |
 
 Basket row note: net, gross and fees are the **sum of ten independent €10,000 silos**
 (€100,000 total), not one account. Max DD is the equal-weight €10,000 portfolio
-(realized: −6.09% for `TrendBasketD1`, −2.50% for `MeanRevBasketD1`); the per-pair,
-yearly, drawdown and intratrade-bound tables are in each basket's `basket.md`.
+(realized: −6.09% for `TrendBasketD1`, −2.50% for `MeanRevBasketD1`, −6.34% for
+`NR7BreakoutD1`); the per-pair, yearly, drawdown and intratrade-bound tables are in each
+basket's `basket.md`.
 
 ## Controls
 
 Baselines, not strategies. A control is frozen like any run but can never be promoted.
 
-| Bot | Pair | TF | Period | Trades | Net | Gross | PF | Max DD | Fees | Verdict | Repro |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| RandomEntryD1 (seeded coin flip, same management) | 10 FX pairs (basket) | D1 | 2015–2024 | 898 | −€5,830.47 | −€1,309.75 | 0.665 | 6.38% | −€4,520.72 | Control — gross-flat; treatment is indistinguishable from it (`review.md` §9) | `RandomEntryD1/repro/2015-2024-control/` |
+| Bot | Pair | TF | Period | Trades | Net | Gross | PF | Max DD | Fees | Verdict | Code | Repro |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---|
+| RandomEntryD1 (seeded coin flip, same management) | 10 FX pairs (basket) | D1 | 2015–2024 | 898 | −€5,830.47 | −€1,309.75 | 0.665 | 6.38% | −€4,520.72 | Control — gross-flat; treatment is indistinguishable from it (`review.md` §9) | [GitHub](https://github.com/hermogenesII/trading-bot-lab/blob/main/lab/bots/RandomEntryD1/src/RandomEntryD1.cs) | `RandomEntryD1/repro/2015-2024-control/` |
 
 The control's gross is −€1.46 per trade with a 95% CI of [−€4.48, +€1.57]; the treatment
 was −€3.58, a difference of −€2.12 that is not significant (Welch t = −0.91). Cost per
