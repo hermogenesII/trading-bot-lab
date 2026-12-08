@@ -262,16 +262,17 @@ uses the first two and its own row notes.
    a start and an end, so it is a clock and not a bed. 52 BPM is inside the
    50–65 BPM band trading-focus playlists converge on, and the hit carries a
    150 Hz body because a phone speaker will not reproduce the 55 Hz fundamental.
-3. **The order sounds.** One per order, at the frame the order appears, found by
-   bisecting the frame clock against `trade.entry` — not by assuming a holding
-   time. Adding a position is a bright metallic **cling**: G6 with inharmonic
-   partials at 2.52 and 4.18 (a struck disc, not a string) plus a 6 ms broadband
-   click, decaying in 75 ms. Closing one is a dull mechanical **shut**: 300 Hz to
-   2 kHz noise over a 165 Hz body with a short downward sweep, nothing pitched at
-   the top. Two different sounds rather than one sound at two pitches, so the ear
-   never has to compare two members of one family. Buys lean left, sells lean
-   right. Measured on the rendered file: cling centroid 1,630 Hz, shut centroid
-   248 Hz; the two voices correlate at −0.02.
+3. **The order sound.** One cling, twice. Placing a position is G6 (1,568 Hz);
+   closing one is the same cling a fifth lower at C6 (1,046 Hz). Both are a 6 ms
+   broadband click into a struck disc — inharmonic partials at 2.52 and 4.18, not
+   a string — decaying in 75 ms, which is the shape of the till/coin sound every
+   app and terminal already uses for "that went through". One family, two
+   pitches: a bell in one direction and a mechanical thunk in the other meant two
+   instruments to learn, and the thunk read as a drum fighting the clock. Buys
+   lean left, sells lean right (amplitude, not delay, so the channels cannot
+   comb-filter). Measured on the rendered file: adds peak at 1,570 Hz, closes at
+   1,049 Hz; only 2 of 56 add windows and 6 of 58 close windows read as the wrong
+   pitch. `--orders single` and `--orders drum` keep the alternatives.
 
 `--outcomes` adds a fourth layer: a note on each *close*, C5 for a winner and C3
 for a loser, louder the bigger the loss. It is off by default, because it doubles

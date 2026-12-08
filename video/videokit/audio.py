@@ -15,11 +15,11 @@ cue points are read from the renderer:
    hook. Identical in every film — that repetition is the whole point.
 2. **The chart clock.** A low hit every 1.15 s (52 BPM), running only while the
    chart is on screen, plus a woodblock wherever the calendar month turns.
-3. **The order sounds.** One per order, at the frame the order appears. Adding a
-   position is a bright metallic cling (G6 plus inharmonic partials, 160 ms);
-   closing one is a dull mechanical shut (300 Hz-2 kHz noise over a 165 Hz body,
-   130 ms). Two different sounds, not one sound at two pitches. 114 orders on
-   film 01: 56 clings, 58 shuts.
+3. **The order sound.** One cling, twice. Placing a position is G6 (1,568 Hz);
+   closing one is the same cling a fifth lower at C6 (1,046 Hz). 6 ms click into
+   a struck disc, 160 ms, inharmonic partials at 2.52 and 4.18. One family with
+   two pitches, rather than a bell on the way in and a drum on the way out. 114
+   orders on film 01: 56 at G6, 58 at C6.
 
 `--outcomes` adds a note on each close as well (C5 win, C3 loss, level by size),
 which is what makes a losing streak audible. It is off by default: one sound per
@@ -192,13 +192,17 @@ def _bandnoise(n, lo, hi, seed=1):
     return y / max(np.abs(y).max(), 1e-9)
 
 
-def order_add(amp, dur=0.16):
+def order_add(amp, f=1567.98, dur=0.16):
     """A position is added: the cling of a coin landing in a till.
 
-    A two-millisecond metal click, then a bell with inharmonic partials (1, 2.52,
+    A six-millisecond metal click, then a bell with inharmonic partials (1, 2.52,
     4.18 — a struck disc, not a string). Fast decay, so 114 of them still leave
     gaps. This is the sound every shop, app and trading terminal already uses for
     "that went through".
+
+    `f` is the only variable: G6 for an add, C6 for a close. Both stay in the
+    same family, so the film has one order sound with two pitches rather than a
+    bell in one direction and a drum in the other.
     """
     n = int(dur * SR)
     tt = _t(n)
@@ -206,7 +210,6 @@ def order_add(amp, dur=0.16):
     click_n = int(0.006 * SR)
     click = _bandnoise(click_n, 2200.0, 7000.0, seed=41) * np.exp(-_t(click_n) / 0.0025)
 
-    f = 1567.98  # G6: bright, and high enough to survive a phone speaker
     bell = (1.00 * np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.075)
             + 0.52 * np.sin(2 * np.pi * f * 2.52 * tt) * np.exp(-tt / 0.038)
             + 0.14 * np.sin(2 * np.pi * f * 4.18 * tt) * np.exp(-tt / 0.020))
@@ -218,13 +221,21 @@ def order_add(amp, dur=0.16):
     return amp * out
 
 
-def order_exit(amp, dur=0.13):
-    """A position is closed: a dull mechanical shut, deliberately not a bell.
+def order_exit(amp, f=1046.50, dur=0.15):
+    """The same cling one fifth lower. This is what a close sounds like.
 
-    Selling gets a different sound rather than the same sound at a lower pitch,
-    so the ear never has to compare two members of one family. Broadband 300 Hz
-    to 2 kHz, a 25 ms decay, a 165 Hz body for the weight, and a short downward
-    sweep so the gesture still ends low.
+    Kept as a function of its own so the two directions read at a glance in the
+    score, and so the rejected drum version stays out of the shipped path.
+    """
+    return order_add(amp, f=f, dur=dur)
+
+
+def order_drum(amp, dur=0.13):
+    """The rejected version, kept only so the audition can re-hear it.
+
+    A dull mechanical shut: broadband 300 Hz to 2 kHz, a 25 ms decay, a 165 Hz
+    body and a short downward sweep. Called a drum, and it did read as one — the
+    shipped score uses two clings instead.
     """
     n = int(dur * SR)
     tt = _t(n)
@@ -401,12 +412,16 @@ def film02_cues(facts, dur):
 
 # ---------------------------------------------------------------- scores
 
-def score_01(run, dur, outcomes=False):
+def score_01(run, dur, outcomes=False, orders="pair"):
     """Three layers, in the order they matter.
 
     1. the sting, identical in every film, at the top
     2. the chart clock, only while the chart is on screen
-    3. one tick per order, rising for a buy and falling for a sell
+    3. one cling per order: G6 when a position is added, C6 when one is closed
+
+    `orders` picks the voice pair: "pair" (the default, two pitches of the same
+    cling), "single" (G6 both ways), or "drum" (the rejected shut, kept so the
+    difference can be re-heard).
 
     `outcomes` adds a fourth layer: a note per closed trade, C5 if it made money
     and C3 if it lost. It is off by default because it doubles the events and
@@ -422,12 +437,17 @@ def score_01(run, dur, outcomes=False):
     air(mono, 0.0, dur, amp=0.010)
     pulse(mono, c["chart_start"], c["chart_end"], bpm=52.0, amp=0.027)
 
-    # One sound per order. A buy clings like a coin in a till; a sell shuts with
-    # a dull mechanical thunk. Different sounds, not one sound at two pitches.
-    # Buys lean left, sells right: amplitude, not delay, so no comb filtering.
+    # One cling per order, at both ends of the film's language: G6 when a
+    # position is added, C6 when one is closed. Buys lean left and sells right
+    # (amplitude, not delay, so the channels cannot comb-filter).
     for at, trade in c["entries"]:
         up = trade.direction == "buy"
-        sig = order_add(0.060) if up else order_exit(0.066)
+        if orders == "drum":
+            sig = order_add(0.060) if up else order_drum(0.062)
+        elif orders == "single":
+            sig = order_add(0.060)
+        else:
+            sig = order_add(0.060) if up else order_exit(0.058)
         pan = 0.34 if up else -0.34
         _add(left, at, sig, 1.0 - pan)
         _add(right, at, sig, 1.0 + pan)
@@ -609,6 +629,9 @@ def main():
     ap.add_argument("--outcomes", dest="outcomes", action="store_true",
                     help="also place a note on every closed trade (C5 win, "
                          "C3 loss); off by default so each order has one sound")
+    ap.add_argument("--orders", default="pair", choices=("pair", "single", "drum"),
+                    help="order voices: pair (G6 add / C6 close, the default), "
+                         "single (G6 both ways), drum (the rejected shut)")
     args = ap.parse_args()
 
     dur = args.dur or (duration_of(args.video) if args.video else None)
@@ -618,7 +641,7 @@ def main():
     if args.film == "01":
         run = Run.load(args.run)
         cues = film01_cues(run, dur)
-        left, right = score_01(run, dur, outcomes=args.outcomes)
+        left, right = score_01(run, dur, outcomes=args.outcomes, orders=args.orders)
         print(f"film 01: {len(run.trades)} trades, {len(cues['events'])} closed, "
               f"{len(cues['entries'])} orders, {len(cues['beats'])} caption hits")
     else:

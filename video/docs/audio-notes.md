@@ -63,7 +63,7 @@ this score:
 | Calendar month turns | woodblock at −12 dB | chart clock |
 | Chart is on screen | 52 BPM low hit, 150 Hz body for phone speakers | chart clock |
 | Position added (buy) | metallic cling at G6, 160 ms, panned left | `trade.entry` |
-| Position closed (sell) | 300 Hz–2 kHz shut over a 165 Hz body, 130 ms, panned right | `trade.entry` |
+| Position closed (sell) | the same cling a fifth lower at C6, 150 ms, panned right | `trade.entry` |
 | Trade closes (opt-in) | C5 win / C3 loss, amplitude by size | `run.trades` |
 | Ladder row (film 02) | C3, or C5 + fifth for the gross-positive run | manifest `gross` |
 | Card landing | low hit | renderer frame counts |
@@ -94,8 +94,10 @@ python3 videokit/auditions.py --variant terminal \
 
 | Variant | What it is |
 |---|---|
-| `layers` | the shipping score: sting, chart clock, one tick per buy/sell |
+| `layers` | the shipping score: sting, chart clock, one cling per order |
 | `layers_closes` | the same, plus a C5/C3 note on every closed trade |
+| `layers_single` | the same, but G6 for every order — direction only in the pan |
+| `layers_drum` | the same, but a mechanical shut on the close (rejected as a drum) |
 | `sparse` | losses only — no win notes at all |
 | `terminal` | a 55 BPM sub pulse under the chart, trade notes pulled back |
 | `piano` | 60 BPM broken chord, no drums, stereo by pitch |
@@ -137,7 +139,7 @@ of out of all four.
 The trade notes are deliberately **absent** from these four. A music bed and a
 data score at the same time is two competing signals; if a bed wins, the film
 becomes atmosphere, and the numbers stop being the thing you hear. That is the
-trade the `data` direction refuses to make, and it is the real choice on the
+trade the `layers` direction refuses to make, and it is the real choice on the
 page.
 
 ## Reference videos
