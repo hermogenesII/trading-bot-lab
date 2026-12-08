@@ -1,0 +1,66 @@
+{
+  "title": "7 STRATEGIES",
+  "subtitle": "1 COIN FLIP",
+  "lede": "0 PROFITABLE",
+  "footnote": "nine frozen runs \u00b7 2015\u20132025 \u00b7 demo account",
+  "compare": {
+    "strategy": "lab/bots/TrendBasketD1/repro/2015-2024-basket",
+    "control": "lab/bots/RandomEntryD1/repro/2015-2024-control"
+  },
+  "runs": [
+    {
+      "run": "lab/bots/TrendRiderBot/repro/2024-eurusd-h1",
+      "label": "20/50 EMA cross",
+      "where": "EUR/USD H1 \u00b7 2024",
+      "tier": "strategy"
+    },
+    {
+      "run": "lab/bots/ChannelBreakD1/repro/2025-eurusd-d1",
+      "label": "Donchian breakout",
+      "where": "EUR/USD D1 \u00b7 2025",
+      "tier": "strategy"
+    },
+    {
+      "run": "lab/bots/TrendPullbackH4/repro/2025-eurusd-h4",
+      "label": "EMA pullback",
+      "where": "EUR/USD H4 \u00b7 2025",
+      "tier": "strategy"
+    },
+    {
+      "run": "lab/bots/SessionRangeBreakH1/repro/2025-eurusd-h1",
+      "label": "Session range",
+      "where": "EUR/USD H1 \u00b7 2025",
+      "tier": "strategy"
+    },
+    {
+      "run": "lab/bots/SessionRangeBreakH1/repro/2025-gbpusd-h1",
+      "label": "Session range",
+      "where": "GBP/USD H1 \u00b7 2025",
+      "tier": "strategy"
+    },
+    {
+      "run": "lab/bots/MeanRevEURGBP/repro/2025-eurgbp-h4",
+      "label": "Bollinger reversion",
+      "where": "EUR/GBP H4 \u00b7 2025",
+      "tier": "strategy"
+    },
+    {
+      "run": "lab/bots/TrendBasketD1/repro/2015-2024-basket",
+      "label": "Donchian basket",
+      "where": "10 pairs D1 \u00b7 2015\u201324",
+      "tier": "strategy"
+    },
+    {
+      "run": "lab/bots/MeanRevBasketD1/repro/2015-2024-basket",
+      "label": "Bollinger basket",
+      "where": "10 pairs D1 \u00b7 2015\u201324",
+      "tier": "strategy"
+    },
+    {
+      "run": "lab/bots/RandomEntryD1/repro/2015-2024-control",
+      "label": "Coin-flip control",
+      "where": "10 pairs D1 \u00b7 2015\u201324",
+      "tier": "control"
+    }
+  ]
+}

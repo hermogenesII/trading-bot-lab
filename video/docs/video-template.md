@@ -184,6 +184,52 @@ which is why the captions sit **on the chart**, not in the empty space below it.
 
 No new renderer, no duplicated coordinates, no typed numbers.
 
+For a film about several runs at once, skip 2–4: `videokit/summary.py` takes a
+manifest of frozen folders (below) and has no chart band to crop.
+
+---
+
+## The multi-run film (`summary.py`)
+
+Episode 01 follows one run frame by frame. The second shape is a card sequence
+over the whole record, for a film whose subject is the comparison rather than one
+equity curve:
+
+```bash
+cd video
+python3 videokit/summary.py --manifest summaries/all-runs.json \
+    --out ../out/summary_all_runs_9x16.mp4 --stills
+```
+
+`summaries/all-runs.json` lists the runs; the loader reads `summary.json` from a
+single run or `basket.json` from a basket run, and nothing else. The ladder
+re-sorts by net, so manifest order only decides ties. Both `compare` paths must
+also appear in `runs`, because the hook is the difference of two frozen numbers
+and the loader refuses to render if either is missing.
+
+| Card element | Derived from |
+|---|---|
+| `€12,881 in costs` | `sum(abs(fees))` across the manifest |
+| `81% of it is swap` | `sum(abs(swaps)) / sum(abs(fees))` |
+| `€0.70 – €19.93 per trade` | min/max of `abs(fees) / trades` |
+| `8 of 9 lost before costs` | count of `gross_before_costs < 0` |
+| `€5,836` vs `€5,830`, `€5.74 apart` | the two `compare` entries' `net` |
+| `−€706 swap`, `−€93 commission` | the best-gross entry's `swaps`, `commissions` |
+| `= −€393 net` | `gross + commissions + swaps` |
+
+Two rules this module keeps:
+
+- **The exception card shows the whole bill.** `fees` already contains `swaps`,
+  so printing swap alone and jumping to net drops the commission and the sum is
+  visibly wrong (406 − 706 ≠ −393). Commission gets its own line, and the three
+  terms add to net exactly.
+- **No aggregate per-trade average.** Cost per trade spans 28× across runs with
+  different position sizes and holds, so one mean is arithmetically true and
+  rhetorically useless. The card shows the total and the range instead.
+
+The film is 9:16 only. There is no chart band, so the three-aspect layouts do not
+apply; a 16:9 cut needs its own composition, not a crop.
+
 ---
 
 ## Verification of the refactor
@@ -237,6 +283,13 @@ decoded frames are bit-identical. The frame content is exact.
   a break-even run.
 - **`report.html` is required** for the equity curve. A folder with only
   `summary.json` and `trades.csv` is not enough to render.
+- **The multi-run film is silent and static.** 1,266 frames, 52.75 s, cards that
+  fade in and a ladder that builds one row at a time. There is no audio track, by
+  the same rule as episode 01; a music bed is added at upload, not in the renderer.
+- **Sums across runs are spend, not a portfolio.** The €12,881 cost total is what
+  nine independent runs paid in commission and swap. They use different balances
+  and overlapping periods, so it is not one account's P&L and is never described
+  as a return.
 
 ---
 

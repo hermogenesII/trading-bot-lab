@@ -1,7 +1,8 @@
 # Published videos
 
 The videos are hosted on YouTube and Facebook. This file is the index: one row
-per episode, pointing at the frozen run the episode is built from.
+per episode, pointing at the frozen run — or, for a multi-run film, the manifest
+that names every run — the episode is built from.
 
 A published episode is **not** stored in this repo. `out/` is local scratch and
 is gitignored. What is stored here is the evidence — the frozen run, its
@@ -10,6 +11,7 @@ is gitignored. What is stored here is the evidence — the frozen run, its
 | # | Episode | Run | YouTube | Facebook | Published |
 |---|---|---|---|---|---|
 | 01 | 20/50 EMA Cross · EUR/USD H1 · 2024 | [`lab/bots/TrendRiderBot/repro/2024-eurusd-h1/`](../lab/bots/TrendRiderBot/repro/2024-eurusd-h1/) | — | — | — |
+| 02 | 7 strategies, 1 coin flip · 9 runs · 2015–2025 | [`video/summaries/all-runs.json`](summaries/all-runs.json) | — | — | — |
 
 Links are filled in when an episode goes live, together with the README Watch
 table.
