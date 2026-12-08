@@ -23,6 +23,8 @@ not to repeat.
 **Rules.**
 
 - One `running` row per bot. Parallel runs are allowed only on different bots.
+- A **sweep** may mark up to three queued rows as one batch and run them in order; the
+  batch and order are fixed before the first run and results do not change later rows.
 - Move a row to `running` only after the pre-registration exists with gates.
 - Append; never rewrite a completed row. Every attempt stays, including failures.
 - Only a `candidate` may see the held-out period.

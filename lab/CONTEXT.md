@@ -18,7 +18,10 @@ session.** It owns the frozen 2024 run, the capture frames and the render script
 ## 1. Non-negotiables
 
 - **Demo only.** No live account, no real money, ever, in this lab.
-- **One bot + one configuration family per session.** A second idea gets a second session.
+- **One bot + one configuration family per run.** A second idea normally gets a second
+  session. A declared **sweep** may run up to three independent bots sequentially in one
+  session; each is pre-registered before its run, frozen before the next starts, and no
+  result may change a later strategy (`sessions/sweep.md`).
 - **Freeze before you analyse.** A number that is not in a `repro/` folder does not exist.
 - **Judge out of sample.** Tuning data is not evidence.
 - **Report failures.** A rejected bot is a result.

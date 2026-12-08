@@ -1,8 +1,8 @@
 # Sessions
 
-The lab is designed to run in parallel: one session per bot, plus one lab-ops session
-and one review session. Each session works in the same folder but owns a different bot,
-so the cTrader report folders do not collide.
+The lab is designed to run in parallel: one session per bot (or one declared sweep of
+up to three bots), plus one lab-ops session and one review session. Each session works in
+the same folder but owns a different bot, so the cTrader report folders do not collide.
 
 ## The thread types
 
@@ -13,6 +13,7 @@ so the cTrader report folders do not collide.
 | `campaign.md` | One parameter grid | Pre-registered configs → screen → OOS → scorecard. |
 | `basket.md` | One pair universe | One canonical bot across many pairs → aggregate verdict. |
 | `queue.md` | Next from the ledger | Take the next queued strategy, run it, update `research/strategies.md`. |
+| `sweep.md` | A declared batch | Run up to three independent strategies sequentially in one session. |
 | `review.md` | Independent reviewer | Recompute a frozen run and try to break the claim. |
 
 Another thread type lives next door: the **video session**, in

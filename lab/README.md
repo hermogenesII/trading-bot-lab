@@ -20,10 +20,13 @@ connected without copy-pasting context between chats.
 | Lab operations | `lab/` + a lab-ops session | Shared tools, protocol, index |
 | Verification | any frozen `repro/` folder + a review session | Independent check before a claim |
 
-One session = one bot + one configuration family. A second idea gets a second session.
-Don't run five bots in one chat: cTrader overwrites a bot's `report.html` on every run,
-and mixed context is how stale numbers get quoted. A parameter grid is one campaign, not
-five sessions; the runner keeps the provenance.
+One run = one bot + one configuration family. A second idea normally gets a second
+session. A **sweep session** (`sessions/sweep.md`) may run up to three independent bots
+sequentially in one thread, but each bot is separate, pre-registered before its run,
+frozen before the next starts, and no result may change a later strategy. Don't run five
+bots in one chat ad hoc: cTrader overwrites a bot's `report.html` on every run, and mixed
+context is how stale numbers get quoted. A parameter grid is one campaign, not five
+sessions; the runner keeps the provenance.
 
 ## Start here
 
@@ -66,6 +69,7 @@ lab/
     campaign.md              # one pre-registered parameter grid
     basket.md                # one pre-registered pair universe
     queue.md                 # take the next strategy from the ledger
+    sweep.md                 # run a declared batch of independent strategies
     review.md                # independent reviewer
   bots/<BotName>/
     README.md                # hypothesis, rules, settings, verdict

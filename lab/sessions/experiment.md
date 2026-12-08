@@ -23,7 +23,7 @@ Falsification test:
 Rules:
 
 - One bot + one configuration family in this session. If I ask for a second idea, tell me
-  to open a new session.
+  to open a new session — or switch to `sweep.md` for a pre-declared batch.
 - Demo only. Never real money.
 - Do not modify ../video/. That is the video pipeline.
 - The loop is automated. One run:
