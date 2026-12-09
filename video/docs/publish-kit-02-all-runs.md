@@ -4,8 +4,14 @@ Every number below is read from `video/summaries/all-runs.json` and the nine
 frozen run folders it names. If a run is re-frozen, re-render and update this
 file from the manifest — do not hand-type.
 
-**Published:** not yet — record the URLs here and in
-[`../published.md`](../published.md) when it goes live.
+> **SHELVED — not for publication.** The format was rejected: one episode covers
+> one strategy, not a ladder of nine runs. The film, the manifest and every number
+> below are still valid and still build (see *Files*); they are kept as the
+> evidence behind the decision, not as an upload. Do not post it, and do not fill
+> a `published.md` row for it. The cost arithmetic in this kit is reusable in any
+> single-strategy film whose run lost before costs.
+
+**Published:** never — see the note above.
 
 ---
 

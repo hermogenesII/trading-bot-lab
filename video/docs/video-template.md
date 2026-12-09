@@ -189,7 +189,13 @@ manifest of frozen folders (below) and has no chart band to crop.
 
 ---
 
-## The multi-run film (`summary.py`)
+## The multi-run film (`summary.py`) — prototype, not a format
+
+**Not a publishing shape.** The publishing rule is one episode, one strategy: the
+viewer must be able to open the frozen run behind the numbers on screen, and a
+ladder of nine runs has no such folder. This renderer and its film exist as a
+prototype for the cost argument (and its numbers are still quoted, with the source
+named, when a single run's bill is the story). Do not build an upload from it.
 
 Episode 01 follows one run frame by frame. The second shape is a card sequence
 over the whole record, for a film whose subject is the comparison rather than one
@@ -406,9 +412,10 @@ decoded frames are bit-identical. The frame content is exact.
   a break-even run.
 - **`report.html` is required** for the equity curve. A folder with only
   `summary.json` and `trades.csv` is not enough to render.
-- **The multi-run film is silent and static.** 1,266 frames, 52.75 s, cards that
-  fade in and a ladder that builds one row at a time. There is no audio track, by
-  the same rule as episode 01; a music bed is added at upload, not in the renderer.
+- **The multi-run film is a prototype.** 1,266 frames, 52.75 s, cards that fade in
+  and a ladder that builds one row at a time. It carries the same score shape as
+  episode 01 — signature, one note per row, surf — because it was built before the
+  one-strategy rule was set. It is not an upload.
 - **Sums across runs are spend, not a portfolio.** The €12,881 cost total is what
   nine independent runs paid in commission and swap. They use different balances
   and overlapping periods, so it is not one account's P&L and is never described

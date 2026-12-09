@@ -11,7 +11,15 @@ is gitignored. What is stored here is the evidence — the frozen run, its
 | # | Episode | Run | YouTube | Facebook | Published |
 |---|---|---|---|---|---|
 | 01 | 20/50 EMA Cross · EUR/USD H1 · 2024 | [`lab/bots/TrendRiderBot/repro/2024-eurusd-h1/`](../lab/bots/TrendRiderBot/repro/2024-eurusd-h1/) | — | — | — |
-| 02 | 7 strategies, 1 coin flip · 9 runs · 2015–2025 | [`video/summaries/all-runs.json`](summaries/all-runs.json) | — | — | — |
+| 02 | 7 strategies, 1 coin flip · 9 runs · 2015–2025 | [`video/summaries/all-runs.json`](summaries/all-runs.json) | — | — | **shelved** |
+
+**One episode, one strategy.** A film follows a single frozen run, so a viewer
+can open the folder behind the numbers on screen. Episode 02 was built as a
+nine-run ladder and then rejected for exactly that reason — the ladder is a
+summary of seven strategies, and there is no single run behind it. The build and
+its numbers are kept (`docs/publish-kit-02-all-runs.md`) as the evidence for the
+decision; it is not an upload. The next episodes follow single strategies, in the
+shape of episode 01: `lab/bots/<Bot>/repro/<symbol>-<tf>-<year>`.
 
 Links are filled in when an episode goes live, together with the README Watch
 table.

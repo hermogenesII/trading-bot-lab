@@ -19,8 +19,10 @@ trading-bot-lab/
 |---|---|
 | 20/50 EMA Cross · EUR/USD 2024 | Publishing soon — links will be added here |
 
-Videos live on YouTube and Facebook, not in this repo. Each one links back here
-so the run behind it can be checked. Index of every episode:
+One episode, one strategy: a film follows a single frozen run, so the folder
+behind the numbers is always openable. Videos live on YouTube and Facebook, not
+in this repo. Each one links back here so the run behind it can be checked.
+Index of every episode, including the ones shelved, in
 [`video/published.md`](video/published.md).
 
 ## The first result: "20/50 EMA Cross", EUR/USD H1, 2024
