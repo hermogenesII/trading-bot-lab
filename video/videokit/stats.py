@@ -149,6 +149,21 @@ def wide_ticks(lo, hi):
     return sorted(values)
 
 
+# Bars per calendar day for the timeframes the lab uses. The chart band shows a
+# fixed number of captured bars, so converting that to days needs the timeframe:
+# 504 H1 bars is 21 days, the same 504 bars at H4 is 84. A hard-coded 24 put the
+# date ruler three weeks out on anything that was not H1.
+BARS_PER_DAY = {
+    "M1": 1440.0, "M2": 720.0, "M5": 288.0, "M10": 144.0, "M15": 96.0,
+    "M30": 48.0, "H1": 24.0, "H2": 12.0, "H4": 6.0, "H6": 4.0,
+    "H8": 3.0, "H12": 2.0, "D1": 1.0,
+}
+
+
+def bars_per_day(timeframe, fallback=24.0):
+    return BARS_PER_DAY.get(str(timeframe).upper(), fallback)
+
+
 def month_axis(start, end):
     """Five (fraction, label) stops across the period.
 

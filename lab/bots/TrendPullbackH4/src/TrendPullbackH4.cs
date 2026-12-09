@@ -53,6 +53,19 @@ namespace cAlgo.Robots
         public double MaxSpreadPips { get; set; }
 
         // --------------------------------------------------------------------
+        // Content parameters (cosmetic; capture only, cannot move the numbers)
+        // --------------------------------------------------------------------
+
+        [Parameter("Capture Frames (visual backtest)", Group = "Content", DefaultValue = false)]
+        public bool CaptureFrames { get; set; }
+
+        [Parameter("Capture Every N Bars", Group = "Content", DefaultValue = 2, MinValue = 1)]
+        public int CaptureEveryNBars { get; set; }
+
+        [Parameter("Capture Folder (blank = ~/TrendPullbackCaptures)", Group = "Content", DefaultValue = "")]
+        public string CaptureFolder { get; set; }
+
+        // --------------------------------------------------------------------
         // Internals
         // --------------------------------------------------------------------
 
@@ -63,6 +76,26 @@ namespace cAlgo.Robots
         private AverageTrueRange _atr;
         private DateTime _lastClosedBar;
 
+        // --------------------------------------------------------------------
+        // Content: frame capture and entry markers. Cosmetic only - nothing in
+        // this block touches the order path, the sizing or the exits.
+        // --------------------------------------------------------------------
+
+        private struct PendingMarker
+        {
+            public bool IsBuy;
+            public int Index;
+            public double Price;
+        }
+
+        private string _captureDir;
+        private int _frameIndex;
+        private readonly System.Collections.Generic.List<PendingMarker> _pendingMarkers =
+            new System.Collections.Generic.List<PendingMarker>();
+        private int _markerSeq;
+        private int _emaFirst = -1;
+        private int _emaLast = -1;
+
         protected override void OnStart()
         {
             _fastEma = Indicators.ExponentialMovingAverage(Bars.ClosePrices, FastEmaPeriod);
@@ -70,8 +103,34 @@ namespace cAlgo.Robots
             _atr = Indicators.AverageTrueRange(AtrPeriod, MovingAverageType.Simple);
             _lastClosedBar = DateTime.MinValue;
 
+            _captureDir = string.IsNullOrWhiteSpace(CaptureFolder)
+                ? System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "TrendPullbackCaptures")
+                : CaptureFolder;
+
             Print("TrendPullbackH4 started on {0} {1} | Fast {2} / Slow {3} | ATR stop {4}x | Risk {5}%",
                 SymbolName, TimeFrame, FastEmaPeriod, SlowEmaPeriod, AtrStopMultiplier, RiskPercent);
+
+            if (CaptureFrames)
+                Print("Frame capture ON -> {0} (every {1} bars)", _captureDir, CaptureEveryNBars);
+        }
+
+        /// <summary>
+        /// Capture hook only. The strategy reads and trades in OnBarClosed; this
+        /// override exists so a frame is still saved on bars where the signal
+        /// handler returned early.
+        /// </summary>
+        protected override void OnBar()
+        {
+            if (!CaptureFrames || !Chart.IsVisible)
+                return;
+
+            if (Bars.Count % CaptureEveryNBars != 0)
+                return;
+
+            KeepChartScrolledToLatest();
+            FlushPendingMarkers();
+            DrawEmaWindow();
+            CaptureFrame();
         }
 
         protected override void OnBarClosed()
@@ -181,8 +240,11 @@ namespace cAlgo.Robots
                 (double?)null);
 
             if (result.IsSuccessful)
+            {
                 Print("{0} opened | {1} units | SL {2:F1} pips | signal close {3:F5}",
                     tradeType, volume, stopPips, Bars.ClosePrices[last]);
+                DrawEntryMarker(tradeType);
+            }
             else
                 Print("Order failed: {0}", result.Error);
         }
@@ -204,6 +266,145 @@ namespace cAlgo.Robots
                 units = Symbol.VolumeInUnitsMax;
 
             return units;
+        }
+
+        // --------------------------------------------------------------------
+        // Content: markers, EMA window, scroll, shot. Cosmetic only.
+        // --------------------------------------------------------------------
+
+        private void DrawEntryMarker(TradeType tradeType)
+        {
+            if (!Chart.IsVisible || Bars.Count == 0)
+                return;
+
+            bool isBuy = tradeType == TradeType.Buy;
+
+            // Anchor to the bar the trade opened on, not the live edge: the
+            // marker is painted at the next capture, by which time the chart
+            // may have scrolled.
+            int index = Bars.Count - 1;
+            double y = isBuy
+                ? Bars.LowPrices[index] - Symbol.PipSize * 5
+                : Bars.HighPrices[index] + Symbol.PipSize * 5;
+
+            if (CaptureFrames)
+            {
+                _pendingMarkers.Add(new PendingMarker { IsBuy = isBuy, Index = index, Price = y });
+                return;
+            }
+
+            PaintEntryMarker(index, isBuy, y);
+        }
+
+        private void PaintEntryMarker(int index, bool isBuy, double y)
+        {
+            _markerSeq++;
+            var icon = isBuy ? ChartIconType.UpArrow : ChartIconType.DownArrow;
+            var color = isBuy ? Color.Lime : Color.Red;
+            Chart.DrawIcon("entry_" + _markerSeq, icon, index, y, color);
+            Chart.DrawText("entryTxt_" + _markerSeq, isBuy ? "BUY" : "SELL", index, y, Color.White);
+        }
+
+        private void FlushPendingMarkers()
+        {
+            if (!Chart.IsVisible || _pendingMarkers.Count == 0)
+                return;
+
+            foreach (var marker in _pendingMarkers)
+                PaintEntryMarker(marker.Index, marker.IsBuy, marker.Price);
+
+            _pendingMarkers.Clear();
+        }
+
+        /// <summary>
+        /// At high visual speeds cTrader stops following the newest bar, which
+        /// freezes the picture while the clock keeps running.
+        /// </summary>
+        private void KeepChartScrolledToLatest()
+        {
+            try
+            {
+                int visibleBars = Chart.LastVisibleBarIndex - Chart.FirstVisibleBarIndex + 1;
+                if (visibleBars <= 1)
+                    return;
+
+                int firstBarIndex = Bars.Count - visibleBars;
+                if (firstBarIndex < 0)
+                    firstBarIndex = 0;
+
+                if (Chart.FirstVisibleBarIndex != firstBarIndex)
+                    Chart.ScrollXTo(firstBarIndex);
+            }
+            catch
+            {
+                // Chart scrolling is unavailable in some environments; ignore.
+            }
+        }
+
+        private void DrawEmaWindow()
+        {
+            int first = Chart.FirstVisibleBarIndex;
+            int last = Chart.LastVisibleBarIndex;
+            if (last - first < 2)
+                return;
+
+            if (_emaFirst >= 0)
+            {
+                for (int i = _emaFirst; i <= _emaLast; i++)
+                {
+                    Chart.RemoveObject("emaF_" + i);
+                    Chart.RemoveObject("emaS_" + i);
+                }
+            }
+
+            for (int i = first + 1; i <= last; i++)
+            {
+                if (i < SlowEmaPeriod)
+                    continue;
+
+                Chart.DrawTrendLine("emaF_" + i, i - 1, _fastEma.Result[i - 1],
+                    i, _fastEma.Result[i], Color.Orange, 2);
+                Chart.DrawTrendLine("emaS_" + i, i - 1, _slowEma.Result[i - 1],
+                    i, _slowEma.Result[i], Color.Blue, 2);
+            }
+
+            _emaFirst = first;
+            _emaLast = last;
+        }
+
+        /// <summary>
+        /// Saves the visible chart as a PNG. Only works in visual-mode
+        /// backtesting; silently skips otherwise.
+        /// </summary>
+        private void CaptureFrame()
+        {
+            if (!Chart.IsVisible)
+                return;
+
+            byte[] png;
+            try
+            {
+                png = Chart.TakeChartshot();
+            }
+            catch
+            {
+                return;
+            }
+
+            if (png == null)
+                return;
+
+            try
+            {
+                System.IO.Directory.CreateDirectory(_captureDir);
+                string path = System.IO.Path.Combine(_captureDir, string.Format("frame_{0:D6}.png", _frameIndex));
+                System.IO.File.WriteAllBytes(path, png);
+                _frameIndex++;
+            }
+            catch (Exception ex)
+            {
+                Print("Frame capture failed: {0}", ex.Message);
+            }
         }
 
         protected override void OnStop()

@@ -1,0 +1,10 @@
+{
+  "brand": "PULLBACK",
+  "strategy_label": "50/200 EMA PULLBACK",
+  "poster_title": "EMA PULLBACK",
+  "instrument": "EUR/USD",
+  "demo_label": "DEMO",
+  "source_label": "cTrader demo",
+  "hook": "a",
+  "verdict": {}
+}

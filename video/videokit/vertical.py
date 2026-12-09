@@ -29,7 +29,6 @@ BAND_Y = 380
 BAND_H = round(CROP_H * W / CROP_W)
 
 PX_PER_BAR = 4.33
-BARS_PER_DAY = 24.0
 
 EQ_CHART = (120, 880, 1010, 1520)
 EQ_RESULTS = (120, 1090, 1010, 1490)
@@ -113,7 +112,7 @@ def compose_chart(run, native, eq, done, t, frac, wr, pf, avg,
     d.line((0, BAND_Y - 1, W, BAND_Y - 1), fill=theme.LINE, width=1)
     d.line((0, BAND_Y + BAND_H, W, BAND_Y + BAND_H), fill=theme.LINE, width=1)
 
-    window_days = CROP_W / PX_PER_BAR / BARS_PER_DAY
+    window_days = CROP_W / PX_PER_BAR / stats.bars_per_day(run.timeframe)
     for fraction in (0.0, 0.34, 0.67, 1.0):
         x = 8 + fraction * (W - 16)
         when = stats.dt(t - (1 - fraction) * window_days * 86400000)
