@@ -1,0 +1,8 @@
+{
+  "film": "01",
+  "bed": "none",
+  "track": null,
+  "track_credit": null,
+  "track_gain_db": -6.0,
+  "note": "The bed slot for film 01. 'bed' is one of: none, air, waves, track. Film 01 ships with nothing under the clings: 114 orders in 43 s are already the whole texture. air and waves are built in; 'track' takes any file ffmpeg can read, at least as long as the film, and refuses to render without a non-empty track_credit. Change this file, re-run videokit/audio.py, re-mux - the picture never changes."
+}

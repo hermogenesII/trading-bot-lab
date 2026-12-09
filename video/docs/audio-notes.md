@@ -60,7 +60,7 @@ this score:
 | Event | Sound | Source | In the film |
 |---|---|---|---|
 | Film opens | C3–G3–C5 sting over a 55 Hz hit, identical in every film | constant | yes |
-| Whole film | surf: swell every 7.5 s, foam on the crest, 45–1500 Hz body | constant | **cut** |
+| Whole film | surf: swell every 7.5 s, foam on the crest, 45–1500 Hz body | constant | **cut** in 01, yes in 02 |
 | Position added (buy) | metallic cling at G6, 160 ms, panned left | `trade.entry` | yes |
 | Position closed (sell) | the same cling a fifth lower at C6, 150 ms, panned right | `trade.entry` | yes |
 | Trade closes (opt-in) | C5 win / C3 loss, amplitude by size | `run.trades` | off |
@@ -84,9 +84,20 @@ second rhythm, and the one that carries no information. Cutting it takes the
 film's low end from 6% to 0% of its energy, and the strongest envelope
 periodicity in the chart window moves from a tempo to the trades' own spacing.
 
-The surf replaces the old noise floor because the hiss answered "don't let the
-gaps feel like a dropout" and nothing else. A swell does the same job and gives
-the ear a floor to hear the clings against without ever suggesting a beat.
+The surf replaced the old noise floor in film 02 because the hiss answered "don't
+let the gaps feel like a dropout" and nothing else. In film 01 it went too: nine
+events in 52 seconds is sparse enough to need a floor, 114 events in 43 seconds is
+not, and a swell is a slow rhythm competing with a fast one.
+
+### The bed is a slot, not a constant
+
+`video/audio/film-01.json` and `film-02.json` decide what sits under the clings:
+`none`, `air`, `waves`, or `track` (any file ffmpeg can read, which must be at
+least as long as the film and must carry a `track_credit`). Film 01 is `none`
+today and is the placeholder for whatever replaces it; film 02 is `waves`. The
+point of the file is that the decision can be revisited — a track, a licence, a
+credit — without editing `audio.py`, and that the credit travels with the choice.
+`video/audio/README.md` has the fields and the rebuild steps.
 
 ## The stems
 

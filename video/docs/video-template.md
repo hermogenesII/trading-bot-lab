@@ -270,12 +270,25 @@ seconds and needs nothing.
    adds peak at 1,570 Hz, closes at 1,049 Hz; only 2 of 56 add windows and 6 of
    58 close windows read as the wrong pitch. `--orders single` and
    `--orders drum` keep the rejected alternatives.
-**A bed is optional, and for film 01 it is off.** `waves()` still renders surf —
-body 45–1500 Hz, an irregular swell every 7.5 s (a slow sine plus a seeded random
-walk, so not metronomic), foam gated to the crest, a low rumble, independent noise
-left and right — and `air()` renders the old near-silent noise floor. Both are one
-flag away: `layers=("sting", "orders", "waves")` or `"air"`. Neither is in film 01,
-because a swell is a slow rhythm and the film already has a fast one.
+**A bed is optional, and for film 01 it is off.** What sits under the clings is
+now a per-film decision written as JSON, `video/audio/film-01.json` — a
+placeholder that can be filled later without touching the renderer:
+
+| `bed` | What it is | Ships in |
+|---|---|---|
+| `none` | the clings over silence | film 01 |
+| `air` | the near-silent noise floor, about −44 dB | — |
+| `waves` | the surf: an irregular swell every 7.5 s, foam on the crest, a low rumble | film 02 |
+| `track` | any file ffmpeg can read, mixed under the clings | — |
+
+A `track` is refused unless it is at least as long as the film and has a
+`track_credit` set, so nothing uncredited or looped can ship by accident. Edit the
+JSON, re-run `videokit/audio.py`, re-mux. `video/audio/README.md` has the fields
+and the three commands.
+
+Film 01 has 114 events in 43 seconds, so `none` is the honest answer: a swell is a
+slow rhythm and the film already has a fast one. Film 02 has nine events in 52
+seconds and needs a floor, so it keeps the surf.
 
 **Everything else is off, and deliberately.** The score can still make the 52 BPM
 chart clock, the month woodblocks, the caption and card hits and the riser — they

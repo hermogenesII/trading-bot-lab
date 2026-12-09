@@ -1,0 +1,8 @@
+{
+  "film": "02",
+  "bed": "waves",
+  "track": null,
+  "track_credit": null,
+  "track_gain_db": -6.0,
+  "note": "The bed slot for film 02. It keeps the surf because it is sparse: nine ladder rows and four bill ticks in 52 s, which is one event every six seconds - a floor is defensible there and is not in film 01. Set 'bed' to none to match film 01, or to track to put a credited file under it."
+}

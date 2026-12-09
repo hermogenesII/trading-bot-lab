@@ -8,19 +8,23 @@
         --video ../out/trendrider_2024_9x16_cut.mp4 \
         --out ../out/trendrider_2024_9x16_cut_sound.mp4
 
-Two films, two scores, and neither is a song. The score is two sounds and a bed:
+Two films, two scores, and neither is a song. The score is two sounds, and an
+optional bed read from video/audio/film-<n>.json:
 
 1. **The signature.** C3-G3-C5 on struck bars over a 55 Hz hit, at the top of the
    hook. Identical in every film - that repetition is the whole point.
 2. **The order clings.** One per order, at the frame the order appears: G6 when a
    position is added, C6 when one is closed, a fifth apart. 114 orders on film
    01: 56 adds, 58 closes.
-A bed is optional and, for film 01, absent. The surf in `waves()` - an irregular
-swell every 7.5 s, foam on the crest, a low rumble, independent noise left and
-right - is still there for the sparse film, but it is not in film 01: 114 clings
-in 43 seconds are already the whole texture, and anything continuous on top of
-them is an element the picture does not contain. `layers=("sting","orders")` is
-the film; `--` add "waves" or "air" to put a floor under it.
+
+3. **The bed.** Decided per film by `video/audio/film-01.json` - "none", "air",
+   "waves", or "track" (any file, credited). Film 01 is "none": 114 clings in 43
+   seconds are already the whole texture, and anything continuous on top of them
+   is an element the picture does not contain. The surf in `waves()` - an
+   irregular swell every 7.5 s, foam on the crest, a low rumble, independent
+   noise left and right - is still there for film 02, which is sparse enough to
+   need a floor. Both `air` and `waves` are also reachable as a layer,
+   `layers=("sting","orders","waves")`, which is how the auditions render them.
 
 That is the shipped arrangement (`LAYERS_SIMPLE`). The 52 BPM chart clock, the
 month woodblocks, the caption and card hits and the riser are still in the file
@@ -47,6 +51,7 @@ duration. If a card length changes, the score fails loudly instead of drifting.
 
 import argparse
 import bisect
+import json
 import os
 import re
 import subprocess
@@ -75,6 +80,9 @@ WIN_NOTE = 523.25            # C5, the high end
 REPO = Path(_HERE).parents[1]
 DEFAULT_RUN = REPO / "lab/bots/TrendRiderBot/repro/2024-eurusd-h1"
 DEFAULT_MANIFEST = REPO / "video/summaries/all-runs.json"
+# Where a bed goes, as data: one JSON per film, so a track can be swapped in
+# without touching this file.
+SPEC_DIR = REPO / "video/audio"
 
 
 # ---------------------------------------------------------------- primitives
@@ -579,7 +587,7 @@ def score_01(run, dur, outcomes=False, orders="pair", only=None, layers=None):
     return left, right
 
 
-def score_02(facts, dur):
+def score_02(facts, dur, bed="waves"):
     c = film02_cues(facts, dur)
     left = np.zeros(int(round(dur * SR)))
     right = np.zeros_like(left)
@@ -589,7 +597,10 @@ def score_02(facts, dur):
     # hook. That repetition is the point — it is the only thing the two films
     # are required to share.
     sting(mono, c["hook"], amp=0.070)
-    waves(left, right, 0.0, dur, seed=20250101)
+    if bed == "waves":
+        waves(left, right, 0.0, dur, seed=20250101)
+    elif bed == "air":
+        air(mono, 0.0, dur, amp=0.010, seed=20250101)
 
     # One note per ladder row as it lands. The single gross-positive run is the
     # only bright note in the film, and it is the only one that gets one. These
@@ -697,6 +708,64 @@ def duration_of(video):
     return float(out)
 
 
+def load_spec(path):
+    """The bed slot for one film.
+
+    `bed` is one of:
+
+    - "none"   no bed at all
+    - "air"    the near-silent noise floor
+    - "waves"  the surf
+    - "track"  an external file, mixed under the clings
+
+    The point of the file is that this is a decision, not a constant: changing
+    the bed later is editing JSON, and the credit travels with the choice. A
+    "track" spec with no credit is refused - nothing uncredited ships.
+    """
+    with open(path) as f:
+        spec = json.load(f)
+    bed = spec.get("bed", "none")
+    if bed not in ("none", "air", "waves", "track"):
+        raise SystemExit(f"{path}: bed must be none, air, waves or track, "
+                         f"got {bed!r}")
+    if bed == "track":
+        if not spec.get("track"):
+            raise SystemExit(f"{path}: bed is 'track' but no track path is set")
+        if not spec.get("track_credit"):
+            raise SystemExit(f"{path}: bed is 'track' but track_credit is empty")
+    return spec
+
+
+def decode_track(path, dur, gain_db=0.0):
+    """Any file ffmpeg can read, as 48 kHz stereo, trimmed to the film.
+
+    A track shorter than the film is refused rather than looped: a loop seam in
+    a 56 s film is a click nobody will debug later.
+    """
+    try:
+        raw = subprocess.run(
+            ["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le",
+             "-acodec", "pcm_f32le", "-ac", "2", "-ar", str(SR), "-"],
+            capture_output=True, check=True,
+        ).stdout
+    except subprocess.CalledProcessError as e:
+        said = (e.stderr or b"").decode("utf-8", "replace").strip().splitlines()
+        raise SystemExit(f"{path}: ffmpeg could not read it"
+                         + (f" - {said[-1]}" if said else ""))
+    x = np.frombuffer(raw, dtype="<f4").astype(np.float64).reshape(-1, 2)
+    if len(x) == 0:
+        raise SystemExit(f"{path}: decoded to nothing")
+    tap = len(x) / SR
+    if tap + 1e-6 < dur:
+        raise SystemExit(f"{path}: {tap:.1f} s, film is {dur:.1f} s - "
+                         "give a longer cut, do not loop it")
+    x = x[:int(round(dur * SR))] * 10 ** (gain_db / 20.0)
+    fade = min(len(x) // 2, int(0.05 * SR))
+    x[:fade] *= np.linspace(0.0, 1.0, fade)[:, None]
+    x[-fade:] *= np.linspace(1.0, 0.0, fade)[:, None]
+    return x[:, 0].copy(), x[:, 1].copy()
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--film", required=True, choices=("01", "02"))
@@ -715,26 +784,43 @@ def main():
     ap.add_argument("--orders", default="pair", choices=("pair", "single", "drum"),
                     help="order voices: pair (G6 add / C6 close, the default), "
                          "single (G6 both ways), drum (the rejected shut)")
+    ap.add_argument("--spec", default=None,
+                    help="bed spec; defaults to video/audio/film-<n>.json")
     args = ap.parse_args()
 
     dur = args.dur or (duration_of(args.video) if args.video else None)
     if dur is None:
         raise SystemExit("give --dur or --video")
 
+    spec_path = args.spec or str(SPEC_DIR / f"film-{args.film}.json")
+    spec = load_spec(spec_path) if os.path.exists(spec_path) else {}
+    bed = spec.get("bed")
+
     if args.film == "01":
         run = Run.load(args.run)
         cues = film01_cues(run, dur)
-        left, right = score_01(run, dur, outcomes=args.outcomes, orders=args.orders)
+        layers = None
+        if bed and bed != "track":
+            layers = tuple(LAYERS_SIMPLE) + ((bed,) if bed != "none" else ())
+        left, right = score_01(run, dur, outcomes=args.outcomes,
+                               orders=args.orders, layers=layers)
         print(f"film 01: {len(run.trades)} trades, {len(cues['events'])} closed, "
               f"{len(cues['entries'])} orders, {len(cues['beats'])} caption hits")
     else:
         facts = summary.load(args.manifest)
         cues = film02_cues(facts, dur)
-        left, right = score_02(facts, dur)
+        left, right = score_02(facts, dur, bed=bed or "waves")
         bright = sum(1 for _, e in cues["rows"] if e.gross > 0)
         print(f"film 02: {facts.runs} runs, {bright} bright, "
               f"{len(cues['rows'])} rows")
 
+    if bed == "track":
+        tl, tr = decode_track(spec["track"], dur, spec.get("track_gain_db", -6.0))
+        left = left + tl
+        right = right + tr
+        print(f"track: {spec['track']}  ({spec['track_credit']})")
+
+    print(f"bed: {bed or 'default'}  ({os.path.relpath(spec_path, str(REPO))})")
     wav = args.wav or os.path.join(tempfile.gettempdir(), f"score_{args.film}.wav")
     write_wav(wav, left, right)
     lufs = normalise(wav)
