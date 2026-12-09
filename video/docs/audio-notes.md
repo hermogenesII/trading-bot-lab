@@ -60,7 +60,7 @@ this score:
 | Event | Sound | Source | In the film |
 |---|---|---|---|
 | Film opens | C3–G3–C5 sting over a 55 Hz hit, identical in every film | constant | yes |
-| Whole film | surf: swell every 7.5 s, foam on the crest, 45–1500 Hz body | constant | yes |
+| Whole film | surf: swell every 7.5 s, foam on the crest, 45–1500 Hz body | constant | **cut** |
 | Position added (buy) | metallic cling at G6, 160 ms, panned left | `trade.entry` | yes |
 | Position closed (sell) | the same cling a fifth lower at C6, 150 ms, panned right | `trade.entry` | yes |
 | Trade closes (opt-in) | C5 win / C3 loss, amplitude by size | `run.trades` | off |

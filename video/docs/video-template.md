@@ -250,8 +250,10 @@ python3 videokit/audio.py --film 02 --video ../out/summary_all_runs_9x16.mp4 \
 | 01 | 56.50 | chart cut 1.83 · caption beats 18.35 / 39.08 / 42.33 · hold 45.17 · result 46.0 · end 53.0 |
 | 02 | 52.75 | hook 2.46 · ladder 8.75 (one row every 1.167) · bill 22.75 · exception 30.75 · verdict 39.75 · end 47.25 |
 
-**The score is two sounds and a bed.** Nothing else ships. Film 01 uses all
-three; film 02 uses the signature and the surf, and its own row notes.
+**The score is two sounds.** Nothing else ships in film 01: the signature and the
+clings, over silence. Film 02 keeps the signature, the surf and its own row notes,
+because nine events in 52 seconds needs a floor; film 01 has 114 events in 43
+seconds and needs nothing.
 
 1. **The signature.** Three struck notes — C3, G3, C5 — over a 55 Hz hit, at the
    top of the hook. 1.1 s. It is the same in every film, which is what makes it a
@@ -268,11 +270,12 @@ three; film 02 uses the signature and the surf, and its own row notes.
    adds peak at 1,570 Hz, closes at 1,049 Hz; only 2 of 56 add windows and 6 of
    58 close windows read as the wrong pitch. `--orders single` and
    `--orders drum` keep the rejected alternatives.
-3. **The surf.** A bed, not a clock: body 45–1500 Hz with an irregular swell every
-   7.5 s, foam gated to the crest, a low rumble under it, and independent noise
-   left and right. Swell is a slow sine plus a seeded random walk, so it is not
-   metronomic. It carries no pulse and no pitch, and it is about 6 dB under the
-   clings.
+**A bed is optional, and for film 01 it is off.** `waves()` still renders surf —
+body 45–1500 Hz, an irregular swell every 7.5 s (a slow sine plus a seeded random
+walk, so not metronomic), foam gated to the crest, a low rumble, independent noise
+left and right — and `air()` renders the old near-silent noise floor. Both are one
+flag away: `layers=("sting", "orders", "waves")` or `"air"`. Neither is in film 01,
+because a swell is a slow rhythm and the film already has a fast one.
 
 **Everything else is off, and deliberately.** The score can still make the 52 BPM
 chart clock, the month woodblocks, the caption and card hits and the riser — they
@@ -311,9 +314,11 @@ are in `docs/audio-notes.md`. The three decisions that matter here:
 - **Struck bars, not sines.** Pure sines test as unpleasant and are exactly what
   hums. The notes are marimba bars with inharmonic partials, so they decay to
   nothing and read as an instrument.
-- **No pulse of our own.** The rhythm should be the trades, not the edit. A tempo
-  makes a losing run feel like a montage; the surf gives the ear a floor to hear
-  the clings against without telling it when to nod.
+- **No pulse of our own, and no music.** The rhythm should be the trades, not the
+  edit. A 52 BPM pulse made the film read as a drum part; a music bed measured
+  0.068 median against a cling that peaks at 0.09 and decays in 75 ms, so the
+  clings would have to be pushed up ~6 dB to survive it — and 114 of them that
+  loud in 43 seconds is an alarm, not a score.
 
 To hear any layer alone, or to settle "which sound is that", render the stems:
 `python3 videokit/stems.py` writes one file per layer, at the balance it has in
@@ -323,8 +328,9 @@ Two mix notes:
 
 - **Nothing sustains and nothing repeats.** Detuned pads beat against each other
   and their tails overlapped at every section boundary; that is the echo the
-  first version was accused of. The surf is the only continuous element and its
-  level moves, so it reads as a room rather than a drone.
+  first version was accused of. In film 01 the only continuous element is the
+  noise floor at about −44 dB, which is below the threshold of "a thing"; in film
+  02 the surf moves in level so it reads as a room rather than a drone.
 - **Gain to about −18 LUFS, peaks limited only above 0.72.** Loudnorm pumps a
   sparse bed. The script measures with `ebur128`, applies one gain, and curves
   only the peaks into the ceiling so the notes stay linear. A sparse score lands

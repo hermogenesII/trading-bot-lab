@@ -11,7 +11,9 @@ layer can always be re-heard instead of argued about from memory.
 
 | variant | what it is |
 |---|---|
-| `layers` | the shipping score: sting, surf, one cling per order (G6 add / C6 close) |
+| `layers` | the shipping score: sting and one cling per order, over silence |
+| `layers_air` | the same, with a near-silent noise floor (-44 dB) so the gaps are not dead |
+| `layers_surf` | the same, with the surf bed - the version that got rejected |
 | `layers_full` | the previous arrangement: same, plus the 52 BPM clock, months and card hits |
 | `layers_closes` | the same, plus a C5/C3 note on every closed trade |
 | `layers_single` | the same, but G6 for every order — direction only in the pan |
@@ -531,8 +533,13 @@ def cinematic(run, dur):
     return left, right
 
 
+AIR = ("sting", "orders", "air")
+SURF = ("sting", "orders", "waves")
+
 VARIANTS = {
     "layers": lambda run, dur: audio.score_01(run, dur),
+    "layers_air": lambda run, dur: audio.score_01(run, dur, layers=AIR),
+    "layers_surf": lambda run, dur: audio.score_01(run, dur, layers=SURF),
     "layers_full": lambda run, dur: audio.score_01(run, dur, layers=audio.LAYERS_FULL),
     "layers_closes": lambda run, dur: audio.score_01(run, dur, outcomes=True),
     "layers_single": lambda run, dur: audio.score_01(run, dur, orders="single"),

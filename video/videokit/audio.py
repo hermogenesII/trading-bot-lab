@@ -15,9 +15,12 @@ Two films, two scores, and neither is a song. The score is two sounds and a bed:
 2. **The order clings.** One per order, at the frame the order appears: G6 when a
    position is added, C6 when one is closed, a fifth apart. 114 orders on film
    01: 56 adds, 58 closes.
-3. **The surf.** An irregular swell every 7.5 s, foam on the crest, a low rumble
-   beneath, independent noise left and right. No pulse, no pitch, and it sits
-   about 6 dB under the clings.
+A bed is optional and, for film 01, absent. The surf in `waves()` - an irregular
+swell every 7.5 s, foam on the crest, a low rumble, independent noise left and
+right - is still there for the sparse film, but it is not in film 01: 114 clings
+in 43 seconds are already the whole texture, and anything continuous on top of
+them is an element the picture does not contain. `layers=("sting","orders")` is
+the film; `--` add "waves" or "air" to put a floor under it.
 
 That is the shipped arrangement (`LAYERS_SIMPLE`). The 52 BPM chart clock, the
 month woodblocks, the caption and card hits and the riser are still in the file
@@ -472,8 +475,8 @@ def film02_cues(facts, dur):
 
 # ---------------------------------------------------------------- scores
 
-# What the films ship: a mark, the orders, and a bed with no pulse.
-LAYERS_SIMPLE = ("sting", "waves", "orders")
+# What film 01 ships: the mark and the orders, over silence. No bed.
+LAYERS_SIMPLE = ("sting", "orders")
 # Everything the score can do, including the clock and the card hits.
 LAYERS_FULL = ("sting", "waves", "clock", "orders", "closes", "months",
                "beats", "cards")

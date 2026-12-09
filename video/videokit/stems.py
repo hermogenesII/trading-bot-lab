@@ -47,8 +47,9 @@ STEMS = [
      "One cling per order. G6 when a position is added, C6 when it is closed. "
      "This is the only event the film makes, 114 times.", True),
     ("03-surf", "waves",
-     "The bed: surf with no pulse. Swells every 7.5 s, decorrelated left and "
-     "right, foam only where a wave breaks.", True),
+     "CUT for film 01. Surf with no pulse: a swell every 7.5 s, foam on the "
+     "crest, independent noise left and right. Still available for film 02, "
+     "which is sparse enough to need a floor.", False),
     ("04-clock", "clock",
      "REMOVED. The 52 BPM low hit that ran under the whole chart. This is the "
      "drum, and the only layer that repeats on a beat.", False),
