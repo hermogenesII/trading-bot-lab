@@ -53,6 +53,7 @@ Sessions are independent and do not share chat context. The handoff is:
 | `lab/sessions/` | the prompts that define each session type |
 | `video/docs/video-template.md` | the run-folder contract and CLI |
 | `video/docs/publish-kit-2024.md` | ready-to-post copy |
+| `video/docs/channel.md` | channel name, handle, and how the art is generated |
 | `video/published.md` | index of published videos and where they live |
 
 Before starting work in either folder, read the relevant file above. Before
