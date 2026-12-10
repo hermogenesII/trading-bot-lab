@@ -24,7 +24,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
-from . import stats, theme
+from . import barchart, stats, theme
 
 
 @dataclass
@@ -124,6 +124,10 @@ def _frames(root, meta):
     `frames/` wins when present because it is what a fresh capture produces.
     Otherwise the packed `frames.mkv` is unpacked once into `.frames/` (which a
     run folder gitignores, so it never collides with a capture).
+
+    A run with `bars.csv` and no capture needs neither: the chart is drawn from
+    the platform's own bars (see `videokit.barchart`). That is the path that
+    works without a GUI backtest in visual mode.
     """
     candidates = []
     if meta.get("frames"):
@@ -151,10 +155,21 @@ def _frames(root, meta):
         if found:
             return found
 
+    bars = root / "bars.csv"
+    if bars.exists():
+        return barchart.Frames(
+            barchart.Bars.load(bars),
+            meta.get("_start"),
+            meta.get("_end"),
+            every=int(meta.get("frame_every", 2)),
+            trades=meta.get("_trades", ()),
+        )
+
     raise SystemExit(
-        "no capture frames found. A run folder needs either\n"
+        "no chart data found. A run folder needs one of\n"
         f"  {root / 'frames'}/frame_*.png\n"
         f"  {root / 'frames.mkv'}  (packed lossless capture)\n"
+        f"  {root / 'bars.csv'}  (bars + platform EMA values)\n"
         "See video/docs/recapture-runbook.md."
     )
 
@@ -187,6 +202,9 @@ class Run:
         meta_path = root / "video.json"
         meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
 
+        start, end = cls._period(report)
+        meta["_start"], meta["_end"], meta["_trades"] = start, end, trades
+
         return cls(
             root=root,
             summary=summary,
@@ -197,6 +215,32 @@ class Run:
             frames=_frames(root, meta),
             meta=meta,
         )
+
+    @staticmethod
+    def _period(report):
+        block = report["main"]["testingPeriod"]
+        return stats.dt(block["startDate"]), stats.dt(block["endDate"])
+
+    # ---- chart frames ----------------------------------------------------
+
+    def frame_image(self, i):
+        """Frame `i` as an RGB image, from a capture or from the bars."""
+        if isinstance(self.frames, barchart.Frames):
+            return self.frames.image(i)
+        from PIL import Image
+
+        return Image.open(self.frames[i]).convert("RGB")
+
+    def frame_rows(self):
+        """(time, balance, closed trades) for every frame.
+
+        Both sources describe the same run, but only the drawn chart knows the
+        exact time of each frame, so it reads the balance at that bar instead of
+        interpolating across the period.
+        """
+        if isinstance(self.frames, barchart.Frames):
+            return stats.series_at(self.report, self.frames.times)
+        return stats.series(self.report, len(self.frames))
 
     # ---- result ----------------------------------------------------------
 
@@ -434,6 +478,25 @@ class Run:
 
     @property
     def strategy_params_full(self):
+        """The rule sentence at the foot of the results card.
+
+        A template in `video.json` can name the rule the bot actually trades
+        (`{fast_ema}/{slow_ema} pullback`, no reward target), but every number
+        in it is still read from the run's own parameters — the template only
+        chooses which ones to print and how to phrase them.
+        """
+        template = self.meta.get("params_line")
+        if template:
+            return template.format(
+                fast_ema=self.fast_ema,
+                slow_ema=self.slow_ema,
+                atr_period=self.atr_period,
+                atr_multiplier=self.atr_multiplier,
+                reward_risk=self.reward_risk,
+                risk_percent=self.risk_percent,
+                spread=theme.num(self.spread) if self.spread is not None else "\u2014",
+                demo=self.demo_label.lower(),
+            )
         return (
             f"{self.fast_ema}/{self.slow_ema} EMA cross  {theme.DOT}  "
             f"ATR({self.atr_period})\u00d7{self.atr_multiplier} stop  {theme.DOT}  "

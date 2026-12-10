@@ -39,7 +39,21 @@ A run folder must contain the freezer's output:
 | `report.html` | the frame-by-frame equity curve (the only place it exists) |
 | `parameters.cbotset` | EMA periods, ATR, R:R, risk — so the settings line is never typed |
 | `video.json` | presentation only: brand, label, instrument spelling, hook |
-| frames | cleaned `frame_*.png`, from `video.json:frames`, `./frames/`, or the default capture folder |
+| `bars.csv` | the bars and the platform's EMA values — the chart, without a screenshot |
+
+The chart band comes from either of two sources, and a run folder needs one:
+
+| Source | What it is |
+|---|---|
+| `frames/` or `frames.mkv` | a visual-mode capture, cropped and scrubbed |
+| `bars.csv` | the same chart, drawn from the bars the run loaded |
+
+`bars.csv` is `time,open,high,low,close,ema_fast,ema_slow`, written by
+`lab/tools/barchart/BarExport.cs` inside the same backtest range. It is the
+default now: no GUI, no screenshot of one machine, and the numbers on the chart
+are the platform's own `Indicators.ExponentialMovingAverage` values rather than
+a re-implementation of them. The film says the chart is a redraw of the run,
+not a screenshot of cTrader's window.
 
 Nothing else. If a value is not in one of those files, it does not go in the
 video.
@@ -425,7 +439,29 @@ decoded frames are bit-identical. The frame content is exact.
 
 ## Capturing the frames
 
-A run folder owns its own frames. Two forms, both in the run folder:
+Two ways to give a run folder a chart. Prefer the first.
+
+### From bars (`bars.csv`) — no GUI
+
+```bash
+# once per bot version, so the plugin can see the new build
+python3 lab/tools/labrun.py --robot BarExport --symbol EURUSD \
+    --timeframe h4 --start 2025-01-01 --end 2025-12-31 --build
+cp ~/BarExport/EURUSD-Hour4-*-*.csv <run>/bars.csv
+```
+
+`BarExport` loads the range, computes the two EMAs with
+`Indicators.ExponentialMovingAverage` inside the run, and writes the rows at
+every checkpoint and on stop. `videokit/barchart.py` then draws 2744x848 frames
+at the same geometry a capture had, so every layout works unchanged. 775 frames
+for a year of H4 at every 2 bars — 45 s of film, no screen recording.
+
+The rows start at the first bar cTrader loaded, which for a 50/200 bot is ~201
+bars of warm-up. The window therefore slides in over the first six seconds
+instead of being full at frame zero. That is the run's real history, not a
+cropping choice.
+
+### From a capture — when a screenshot is the point
 
 | Form | Use |
 |---|---|

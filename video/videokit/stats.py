@@ -1,5 +1,6 @@
 """Pure functions over a frozen run. No drawing, no file layout."""
 
+import calendar
 import datetime
 import math
 from collections import OrderedDict
@@ -7,9 +8,39 @@ from collections import OrderedDict
 import numpy as np
 
 
-def dt(ms):
+def dt(stamp):
     """cTrader millisecond timestamp -> naive UTC datetime."""
-    return datetime.datetime.utcfromtimestamp(ms / 1000)
+    return datetime.datetime.utcfromtimestamp(stamp / 1000)
+
+
+def ms(when):
+    """Naive UTC datetime -> cTrader millisecond timestamp."""
+    return calendar.timegm(when.timetuple()) * 1000
+
+
+def series_at(report, times):
+    """`series`, for frames whose time is known exactly.
+
+    A capture only knows the linear-time approximation used by `series`. A
+    chart drawn from bars knows which bar each frame shows, so the balance and
+    the closed-trade count are read at that bar instead of guessed between two
+    endpoints.
+    """
+    points = report["equity"]["points"]
+    ts = np.array([p["timestamp"] for p in points], dtype=float)
+    bal = np.array([p["balance"] for p in points], dtype=float)
+    closes = np.array(
+        [h["closeTime"] for h in report["history"]["items"]], dtype=float
+    )
+
+    out = []
+    for when in times:
+        t = ms(when)
+        idx = int(np.searchsorted(ts, t, side="right")) - 1
+        eq = float(bal[max(idx, 0)])
+        done = int((closes <= t).sum())
+        out.append((t, eq, done))
+    return out
 
 
 def series(report, n):

@@ -115,7 +115,22 @@ and needs a new registration. For a grid of configurations, use `tools/campaign.
 parameter set baked in, so the plugin's default-only behaviour is not a limitation.
 
 Use **non-visual** mode unless the test needs the chart. Visual mode is slower and only
-the video pipeline needs `Chart.TakeChartshot()`.
+the video pipeline used to need `Chart.TakeChartshot()`.
+
+**The video no longer needs the desktop app.** `tools/barchart/BarExport.cs` runs in the
+same range through the same plugin and writes `bars.csv` — the bars the run loaded plus
+the two EMA values `Indicators.ExponentialMovingAverage` produced inside that run. The
+renderer draws the chart band from it, so a film is reproducible without a screenshot:
+
+```bash
+/usr/bin/python3 lab/tools/labrun.py --robot BarExport --symbol EURUSD --timeframe h4 \
+  --start 2025-01-01 --end 2025-12-31
+cp ~/BarExport/EURUSD-Hour4-*.csv lab/bots/<Bot>/repro/<label>/bars.csv
+```
+
+New bots need one cTrader restart before the plugin can resolve them; existing bots hot
+reload after a build. If a sync-conflict sheet appears on launch, it blocks every
+Accessibility call until it is dismissed — the AX driver hangs rather than failing.
 
 Record every one of these in the run:
 

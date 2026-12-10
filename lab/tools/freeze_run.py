@@ -358,6 +358,29 @@ def write_monthly(out, monthly):
             w.writerow([key, m["trades"], m["wins"], m["win_rate_pct"], m["net"]])
 
 
+def write_cbotset(out, parameters, summary):
+    """The settings as cTrader would save them.
+
+    A run started through the LabRunner plugin records its parameters as
+    `params.json`, not as the `.cbotset` the Backtesting tab writes, so the
+    video's parameter line had nothing to read. Same values, same shape: this
+    only re-serialises what the plugin recorded, it does not invent settings.
+    """
+    path = os.path.join(out, "parameters.cbotset")
+    if os.path.exists(path):
+        return
+    document = {
+        "Chart": {
+            "Symbol": summary.get("symbol"),
+            "Period": str(summary.get("timeframe", "")).lower(),
+        },
+        "Parameters": {k: str(v) for k, v in (parameters or {}).items()},
+    }
+    with open(path, "w") as f:
+        json.dump(document, f, indent=2)
+        f.write("\n")
+
+
 def write_run_md(out, summary, report_path, source_path, run_folder):
     cur = CURRENCY.get(summary["currency"], summary["currency"] + " ")
     s = summary
@@ -493,6 +516,7 @@ def write_run_md(out, summary, report_path, source_path, run_folder):
     for name in (
         "report.html", "parameters.cbotset", "log.txt", "events.json",
         "params.json", "source.cs", "trades.csv", "monthly.csv", "summary.json",
+        "costprobe.json",
     ):
         if os.path.exists(os.path.join(out, name)):
             a(f"- `{name}`")
@@ -512,6 +536,7 @@ def main():
     ap.add_argument("--report", help="exact report.html; default: newest for the bot")
     ap.add_argument("--out", help="output folder; default: <bot>/repro/<label>")
     ap.add_argument("--balance", type=float, help="override starting capital")
+    ap.add_argument("--metadata-file", help="JSON artifact to include as costprobe.json")
     ap.add_argument("--force", action="store_true", help="overwrite an existing folder")
     args = ap.parse_args()
 
@@ -532,6 +557,22 @@ def main():
         )
     os.makedirs(out, exist_ok=True)
 
+    metadata_file = None
+    if args.metadata_file:
+        metadata_file = os.path.abspath(os.path.expanduser(args.metadata_file))
+        if not os.path.exists(metadata_file):
+            raise SystemExit(f"metadata JSON not found: {metadata_file}")
+        with open(metadata_file, encoding="utf-8") as f:
+            metadata = json.load(f)
+        if metadata.get("symbol") != summary["symbol"]:
+            raise SystemExit(
+                f"metadata symbol {metadata.get('symbol')!r} does not match "
+                f"report symbol {summary['symbol']!r}"
+            )
+        if metadata.get("trade", {}).get("success") is not True:
+            raise SystemExit("cost-probe JSON does not confirm a successful position")
+        shutil.copy2(metadata_file, os.path.join(out, "costprobe.json"))
+
     src_dir = os.path.dirname(report)
     for name in ("report.html", "parameters.cbotset", "log.txt", "events.json"):
         p = os.path.join(src_dir, name)
@@ -550,6 +591,7 @@ def main():
 
     write_trades(out, sorted(d["history"]["items"], key=lambda t: t["closeTime"]))
     write_monthly(out, summary["monthly"])
+    write_cbotset(out, parameters, summary)
 
     summary["report_path"] = report
     summary["run_folder"] = os.path.basename(src_dir.rstrip("/"))
@@ -565,7 +607,7 @@ def main():
     names = [
         "report.html", "parameters.cbotset", "log.txt", "events.json",
         "params.json", "source.cs", "trades.csv", "monthly.csv", "summary.json",
-        "RUN.md", "video.json",
+        "costprobe.json", "RUN.md", "video.json", "bars.csv",
     ]
     with open(os.path.join(out, "SHA256SUMS"), "w") as f:
         for name in names:

@@ -6,5 +6,6 @@
   "demo_label": "DEMO",
   "source_label": "cTrader demo",
   "hook": "a",
+  "params_line": "{fast_ema}/{slow_ema} EMA pullback  \u00b7  ATR({atr_period})\u00d7{atr_multiplier} stop  \u00b7  {risk_percent}% risk  \u00b7  {demo}",
   "verdict": {}
 }

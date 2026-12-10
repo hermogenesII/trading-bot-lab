@@ -402,7 +402,9 @@ def film01_cues(run, dur):
     cost_at = result_at + m.RESULT_FRAMES / m.FPS
     end_at = cost_at + m.COST_FRAMES / m.FPS
 
-    rows = stats.series(run.report, n)
+    # The chart knows the exact bar each frame shows, so an order lands on the
+    # frame that draws it. A capture only has the linear-time approximation.
+    rows = run.frame_rows()
     trades = run.trades
     events = []
     prev = 0
@@ -419,7 +421,7 @@ def film01_cues(run, dur):
     clock = [t for t, _, _ in rows]
     entries = []
     for trade in trades:
-        ms = trade.entry.timestamp() * 1000.0
+        ms = stats.ms(trade.entry)
         i = bisect.bisect_left(clock, ms)
         i = min(max(i, 0), n - 1)
         entries.append((chart_start + chart_dur * i / max(n - 1, 1), trade))

@@ -169,6 +169,14 @@
       "win_rate_pct": 40.0
     }
   },
+  "yearly": {
+    "2025": {
+      "trades": 75,
+      "net": -393.11,
+      "wins": 17,
+      "win_rate_pct": 22.7
+    }
+  },
   "green_months": 5,
   "total_months": 12,
   "best_month": {
@@ -207,9 +215,20 @@
     "profit_factor_match_report": true,
     "losing_streak_match_report": true
   },
-  "report_path": "~/cAlgo/Data/LabRunner/runs/20261206T092716Z-TrendPullbackH4/report.html",
-  "run_folder": "20261206T092716Z-TrendPullbackH4",
-  "source_path": "~/cAlgo/Sources/Robots/TrendPullbackH4/TrendPullbackH4/TrendPullbackH4.cs",
-  "source_sha256": "fb456e6a9893d82ec2d62c0b40edce7b56935660e73df0d599b037b3a2f42897",
-  "frozen_at_utc": "2026-12-06T09:27:46.351243Z"
+  "report_path": "/Users/hermogenesii/cAlgo/Data/LabRunner/runs/20261210T025819Z-TrendPullbackH4/report.html",
+  "run_folder": "20261210T025819Z-TrendPullbackH4",
+  "source_path": "/Users/hermogenesii/cAlgo/Sources/Robots/TrendPullbackH4/TrendPullbackH4/TrendPullbackH4.cs",
+  "source_sha256": "283ddf78370dd34c97c90b994f6302f5bc59f722dde3bb84c4535a501cd6ea06",
+  "parameters": {
+    "FastEmaPeriod": 50,
+    "SlowEmaPeriod": 200,
+    "AtrPeriod": 14,
+    "AtrStopMultiplier": 2,
+    "RiskPercent": 1,
+    "MaxSpreadPips": 2,
+    "CaptureFrames": false,
+    "CaptureEveryNBars": 2,
+    "CaptureFolder": ""
+  },
+  "frozen_at_utc": "2026-12-10T08:23:26.922501Z"
 }

@@ -1,122 +1,89 @@
-# Capture — Episode 02, TrendPullbackH4
+# Runbook — Episode 02, TrendPullbackH4
 
-> **Status: waiting on the visual run.** Everything else is ready. The run
-> folder has the numbers but no frames, and the chart band is a picture of the
-> cTrader chart, so it cannot be rendered until a visual backtest writes the
-> frames. This is the one step that needs the desktop app.
+> **Status: done without the desktop app.** Episode 02 was rebuilt from a
+> headless backtest plus a bar export; the chart band is drawn from the run's
+> own bars. No visual-mode run, no `Chart.TakeChartshot()`, no screen capture.
+> The three cuts are in `out/pullback_2025_*`. This doc records what was run, so
+> the next episode can repeat it in four commands instead of a click-path.
 
 Episode 02 is one strategy and one run: `50/200 EMA pullback`, EUR/USD H4, 2025,
-on the same €10,000 demo. The frozen folder is
+on a €10,000 demo. The frozen folder is
 `lab/bots/TrendPullbackH4/repro/2025-eurusd-h4/`.
 
-## Why the run has to be re-made
-
-`lab/tools/freeze_run.py` freezes whatever the report says, and the renderer
-reads only that folder. The old folder was frozen from a headless LabRunner run:
-correct numbers, no chart capture, and no `parameters.cbotset`. A visual run
-produces the frames *and* a fresh report; we then re-freeze from that report, so
-the numbers on screen and the picture on screen come from the same run.
-
-**Expect the numbers to move a little.** Spotware revises M1 history, so the
-trade path may differ by a few euros from the old folder (the same caveat
-`RUN.md` already carries). The episode quotes whatever the fresh run says — the
-copy is written after the re-freeze, not before. If the fresh run is no longer
-green before costs, the story changes and the kit is rewritten; nothing pretends.
-
-## 1. Source (already done, do not re-edit)
+## What is actually needed
 
 | | |
 |---|---|
-| Repo mirror | `lab/bots/TrendPullbackH4/src/TrendPullbackH4.cs` |
-| Deployed | `~/cAlgo/Sources/Robots/TrendPullbackH4/TrendPullbackH4/TrendPullbackH4.cs` |
-| Hash | `283ddf78370dd34c97c90b994f6302f5bc59f722dde3bb84c4535a501cd6ea06` |
+| Report | `Backtesting.Start` through the LabRunner plugin — headless |
+| Chart | `bars.csv`, written by `lab/tools/barchart/BarExport.cs` in the same range |
+| Settings | `params.json` from the run, re-serialised as `parameters.cbotset` by the freezer |
+| Numbers | `summary.json`, re-frozen from the fresh `report.html` |
 
-The capture block is cosmetic and default-off: three `Content` parameters, an
-`OnBar()` hook that only saves frames, entry markers, an EMA window redraw and a
-scroll fix. Nothing on the order path changed. Confirm the two files match:
+The old blocker was the picture: a capture is a screenshot of one machine and
+only the GUI in visual mode can take it. `BarExport` removes that. It loads the
+same range, asks the platform for the same two EMAs, and writes the rows; the
+renderer draws them at the geometry a capture used to have.
+
+## The four commands
 
 ```bash
-/usr/bin/python3 lab/tools/align.py --check
+# 1. the run itself (numbers). --build first time, restart if the bot is new
+/usr/bin/python3 lab/tools/labrun.py --robot TrendPullbackH4 --symbol EURUSD \
+    --timeframe h4 --start 2025-01-01 --end 2025-12-31 --balance 10000
+
+# 2. the chart (bars + the platform's EMA values for the same range)
+/usr/bin/python3 lab/tools/labrun.py --robot BarExport --symbol EURUSD \
+    --timeframe h4 --start 2025-01-01 --end 2025-12-31
+cp ~/BarExport/EURUSD-Hour4-*.csv lab/bots/TrendPullbackH4/repro/2025-eurusd-h4/bars.csv
+
+# 3. freeze from the fresh report
+/usr/bin/python3 lab/tools/freeze_run.py --bot TrendPullbackH4 \
+    --report ~/cAlgo/Data/LabRunner/runs/<id>-TrendPullbackH4/report.html \
+    --out lab/bots/TrendPullbackH4/repro/2025-eurusd-h4 --force
+
+# 4. render + score
+cd video
+/usr/bin/python3 videokit/render.py --run ../lab/bots/TrendPullbackH4/repro/2025-eurusd-h4 \
+    --aspect 9:16 --hook a --out ../out/pullback_2025_9x16.mp4
+/usr/bin/python3 videokit/audio.py --film 01 --run ../lab/bots/TrendPullbackH4/repro/2025-eurusd-h4 \
+    --video ../out/pullback_2025_9x16.mp4 --out ../out/pullback_2025_9x16_sound.mp4
 ```
 
-## 2. Build
+Repeat step 4 for `4:5` and `16:9`. Muxing copies the video stream, so all three
+sound cuts keep byte-identical video to their silent masters.
 
-1. cTrader desktop → **Spotware demo** account.
-2. Algo panel → cBots → `TrendPullbackH4`.
-3. Confirm the editor shows the hash above, then **Build**.
-4. There is no `dotnet` CLI on this machine; the build must happen in cTrader.
+## Settings (these are what ran)
 
-## 3. Backtest settings
-
-| Setting | Value |
+| | |
 |---|---|
 | Symbol / timeframe | EURUSD / H4 |
 | Period | 2025-01-01 → 2025-12-31 |
-| Starting deposit | €10,000.00 |
-| Data | `m1BarsFromServer` |
-| Spread | fixed 0.3 pip |
-| Commission | €30 per million USD volume |
-| Swap | on |
-| Visual mode | **on**, maximum speed |
+| Balance | €10,000 |
+| Prices | `m1BarsFromServer`, spread 0.3 pip, commission €30/M, swap on |
+| Parameters | 50 / 200 EMA, ATR 14, 2.0× stop, risk 1%, max spread 2.0 pips |
+| Source | `lab/bots/TrendPullbackH4/src/TrendPullbackH4.cs`, `283ddf78…`, `align.py --check` ok |
 
-Bot parameters:
+`LabRunner` passes no parameters: cTrader 5.9.162 ignores `parameterValues`, so
+the bot's declared defaults *are* the run. That is why the settings above are
+also the defaults in the source, and why a different set needs a generated
+variant cBot rather than a flag.
 
-| Parameter | Value |
-|---|---|
-| Fast EMA | 50 |
-| Slow EMA | 200 |
-| ATR period | 14 |
-| ATR stop multiplier | 2.0 |
-| Risk per trade | 1.0 % |
-| Max spread | 2.0 pips |
-| **Capture Frames** | **true** |
-| **Capture Every N Bars** | **2** |
-| **Capture Folder** | blank → `~/TrendPullbackCaptures` |
+## Numbers in the film
 
-## 4. Chart window
+Net −€393.11 (−3.93%), 75 trades, 17W/58L, 22.67% win rate, PF 0.847, max DD
+11.73%, fees −€798.61 (commission −€92.52, swap −€706.09), gross before costs
++€405.50, ending balance €9,606.89.
 
-The band is a crop of the capture, so the chart area has to match the 2024 one:
+The story is the gap between gross and net: the strategy was green before costs
+and the swap line ate it. Every number is read from `summary.json`.
 
-- Chart area **2744 × 848** (the same window layout as the 2024 capture — do not
-  detach or resize the chart pane).
-- Zoom out until about **500 H4 bars** are visible (roughly 3½ months). The
-  renderer assumes the same bar spacing as episode 01 (4.33 px/bar).
-- Nothing else on the chart: no volume pane, no trade panel over the plot.
+## What changed from the old plan
 
-If the first frame comes out at a different size, send me `frame_000000.png` and
-I will re-derive the crop — do not try to fix it by resizing the window again.
-
-## 5. Run
-
-1. Start the visual backtest.
-2. Expect roughly **780 frames** (1,560 H4 bars ÷ 2). The chart run is then about
-   32 s, and the finished film about 45 s.
-3. Wait for it to finish. `~/TrendPullbackCaptures/frame_000000.png` … should be
-   there, and the console should say `Frame capture ON -> … (every 2 bars)`.
-
-## 6. Hand back
-
-Tell me the run is done. Then I will, without further input:
-
-1. Clean the watermark and pack the capture into the run folder:
-   ```bash
-   cd video
-   /usr/bin/python3 -m videokit.capture --src ~/TrendPullbackCaptures \
-       --dst ../lab/bots/TrendPullbackH4/repro/2025-eurusd-h4/frames
-   /usr/bin/python3 -m videokit.capture --pack \
-       ../lab/bots/TrendPullbackH4/repro/2025-eurusd-h4/frames
-   ```
-2. Re-freeze from the fresh report (this rewrites `summary.json`, `trades.csv`,
-   `video.json` into the hashes):
-   ```bash
-   /usr/bin/python3 lab/tools/freeze_run.py --bot TrendPullbackH4 \
-     --report ~/cAlgo/Data/cBots/TrendPullbackH4/<guid>-Default/Backtesting/report.html \
-     --out lab/bots/TrendPullbackH4/repro/2025-eurusd-h4 --force
-   ```
-3. Re-render three aspects and score them:
-   ```bash
-   /usr/bin/python3 videokit/render.py --run ../lab/bots/TrendPullbackH4/repro/2025-eurusd-h4 --aspect 9:16 --hook a
-   /usr/bin/python3 videokit/render.py --run ../lab/bots/TrendPullbackH4/repro/2025-eurusd-h4 --aspect 4:5  --hook a
-   /usr/bin/python3 videokit/render.py --run ../lab/bots/TrendPullbackH4/repro/2025-eurusd-h4 --aspect 16:9 --hook a
-   ```
-4. Write the publish kit from the fresh `summary.json`, and only then the copy.
+- No `Chart.TakeChartshot()` and no visual-mode backtest. The bot's capture
+  block is still in the source, default-off; it is no longer on the path.
+- The chart is a **redraw** from the platform's bars and its own EMA values, not
+  a screenshot of cTrader's window. The publish copy says so.
+- The chart window slides in over the first six seconds: cTrader loaded ~201
+  bars of warm-up, so the first frames have less than a full 504-bar window.
+  That is the run's real history; the alternative (a longer EMA warm-up) would
+  draw an EMA the bot never traded on.

@@ -16,8 +16,6 @@ import os
 import subprocess
 import sys
 
-from PIL import Image
-
 _HERE = os.path.dirname(os.path.abspath(__file__))
 if os.path.dirname(_HERE) not in sys.path:
     sys.path.insert(0, os.path.dirname(_HERE))
@@ -105,7 +103,7 @@ def main():
             f"choose from {', '.join(sorted(module.HOOKS))}"
         )
 
-    rows = stats.series(run.report, len(run.frames))
+    rows = run.frame_rows()
     curve = [row[1] for row in rows]
     axis = module.axis_for(run, curve)
     beat_list = beats.for_run(run)
@@ -136,7 +134,7 @@ def main():
                 stats.running_stats(run.report["history"]["items"], t)
                 or (None, None, None)
             )
-            native = Image.open(run.frames[idx]).convert("RGB")
+            native = run.frame_image(idx)
             frame = module.compose_chart(
                 run, native, eq, done, t, idx / (len(rows) - 1),
                 w, pf, avg, curve[: idx + 1], len(rows), axis, beat_list,
@@ -196,7 +194,7 @@ def main():
             stats.running_stats(run.report["history"]["items"], t)
             or (None, None, None)
         )
-        native = Image.open(run.frames[i]).convert("RGB")
+        native = run.frame_image(i)
         last = module.compose_chart(
             run, native, eq, done, t, i / (len(rows) - 1),
             w, pf, avg, curve[: i + 1], len(rows), axis, beat_list,

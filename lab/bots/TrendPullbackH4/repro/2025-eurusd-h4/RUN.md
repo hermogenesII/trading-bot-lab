@@ -1,7 +1,7 @@
 # Frozen run — EURUSD H4 2025-01-01 → 2025-12-31
 
-Frozen from `~/cAlgo/Data/LabRunner/runs/20261206T092716Z-TrendPullbackH4/report.html`.
-Run folder: `20261206T092716Z-TrendPullbackH4`.
+Frozen from `/Users/hermogenesii/cAlgo/Data/LabRunner/runs/20261210T025819Z-TrendPullbackH4/report.html`.
+Run folder: `20261210T025819Z-TrendPullbackH4`.
 
 ## Result
 
@@ -62,6 +62,26 @@ Run folder: `20261206T092716Z-TrendPullbackH4`.
 | 2025-11 | 5 | 2 | 40.0% | −€106.46 |
 | 2025-12 | 5 | 2 | 40.0% | €103.37 |
 
+## Yearly
+
+| Year | Trades | Wins | Win rate | Net |
+|---|---:|---:|---:|---:|
+| 2025 | 75 | 17 | 22.7% | −€393.11 |
+
+## Parameters
+
+| Parameter | Value |
+|---|---:|
+| FastEmaPeriod | 50 |
+| SlowEmaPeriod | 200 |
+| AtrPeriod | 14 |
+| AtrStopMultiplier | 2 |
+| RiskPercent | 1 |
+| MaxSpreadPips | 2 |
+| CaptureFrames | False |
+| CaptureEveryNBars | 2 |
+| CaptureFolder |  |
+
 ## Configuration
 
 | Item | Value |
@@ -73,7 +93,7 @@ Run folder: `20261206T092716Z-TrendPullbackH4`.
 | Data | m1BarsFromServer (custom=False) |
 | Spread | fixed 0.3 pip |
 | Commission | usdPerMillionUsdVolume 30 |
-| Source file | `~/cAlgo/Sources/Robots/TrendPullbackH4/TrendPullbackH4/TrendPullbackH4.cs` |
+| Source file | `/Users/hermogenesii/cAlgo/Sources/Robots/TrendPullbackH4/TrendPullbackH4/TrendPullbackH4.cs` |
 
 ## Internal checks
 
@@ -94,6 +114,8 @@ and say that another broker's data and costs will differ.
 ## Files
 
 - `report.html`
+- `parameters.cbotset`
+- `params.json`
 - `source.cs`
 - `trades.csv`
 - `monthly.csv`

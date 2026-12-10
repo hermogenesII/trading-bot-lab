@@ -157,6 +157,16 @@ guard let app = ctraderApp() else {
 }
 
 let axApp = AXUIElementCreateApplication(app.processIdentifier)
+
+// Every walk of cTrader's tree crosses dozens of remote calls. Without a bound
+// a single unresponsive window (a modal sheet, a backtest mid-run) blocks each
+// call for the system default of several seconds, and a whole walk can hang for
+// minutes. Fail fast instead: a missing node is a retry, a hung driver is not.
+if let seconds = ProcessInfo.processInfo.environment["AXDRIVE_TIMEOUT"],
+   let value = Float(seconds) {
+    AXUIElementSetMessagingTimeout(axApp, value)
+}
+
 var windowsValue: CFTypeRef?
 let winErr = AXUIElementCopyAttributeValue(axApp, kAXWindowsAttribute as CFString, &windowsValue)
 guard winErr == .success else {
@@ -319,6 +329,35 @@ case "press", "press-text":
     if let element = target {
         let err = AXUIElementPerformAction(element, kAXPressAction as CFString)
         print("press result: \(err.rawValue)")
+    }
+
+case "focused-set":
+    guard args.count > 1 else { exit(2) }
+    guard let element = windows.compactMap({ at($0, args[1]) }).first else { exit(2) }
+    let err = AXUIElementSetAttributeValue(element, kAXFocusedAttribute as CFString, kCFBooleanTrue)
+    print("focused-set result: \(err.rawValue)")
+
+case "press-id":
+    guard args.count > 1 else { exit(2) }
+    let needle = args[1]
+    var hit: AXUIElement?
+    for window in windows {
+        _ = walk(window, path: "") { element, _ in
+            let ident = text(element, kAXIdentifierAttribute as String) ?? ""
+            if ident.contains(needle), actions(element).contains(kAXPressAction as String) {
+                hit = element
+                return true
+            }
+            return false
+        }
+        if hit != nil { break }
+    }
+    if let element = hit {
+        let err = AXUIElementPerformAction(element, kAXPressAction as CFString)
+        print("press-id result: \(err.rawValue)")
+    } else {
+        print("no pressable node with id containing \(needle)")
+        exit(2)
     }
 
 case "set":
