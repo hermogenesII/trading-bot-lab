@@ -32,6 +32,7 @@ the videos share one palette (near-black `#0b0f14`, amber `#f59e0b`).
 |---|---|
 | `out/brand/banners/banner-bot-lockup-2560x1440.png` | YouTube banner |
 | `out/brand/avatars/bot-800.png` | YouTube profile picture |
+| `out/brand/avatars/bot-150.png` | video watermark (150×150, optional) |
 
 Everything else in `out/brand/` is the same art at another size, or the crop
 YouTube derives on its own:

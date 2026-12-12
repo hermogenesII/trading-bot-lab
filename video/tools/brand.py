@@ -51,7 +51,7 @@ NAME = "BOT AUTOPSY"
 TAG = "TRADING BOTS, DISSECTED"
 SUB = "every number has a frozen run"
 
-AVATAR_SIZES = (800, 512, 256, 128, 48)
+AVATAR_SIZES = (800, 512, 256, 150, 128, 48)
 BANNER_SIZES = ((2560, 1440), (2048, 1152), (1280, 720), (640, 360))
 
 # The avatar is judged at 48 px, where only a silhouette survives. Fill is the
