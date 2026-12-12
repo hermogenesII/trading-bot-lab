@@ -52,6 +52,13 @@ ARROW = "\u2192"
 # Where a viewer checks the numbers. Shown on the end card of every cut.
 REPO = "github.com/hermogenesII/trading-bot-lab"
 
+# The line every card opens with. It names what kind of number is on screen —
+# a historical backtest whose whole trade list is published — instead of what
+# kind of account produced it. The channel's claim is the receipts, not the
+# account type, so the two words that used to sit here ("demo", "no real money")
+# are gone from every frame.
+RUN_EYEBROW = "HISTORICAL BACKTEST  \u00b7  FULL RECEIPTS"
+
 
 def eur(value, dec=2):
     return f"\u20ac{value:,.{dec}f}"

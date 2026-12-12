@@ -1,5 +1,8 @@
 # Publish kit — TrendRider 2024 (video #1)
 
+Click-by-click for a human doing the upload by hand:
+[`upload-sheet-2024.md`](upload-sheet-2024.md).
+
 All numbers below are read from `lab/bots/TrendRiderBot/repro/2024-eurusd-h1/`. If the run is
 re-frozen, re-render and update this file from `summary.json` — do not hand-type.
 
@@ -58,7 +61,7 @@ pair, one year, one parameter set is not proof the strategy is dead.
 >
 > Then the year happened.
 >
-> Demo account. Spotware data. Every setting is in the pinned comment.
+> Spotware data. Every setting is in the pinned comment.
 
 **First comment / caption line if the platform truncates:** `It started up 5%.
 Then came 20 losses in a row.` (Only use this after the hook has played — it
@@ -68,7 +71,7 @@ spoils the turn.)
 
 ## YouTube description
 
-> A 20/50 EMA cross on EUR/USD H1, backtested on a €1,000 demo account over the
+> A 20/50 EMA cross on EUR/USD H1, backtested on a €1,000 starting balance over the
 > full 2024 calendar year.
 >
 > Entry: EMA(20) crosses EMA(50) on the last closed bar. Stop: ATR(14) × 1.5.
@@ -85,7 +88,7 @@ spoils the turn.)
 >
 > Settings, data source and the full run folder are in the pinned comment.
 >
-> This is a demo backtest, not live trading and not financial advice. Spotware can
+> This is a historical backtest, not live trading and not financial advice. Spotware can
 > revise historical M1 data, so a re-run may differ by a few euros. The result is
 > one pinned run, not a promise about any other year, pair or market.
 
@@ -95,7 +98,7 @@ spoils the turn.)
 
 > **Settings and how to reproduce**
 >
-> • Platform: cTrader (Spotware), demo account
+> • Platform: cTrader (Spotware)
 > • Instrument: EUR/USD, H1
 > • Period: 1 Jan – 31 Dec 2024
 > • Entry: EMA(20) crosses EMA(50) on the last closed bar
@@ -116,7 +119,7 @@ spoils the turn.)
 > **Caveat:** Spotware can revise M1 history between runs. Identical-config
 > runs of this bot have differed by up to €17. This is one frozen run, published
 > with its exact data and settings. It is not a guarantee, and it is not
-> financial advice. Demo only.
+> financial advice.
 
 The link goes to `trading-bot-lab`, which holds the bot source, the frozen run
 (`lab/bots/TrendRiderBot/repro/2024-eurusd-h1/`) and the renderer. A viewer can reproduce the run and
@@ -128,7 +131,7 @@ the line with: *"Full settings above; the run folder is available on request."*
 ## Hashtags
 
 **Short-form (pick 5–8):**
-`#trading #backtest #ctrader #forex #eurusd #algotrading #tradingbot #demo #quant`
+`#trading #backtest #ctrader #forex #eurusd #algotrading #tradingbot #quant`
 
 **YouTube (3–5 in description):**
 `#trading #backtest #forex #eurusd #ctrader`
@@ -146,7 +149,7 @@ edge.
 - [ ] Poster frame set to the hook (`hooks/f_cut.png` / `wide_full/hook.png`)
 - [ ] Pinned comment posted immediately, repo link resolves
 - [ ] Description includes the data-revision caveat
-- [ ] Demo-only disclosure visible in the first two lines of the description
+- [ ] Description opens on what was tested and says "not live trading" before the caveat
 - [ ] Audio is the generated score — no narration, no added track
 - [ ] Spot-check one frame: net −€240.38, 114 trades, 29.8%, PF 0.67
 - [ ] Captions land at 0:16, 0:38 and 0:41 and never cover the result cards
@@ -159,7 +162,7 @@ edge.
 - "This strategy is debunked" → say "this configuration lost in 2024".
 - "Fees caused the loss" → say "it lost before costs; fees made it worse".
 - "Guaranteed", "proven", "profitable system".
-- Any live-account implication. This is a demo backtest.
+- Any live-account implication. These are historical runs on recorded bars.
 
 ---
 

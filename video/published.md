@@ -29,7 +29,7 @@ table.
 ## Before posting
 
 - The run must be frozen and its `SHA256SUMS` must verify.
-- The description carries the demo-only line and the data-revision caveat.
+- The description carries the "not live trading" line and the data-revision caveat.
 - The pinned comment carries the repo link.
 - `video/docs/publish-kit-<year>.md` holds the exact copy used.
 

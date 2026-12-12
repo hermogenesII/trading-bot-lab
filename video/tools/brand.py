@@ -49,7 +49,7 @@ SAFE_Y = (BANNER_H - SAFE_H) // 2      # 508
 
 NAME = "BOT AUTOPSY"
 TAG = "TRADING BOTS, DISSECTED"
-SUB = "demo money only  \u00b7  every number in the repo"
+SUB = "every number has a frozen run"
 
 AVATAR_SIZES = (800, 512, 256, 128, 48)
 BANNER_SIZES = ((2560, 1440), (2048, 1152), (1280, 720), (640, 360))

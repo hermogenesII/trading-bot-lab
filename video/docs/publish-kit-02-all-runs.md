@@ -67,7 +67,7 @@ configurations on one broker's data, not a proof about the strategies.
 >
 > €5.74 apart.
 >
-> Demo account. Every run is frozen in the repo.
+> Every run is frozen in the repo.
 
 **If the platform truncates:** `The strategy lost €5,836. The coin flip lost
 €5,830.` Use it only after the hook has played.
@@ -77,7 +77,7 @@ configurations on one broker's data, not a proof about the strategies.
 ## YouTube description
 
 > Nine backtests over 2015–2025: seven strategies, one random-entry control, and
-> 3,354 closed trades on a demo account. None of them made money.
+> 3,354 closed trades. None of them made money.
 >
 > The comparison that matters: a 10-pair Donchian basket lost €5,836.21. The same
 > 10 pairs, same exits, same costs, with entries replaced by a seeded coin flip,
@@ -92,7 +92,7 @@ configurations on one broker's data, not a proof about the strategies.
 > year, 75 trades — an anecdote by the lab's own rule, not a result.
 >
 > Every run folder, setting and trade is in the repo (pinned comment). This is a
-> demo backtest, not live trading and not financial advice. Spotware can revise
+> historical backtest, not live trading and not financial advice. Spotware can revise
 > historical data, so a re-run may differ.
 
 ---
@@ -111,21 +111,21 @@ configurations on one broker's data, not a proof about the strategies.
 > • Coin-flip control — 10 pairs D1, 2015–24, 898 trades → −€5,830.47
 > • Donchian basket — 10 pairs D1, 2015–24, 689 trades → −€5,836.21
 >
-> **Costs:** cTrader demo, Spotware M1 bars from server, 0.3 pip spread,
+> **Costs:** cTrader, Spotware M1 bars from server, 0.3 pip spread,
 > €30 per million notional, swaps on. Total bill €12,881.14, 81% swap.
 >
 > **Run folders / code:** https://github.com/hermogenesII/trading-bot-lab
 > (see `lab/research/index.md` for every result, including the failures)
 >
 > **Caveat:** Spotware can revise history between runs. These are frozen runs,
-> published with their exact settings. Not financial advice. Demo only.
+> published with their exact settings. Not financial advice.
 
 ---
 
 ## Hashtags
 
 **Short-form (pick 5–8):**
-`#trading #backtest #ctrader #forex #algotrading #tradingbot #demo #quant`
+`#trading #backtest #ctrader #forex #algotrading #tradingbot #quant`
 
 **YouTube (3–5 in description):**
 `#trading #backtest #forex #algotrading #ctrader`
@@ -154,7 +154,7 @@ edge.
 - [ ] 9:16 master → Reels, TikTok, Shorts (one aspect ratio per post)
 - [ ] Poster frame `out/stills/summary/2_hook.png` (the coin-flip comparison)
 - [ ] Pinned comment posted immediately, repo link resolves
-- [ ] Description carries the demo-only line and the data-revision caveat
+- [ ] Description carries the "not live trading" line and the data-revision caveat
 - [ ] Audio is the generated score — no narration, no added track
 - [ ] Spot-check one frame: €12,881 · 81% · 8 of 9 · €5.74 · −€393
 - [ ] Do not describe €21,298 as a return — it is spend across nine runs
@@ -168,7 +168,7 @@ edge.
 - "This proves the strategies don't work" → nine configurations, one broker, one
   data source, one decade.
 - "The coin flip is a strategy" → it is the negative control.
-- Any live-account implication. This is a demo backtest.
+- Any live-account implication. These are historical runs on recorded bars.
 
 ---
 

@@ -71,7 +71,7 @@ strategy "profitable" or "broken" — it is one pair, one year, one parameter se
 
 ## YouTube description
 
-> A 50/200 EMA pullback on EUR/USD H4, backtested on a €10,000 demo account over
+> A 50/200 EMA pullback on EUR/USD H4, backtested on a €10,000 starting balance over
 > the full 2025 calendar year.
 >
 > Long only above the 200-EMA, short only below it. Entry at bar close when the
@@ -91,7 +91,7 @@ strategy "profitable" or "broken" — it is one pair, one year, one parameter se
 >
 > Settings, data source and the full run folder are in the pinned comment.
 >
-> This is a demo backtest, not live trading and not financial advice. Spotware can
+> This is a historical backtest, not live trading and not financial advice. Spotware can
 > revise historical M1 data, so a re-run may differ by a few euros. The result is
 > one pinned run, not a promise about any other year, pair or market.
 
@@ -101,7 +101,7 @@ strategy "profitable" or "broken" — it is one pair, one year, one parameter se
 
 > **Settings and how to reproduce**
 >
-> • Platform: cTrader (Spotware), demo account
+> • Platform: cTrader (Spotware)
 > • Instrument: EUR/USD, H4
 > • Period: 1 Jan – 31 Dec 2025
 > • Trend filter: 200-EMA — long only above, short only below
@@ -146,7 +146,7 @@ cling per order (75), silence underneath — `film-01.json` bed `none`. Loudness
 
 ## Caveats to keep in the copy
 
-- Demo only. No real money, no live account.
+- Historical runs on recorded bars. Not a live account and not a live result.
 - One pair, one year, one parameter set. Not a claim about the strategy in
   general.
 - Spotware revises M1 history: a re-run may differ by a few euros. The video

@@ -133,7 +133,7 @@ def results_card(run, curve, axis):
     d = ImageDraw.Draw(img)
     d.text((80, 64),
            f"{run.year} RESULT  {theme.DOT}  {run.instrument} {run.timeframe}"
-           f"  {theme.DOT}  {run.demo_label}",
+           f"  {theme.DOT}  {run.run_label}",
            font=theme.bold(19), fill=theme.MUTED)
     d.text((72, 100), theme.signed_pct(run.roi, 1), font=theme.bold(160),
            fill=theme.RED)
@@ -268,7 +268,7 @@ def end_card(run):
     img = new_card()
     d = ImageDraw.Draw(img)
     d.rectangle((80, 160, 170, 164), fill=theme.ORANGE)
-    d.text((80, 196), "DEMO BACKTEST  \u00b7  NO REAL MONEY",
+    d.text((80, 196), theme.RUN_EYEBROW,
            font=theme.bold(22), fill=theme.MUTED)
 
     d.text((72, 280), "CHECK", font=theme.bold(130), fill=theme.TEXT)
@@ -312,7 +312,7 @@ def hook_result(run):
            f"{theme.eur(abs(run.net))} {verb} "
            f"\u20ac{run.starting_capital:,.0f}",
            font=theme.bold(40), fill=theme.TEXT)
-    d.text((80, 552), "demo account", font=theme.bold(40), fill=theme.TEXT)
+    d.text((80, 552), "starting balance", font=theme.bold(40), fill=theme.TEXT)
 
     streak = _streak(run)
     if streak:
@@ -346,7 +346,7 @@ def hook_cut(run, count=20):
     path = run.peak_path
     progress = max(0, min(count, 20)) / 20
 
-    d.text((90, 178), "DEMO BACKTEST  \u00b7  NO REAL MONEY",
+    d.text((90, 178), theme.RUN_EYEBROW,
            font=theme.bold(20), fill=theme.MUTED)
     d.text((80, 232), str(run.year), font=theme.bold(260), fill=theme.ORANGE)
     d.text((90, 512),

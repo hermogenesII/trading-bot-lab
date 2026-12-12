@@ -9,7 +9,7 @@ not re-litigate the name or hand-draw a banner in an image editor.
 | Display name | **Bot Autopsy** |
 | Handle | **@bot_autopsy** (youtube.com/@bot_autopsy) |
 | Banner line | **TRADING BOTS, DISSECTED** |
-| Sub-line | demo money only · every number in the repo |
+| Sub-line | every number has a frozen run |
 | About, first line | I backtest trading bots and publish the verdict — wins and losses, with the receipts. |
 
 The display name carries the format; the banner and the About carry the

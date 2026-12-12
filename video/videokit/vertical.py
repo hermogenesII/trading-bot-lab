@@ -141,7 +141,7 @@ def results_card(run, curve, axis):
     d = ImageDraw.Draw(img)
     d.text((56, 150),
            f"{run.year} RESULT  {theme.DOT}  {run.instrument} {run.timeframe}"
-           f"  {theme.DOT}  {run.demo_label}",
+           f"  {theme.DOT}  {run.run_label}",
            font=theme.bold(19), fill=theme.MUTED)
     d.text((50, 200), theme.signed_pct(run.roi, 1),
            font=theme.bold(150), fill=theme.RED)
@@ -278,7 +278,7 @@ def end_card(run):
     """Where to check the numbers. Sending people here is the point."""
     img = new_card()
     d = ImageDraw.Draw(img)
-    widgets.eyebrow(d, "DEMO BACKTEST  \u00b7  NO REAL MONEY")
+    widgets.eyebrow(d, theme.RUN_EYEBROW)
 
     d.text((50, 520), "CHECK", font=theme.bold(150), fill=theme.TEXT)
     d.text((50, 680), "THE RUN", font=theme.bold(150), fill=theme.ORANGE)
@@ -319,7 +319,7 @@ def hook_result(run):
     verb = "lost on a" if run.net < 0 else "gained on a"
     d.text((56, 650), f"{theme.eur(abs(run.net))} {verb}",
            font=theme.bold(32), fill=theme.TEXT)
-    d.text((56, 700), f"\u20ac{run.starting_capital:,.0f} demo account",
+    d.text((56, 700), f"\u20ac{run.starting_capital:,.0f} starting balance",
            font=theme.bold(32), fill=theme.TEXT)
 
     streak = _streak_text(run)
@@ -373,8 +373,7 @@ def hook_curiosity(run):
                  f"{theme.day_month(streak[-1].close)}",
                  font=theme.regular(22), fill=theme.MUTED)
     rid.text((56, 1420),
-             f"{run.trade_count} trades  {theme.DOT}  {run.year}  "
-             f"{theme.DOT}  demo",
+             f"{run.trade_count} trades  {theme.DOT}  {run.year}",
              font=theme.regular(21), fill=theme.MUTED)
     rid.text((56, 1470), run.strategy_params_line, font=theme.regular(17),
              fill=theme.DIM)
@@ -401,7 +400,7 @@ def hook_streak(run):
                  f"{theme.day_month_upper(streak[0].close)} {theme.ARROW} "
                  f"{theme.day_month_upper(streak[-1].close)}",
                  font=theme.bold(30), fill=theme.MUTED)
-    rid.text((56, 1296), f"{run.trade_count} trades  {theme.DOT}  demo",
+    rid.text((56, 1296), f"{run.trade_count} trades",
              font=theme.regular(22), fill=theme.MUTED)
     rid.text((56, 1470),
              f"ATR stop  {theme.DOT}  {run.reward_risk}:1  {theme.DOT}  "
@@ -413,7 +412,7 @@ def hook_streak(run):
 def hook_title(run):
     img = new_card()
     d = ImageDraw.Draw(img)
-    widgets.eyebrow(d, "DEMO BACKTEST  \u00b7  NO REAL MONEY")
+    widgets.eyebrow(d, theme.RUN_EYEBROW)
     d.text((52, 400), run.brand, font=theme.bold(132), fill=theme.TEXT)
     d.text((56, 570), run.strategy_soft, font=theme.regular(36),
            fill=theme.MUTED)
@@ -431,7 +430,7 @@ def hook_title(run):
 def hook_poster(run):
     img = new_card()
     d = ImageDraw.Draw(img)
-    widgets.eyebrow(d, "DEMO BACKTEST  \u00b7  NO REAL MONEY")
+    widgets.eyebrow(d, theme.RUN_EYEBROW)
     d.text((50, 386), run.poster_title, font=theme.bold(112),
            fill=theme.TEXT)
     d.rectangle((56, 536, 210, 543), fill=theme.ORANGE)
@@ -454,7 +453,7 @@ def hook_cut(run, count=20):
     path = run.peak_path
     progress = max(0, min(count, 20)) / 20
 
-    widgets.eyebrow(d, "DEMO BACKTEST  \u00b7  NO REAL MONEY", bar=False)
+    widgets.eyebrow(d, theme.RUN_EYEBROW, bar=False)
     d.text((50, 366), str(run.year), font=theme.bold(240), fill=theme.ORANGE)
     d.text((56, 618),
            f"{run.poster_title}  {theme.DOT}  {run.instrument}  "

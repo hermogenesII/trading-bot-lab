@@ -255,7 +255,7 @@ def _right(d, x, y, text, font, fill):
 def title_card(f):
     img = _card()
     d = ImageDraw.Draw(img)
-    _eyebrow(d, "DEMO BACKTEST \u00b7 NO REAL MONEY", 300)
+    _eyebrow(d, theme.RUN_EYEBROW, 300)
 
     d.text((52, 420), f.title, font=theme.bold(112), fill=theme.TEXT)
     d.text((52, 560), f.subtitle, font=theme.bold(112), fill=theme.ORANGE)
@@ -412,7 +412,7 @@ def verdict_card(f):
 def end_card(f):
     img = _card()
     d = ImageDraw.Draw(img)
-    _eyebrow(d, "DEMO BACKTEST \u00b7 NO REAL MONEY", 300)
+    _eyebrow(d, theme.RUN_EYEBROW, 300)
 
     d.text((50, 430), "CHECK", font=theme.bold(150), fill=theme.TEXT)
     d.text((50, 580), "THE RUN", font=theme.bold(150), fill=theme.ORANGE)

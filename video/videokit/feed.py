@@ -143,7 +143,7 @@ def results_card(run, curve, axis):
     d = ImageDraw.Draw(img)
     d.text((56, 100),
            f"{run.year} RESULT  {theme.DOT}  {run.instrument} {run.timeframe}"
-           f"  {theme.DOT}  {run.demo_label}",
+           f"  {theme.DOT}  {run.run_label}",
            font=theme.bold(17), fill=theme.MUTED)
     d.text((50, 140), theme.signed_pct(run.roi, 1),
            font=theme.bold(132), fill=theme.RED)
@@ -280,7 +280,7 @@ def end_card(run):
     """Where to check the numbers. Sending people here is the point."""
     img = new_card()
     d = ImageDraw.Draw(img)
-    widgets.eyebrow(d, "DEMO BACKTEST  \u00b7  NO REAL MONEY",
+    widgets.eyebrow(d, theme.RUN_EYEBROW,
                     bar_y=250, text_y=280)
 
     d.text((50, 400), "CHECK", font=theme.bold(104), fill=theme.TEXT)
@@ -323,7 +323,7 @@ def hook_result(run):
     verb = "lost on a" if run.net < 0 else "gained on a"
     d.text((56, 460), f"{theme.eur(abs(run.net))} {verb}",
            font=theme.bold(30), fill=theme.TEXT)
-    d.text((56, 502), f"\u20ac{run.starting_capital:,.0f} demo account",
+    d.text((56, 502), f"\u20ac{run.starting_capital:,.0f} starting balance",
            font=theme.bold(30), fill=theme.TEXT)
 
     streak = _streak_text(run)
@@ -367,7 +367,7 @@ def hook_streak(run):
                  f"{theme.day_month_upper(streak[0].close)} {theme.ARROW} "
                  f"{theme.day_month_upper(streak[-1].close)}",
                  font=theme.bold(28), fill=theme.MUTED)
-    rid.text((56, 950), f"{run.trade_count} trades  {theme.DOT}  demo",
+    rid.text((56, 950), f"{run.trade_count} trades",
              font=theme.regular(22), fill=theme.MUTED)
     rid.text((56, 1140),
              f"ATR stop  {theme.DOT}  {run.reward_risk}:1  {theme.DOT}  "
@@ -383,7 +383,7 @@ def hook_cut(run, count=20):
     path = run.peak_path
     progress = max(0, min(count, 20)) / 20
 
-    widgets.eyebrow(d, "DEMO BACKTEST  \u00b7  NO REAL MONEY", bar=False,
+    widgets.eyebrow(d, theme.RUN_EYEBROW, bar=False,
                     text_y=100)
     d.text((50, 140), str(run.year), font=theme.bold(200), fill=theme.ORANGE)
     d.text((56, 360),

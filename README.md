@@ -3,7 +3,7 @@
 Reproducible backtests of trading bots — including the ones that lose — and the
 videos made from them.
 
-**Demo money only.** Nothing here is financial advice, a signal service, or a
+**No live accounts.** Nothing here is financial advice, a signal service, or a
 claim that any bot makes money.
 
 ```
@@ -37,7 +37,7 @@ Index of every episode, including the ones shelved, in
 | Max drawdown | −28.62% |
 | Fees | −€79.23 (33% of the loss) |
 | Green months | 3 / 12 |
-| Starting balance | €1,000 (demo) |
+| Starting balance | €1,000 |
 
 Full record:
 [`lab/bots/TrendRiderBot/repro/2024-eurusd-h1/`](lab/bots/TrendRiderBot/repro/2024-eurusd-h1/)
@@ -64,7 +64,7 @@ the cross-run analysis.
 
 1. Copy `lab/bots/TrendRiderBot/src/TrendRiderBot.cs` into a cTrader cBot.
 2. Build it, then load `parameters.cbotset` (or set the values by hand).
-3. Run EUR/USD H1, 1 Jan – 31 Dec 2024, on Spotware demo data.
+3. Run EUR/USD H1, 1 Jan – 31 Dec 2024, on Spotware data.
 4. Freeze the report with `lab/tools/freeze_run.py` and compare `summary.json`.
 
 Expect the numbers above, within the data-revision caveat.
@@ -102,4 +102,4 @@ A backtest that only shows winners is a marketing asset, not evidence. The point
 of this repo is the method: fixed rules, fixed data, exact settings, a frozen
 result, and the costs left in. If a bot fails, the failure is the finding.
 
-Educational project. Use a demo account only.
+Educational project. Not financial advice.

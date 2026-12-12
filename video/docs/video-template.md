@@ -66,7 +66,7 @@ video.
   "strategy_label": "20/50 EMA CROSS",
   "poster_title": "EMA CROSS",
   "instrument": "EUR/USD",
-  "demo_label": "DEMO",
+  "run_label": "BACKTEST",
   "source_label": "Spotware",
   "hook": "f",
   "verdict": {
@@ -83,7 +83,7 @@ Every field is optional. Defaults come from the run:
 | `strategy_label` | `<fast>/<slow> EMA CROSS` from `parameters.cbotset` |
 | `poster_title` | `strategy_label` |
 | `instrument` | `EURUSD` → `EUR/USD` |
-| `demo_label` | `DEMO` |
+| `run_label` | `BACKTEST` |
 | `source_label` | `Spotware` |
 | `hook` | `f` for 16:9, `a` for 9:16 |
 | `frames` | `./frames/`, then the packed `./frames.mkv` |
@@ -91,6 +91,12 @@ Every field is optional. Defaults come from the run:
 
 `video.json` is copy and spelling, not result data. It is listed in
 `SHA256SUMS` when present, but the numbers still come from the frozen report.
+
+Run folders frozen before 2026-12 carry `"demo_label"` instead of `run_label`,
+some of them still set to `"DEMO"`. The renderer accepts either key and prints
+`BACKTEST` for both (`Run.run_label` in `videokit/run.py`). The folder is never
+edited to relabel a card: `video.json` is inside `SHA256SUMS`, and rewriting it
+would break the check that proves which run was frozen.
 
 ---
 

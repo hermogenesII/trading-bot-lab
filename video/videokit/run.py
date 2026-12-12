@@ -428,12 +428,25 @@ class Run:
         return self.meta.get("poster_title") or self.strategy_label
 
     @property
-    def demo_label(self):
-        return self.meta.get("demo_label") or "DEMO"
+    def run_label(self):
+        """What the cards call this number: 'BACKTEST'.
+
+        Run folders frozen before 2026-12 recorded the account type under
+        `demo_label` and some of them carry the string "DEMO". The mapping
+        happens here rather than in the folder because `video.json` is inside
+        the run's SHA256SUMS manifest — editing it would break the check that
+        proves which run was frozen. Nothing about the run changes; only the
+        word printed on screen does.
+        """
+        raw = self.meta.get("run_label") or self.meta.get("demo_label") or "BACKTEST"
+        return "BACKTEST" if raw.strip().lower() in {"demo", "backtest"} else raw
 
     @property
     def source_label(self):
-        return self.meta.get("source_label") or "Spotware"
+        # Frozen folders name the account type ("cTrader demo"). The cards say
+        # where the bars came from instead.
+        label = self.meta.get("source_label") or "Spotware"
+        return label.replace(" demo", "").strip() or "Spotware"
 
     @property
     def verdict(self):
@@ -495,13 +508,14 @@ class Run:
                 reward_risk=self.reward_risk,
                 risk_percent=self.risk_percent,
                 spread=theme.num(self.spread) if self.spread is not None else "\u2014",
-                demo=self.demo_label.lower(),
+                # `{demo}` is the placeholder name baked into older run folders;
+                # it now renders the run label, so the line ends in "backtest".
+                demo=self.run_label.lower(),
             )
         return (
             f"{self.fast_ema}/{self.slow_ema} EMA cross  {theme.DOT}  "
             f"ATR({self.atr_period})\u00d7{self.atr_multiplier} stop  {theme.DOT}  "
-            f"{self.reward_risk}:1 target  {theme.DOT}  {self.risk_percent}% risk  "
-            f"{theme.DOT}  demo"
+            f"{self.reward_risk}:1 target  {theme.DOT}  {self.risk_percent}% risk"
         )
 
     @property
@@ -528,13 +542,13 @@ class Run:
     def identity_line(self):
         return (
             f"{self.instrument}  {theme.DOT}  {self.timeframe}  {theme.DOT}  "
-            f"{self.year}  {theme.DOT}  {self.demo_label}"
+            f"{self.year}"
         )
 
     @property
     def source_line(self):
         return (
             f"{self.trade_count} trades  {theme.DOT}  "
-            f"\u20ac{self.starting_capital:,.0f} demo  {theme.DOT}  "
+            f"\u20ac{self.starting_capital:,.0f} start  {theme.DOT}  "
             f"{self.source_label}"
         )
