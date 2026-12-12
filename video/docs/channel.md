@@ -46,6 +46,18 @@ YouTube derives on its own:
 crops side by side — that is the page to judge, not the 2560 px master.
 `out/brand/preview.html` does the same in a browser.
 
+The wider check — art, every card of both episodes, and the exact copy — is one
+generated page:
+
+```bash
+/usr/bin/python3 video/tools/audit_page.py     # -> out/audit.html
+```
+
+It renders nothing itself: it collects `out/brand/`, the review stills and the
+scored cuts, and reads the words out of
+[`upload-sheet-2024.md`](upload-sheet-2024.md), so the page cannot show copy the
+uploader is not pasting.
+
 ## Why the layout is computed, not eyeballed
 
 YouTube shows one 2560×1440 upload three ways: the whole thing on a TV, a
