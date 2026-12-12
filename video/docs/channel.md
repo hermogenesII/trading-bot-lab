@@ -26,13 +26,17 @@ python3 video/tools/brand.py        # -> out/brand/
 script, do not edit a PNG. It draws from `videokit/theme.py`, so the channel and
 the videos share one palette (near-black `#0b0f14`, amber `#f59e0b`).
 
-**Upload these two:**
+**Upload these three:**
 
 | File | Where |
 |---|---|
-| `out/brand/banners/banner-bot-lockup-2560x1440.png` | YouTube banner |
-| `out/brand/avatars/bot-800.png` | YouTube profile picture |
-| `out/brand/avatars/bot-150.png` | video watermark (150×150, optional) |
+| `out/brand/upload/2-banner-2560x1440.png` | YouTube banner |
+| `out/brand/upload/1-profile-picture-800.png` | YouTube profile picture |
+| `out/brand/upload/3-watermark-150.png` | video watermark (150×150, optional) |
+
+`out/brand/upload/` holds those three and nothing else, because the OS file
+picker shows every PNG in a folder at once and the other thirty are unmarked
+variants of the same art. The numbered names are the field order in Studio.
 
 Everything else in `out/brand/` is the same art at another size, or the crop
 YouTube derives on its own:
