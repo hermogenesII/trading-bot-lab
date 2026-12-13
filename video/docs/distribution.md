@@ -186,6 +186,32 @@ it has no uptime to speak of.
 
 ---
 
+## What this is not: a clipper pipeline
+
+"Campaign" means three different things in this repo, and confusing them sends a
+session building the wrong machine:
+
+| Term | Where | What it is |
+|---|---|---|
+| research campaign | `lab/campaigns/*.json` | a pre-registered strategy experiment |
+| content campaign | not modelled yet | a launch plan for one episode across platforms |
+| clipper campaign | **not this repo** | a batch of someone else's videos cut into clips |
+
+The distinction is not pedantry, it is a different workload:
+
+| | Bot Autopsy | a clipper |
+|---|---|---|
+| input | a frozen backtest run | a long video |
+| output | one film that renders the same every time | 3–10 unpredictable clips |
+| volume | one per episode | dozens a week |
+| copy | must reconcile with `summary.json` | tuned per clip |
+| correct tooling | a script, and a queue for the human check | a workflow engine, many accounts |
+
+Every number here is a claim that can be checked against a frozen run, and the
+renderer enforces it. A clipping pipeline has no such anchor — which is why
+n8n-class workflow tools are the right answer there and the wrong one here. This
+page stays on the trading channel.
+
 ## Why not the alternatives
 
 | | Verdict |
