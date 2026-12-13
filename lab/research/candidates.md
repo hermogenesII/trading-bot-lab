@@ -46,10 +46,11 @@ over 2015–2024 and rejected it: 1,945 trades, gross −€0.40/trade (trade-le
 3/10 positive years, and €2.55 cost per trade. The family is closed; selecting only the
 six gross-positive pairs or switching to long-only would violate its pre-registration.
 
-Cross-sectional momentum (§6) is the only remaining open family. Its row is blocked until
-the multi-symbol ranking and portfolio engine exists and passes independent review. The
-other closed families are mean reversion by `MeanRevBasketD1` (§3) and carry by the swap
-study (§7).
+Cross-sectional momentum (§6) remains blocked and is not part of the new sweep. The new
+batch tests two standalone, single-symbol configurations from the FX benchmark-fix
+order-flow family: the London fix in EURUSD, then the Tokyo fix in USDJPY. They have
+separate bots and no cross-pair ranking. The family-wise confidence gate is adjusted
+for these two declared tests; neither is assumed to survive this lab's retail costs.
 
 ## The menu
 
@@ -64,6 +65,8 @@ study (§7).
 | 7 | Carry / swap study | Interest differentials pay over time | High-yield vs low-yield pairs / W1 | Structural return | Retail swap is usually negative both sides; crashes | High (it is the cost) |
 | 8 | Negative controls | What does "no edge" look like? | Same as the test | Calibrates the result; catches fake edges | They can look good in a trend and blow up later | Varies |
 | 9 | Time-series momentum basket | A pair that trended over the past N days keeps trending; breadth and time make the sample | 8–12 FX pairs / D1 | The edge is measured across regimes, not one year; D1 moves are large versus cost | Correlated drawdowns; swap on long holds; needs a basket harness | Low–medium |
+| 10 | FX benchmark-fix order flow | Scheduled dollar demand may create a drift into a published fix and a reversal after | EURUSD / M15; USDJPY / M5 | Fixes concentrate currency conversion at predictable times | Retail costs may erase the intraday effect; DST handling | High |
+| 11 | Weekend closure-gap event | Extreme Friday-to-reopen gaps may overreact to weekend information and reverse | EURUSD / M15 | Published work reports reversals after large weekend gaps | Reopening spread, quantile sample size, multi-day swap | High |
 
 ### 1. Channel breakout
 
@@ -143,6 +146,28 @@ pairs 2015–2024 and **rejected** (gross negative). The harness works; this rul
 A retest needs a different signal or a volatility-scaled universe, pre-registered as a
 new basket — not a re-run of the same parameters.
 
+### 10. FX benchmark-fix order flow
+
+Published FX fixes create a scheduled source of currency-conversion demand. Krohn,
+Mueller, and Whelan document U.S. dollar appreciation before the Tokyo, ECB, and London
+fixes and reversals afterward across G9 currencies over 1999–2019. This declared family
+sweep tests the EURUSD hour before and after the 16:00 London fix, then a USDJPY long
+from 08:55 to 09:55 Tokyo time ahead of the Tokyo fix. The second bot uses M5 because
+both event times align to five-minute bars. Each is a single-symbol event-time test, not a
+cross-pair ranking strategy or a retest of session range breakouts. The falsification
+is whether each pattern survives a 1.0-pip fixed spread and commission in retail
+cTrader data. These are new replications, not the paper's institutional strategy.
+Source: [*Foreign Exchange Fixings and Returns around the Clock*](https://doi.org/10.1111/jofi.13306).
+
+### 11. Weekend closure-gap event
+
+Dao, McGroarty, and Urquhart report reversals after extreme weekend gaps in spot FX and
+use rolling five-year quantiles to define the events. A possible future single-pair
+replication would define extreme gaps from the prior five years and fade them. It is
+not part of the current declared batch. This market-closure event is distinct from the
+closed Bollinger/ADX configuration. Reopening spread and swap would need explicit
+measurement. Source: [*A calendar effect: Weekend overreaction (and subsequent reversal) in spot FX rates*](https://doi.org/10.1016/j.mulfin.2016.11.001).
+
 ## What each test needs
 
 | Need | Families |
@@ -152,6 +177,8 @@ new basket — not a re-run of the same parameters.
 | Multi-symbol portfolio engine | 6 |
 | Swap/carry data | 7 |
 | A baseline run | 8 |
+| Event-time schedule and timezone handling | 10 |
+| Weekend reopen gap and rolling quantiles | 11 |
 
 ## A reasonable first three
 
@@ -163,11 +190,11 @@ year."
 The breadth sequence is now `TrendBasketD1` (rejected, gross-negative), `RandomEntryD1`
 (gross-flat control), `MeanRevBasketD1` (gross-flat at a €1.90/trade bill), and
 `NR7BreakoutD1` (negative aggregate gross). Family 7 above is also closed; the retail
-swap schedule offers no carry edge. Cross-sectional momentum is the only remaining open
-family, but its queue row is blocked pending a reviewed multi-symbol engine. Before
-choosing any future family, read `review.md` §§10–12: costs are measured, and no
-aggregate entry test has shown positive gross. The open problem is the payoff shape, not
-the parameters.
+swap schedule offers no carry edge. Cross-sectional momentum remains blocked pending a
+reviewed multi-symbol engine. The new event strategies test different return mechanisms
+without changing completed rows. Before choosing any future family, read `review.md`
+§§10–12: costs are measured, and no aggregate entry test has shown positive gross. The
+open problem is the payoff shape, not the parameters.
 
 For a future single-pair idea, the cheapest useful spread is still:
 

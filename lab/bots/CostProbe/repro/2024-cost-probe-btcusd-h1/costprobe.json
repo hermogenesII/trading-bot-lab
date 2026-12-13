@@ -1,0 +1,26 @@
+{
+  "recorded_at_utc": "2026-12-10T11:04:08.9878570Z",
+  "symbol": "BTCUSD",
+  "commission": 0,
+  "commission_type": "UsdPerMillionUsdVolume",
+  "swap_long": 0,
+  "swap_short": 0,
+  "swap_calculation_type": "Pips",
+  "lot_size": 1,
+  "min_volume_units": 0.01,
+  "max_volume_units": 50,
+  "volume_step_units": 0.01,
+  "min_volume_lots": 0.01,
+  "max_volume_lots": 50,
+  "volume_step_lots": 0.01,
+  "digits": 3,
+  "pip_size": 0.1,
+  "leverage": 25,
+  "trade": {
+    "success": true,
+    "error": "",
+    "position_id": 1,
+    "volume_units": 0.01,
+    "volume_lots": 0.01
+  }
+}

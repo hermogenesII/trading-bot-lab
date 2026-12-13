@@ -1,0 +1,26 @@
+{
+  "recorded_at_utc": "2026-12-10T10:41:24.2481480Z",
+  "symbol": "US 500",
+  "commission": 0.01,
+  "commission_type": "UsdPerMillionUsdVolume",
+  "swap_long": -1,
+  "swap_short": -1,
+  "swap_calculation_type": "Pips",
+  "lot_size": 1,
+  "min_volume_units": 1,
+  "max_volume_units": 175,
+  "volume_step_units": 1,
+  "min_volume_lots": 1,
+  "max_volume_lots": 175,
+  "volume_step_lots": 1,
+  "digits": 2,
+  "pip_size": 1,
+  "leverage": 20,
+  "trade": {
+    "success": true,
+    "error": "",
+    "position_id": 1,
+    "volume_units": 1,
+    "volume_lots": 1
+  }
+}

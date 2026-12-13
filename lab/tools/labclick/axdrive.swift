@@ -16,9 +16,14 @@ import AppKit
 import ApplicationServices
 import Foundation
 
-let bundleIDs = ["com.spotware.ctmac", "com.spotware.ctrader"]
+let defaultBundleIDs = ["com.spotware.ctmac", "com.spotware.ctrader"]
 
-func ctraderApp() -> NSRunningApplication? {
+// The driver is not cTrader-specific any more: any app that exposes an AX tree
+// can be walked with AXDRIVE_APP=<bundle id>. Default stays cTrader so every
+// existing invocation keeps working.
+func targetApp() -> NSRunningApplication? {
+    let env = ProcessInfo.processInfo.environment["AXDRIVE_APP"]
+    let bundleIDs = env.map { [$0] } ?? defaultBundleIDs
     for id in bundleIDs {
         if let app = NSRunningApplication.runningApplications(withBundleIdentifier: id).first {
             return app
@@ -26,6 +31,8 @@ func ctraderApp() -> NSRunningApplication? {
     }
     return nil
 }
+
+func ctraderApp() -> NSRunningApplication? { targetApp() }
 
 func attr(_ element: AXUIElement, _ name: String) -> Any? {
     var value: CFTypeRef?
@@ -152,7 +159,7 @@ func pressSwitch(_ element: AXUIElement) {
 
 
 guard let app = ctraderApp() else {
-    print("cTrader not running")
+    print("target app not running")
     exit(3)
 }
 

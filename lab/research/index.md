@@ -2,27 +2,28 @@
 
 One row per frozen run. Failures stay in the table. The forward queue and the
 status of every strategy idea is [`strategies.md`](strategies.md).
+Execution attempts that never produced a frozen result are recorded separately below.
 For the browser UI, see the [strategy dashboard](dashboard/) and its
 [local / GitHub Pages instructions](dashboard/README.md).
 
 ## Tested strategy tally
 
-As of 2026-12-08:
+As of 2026-12-13:
 
-- **8 distinct cBots tested**, across **9 frozen strategy records**: 6 single-pair
-  screens and 3 ten-pair basket experiments (36 demo backtests).
+- **11 distinct strategy cBots tested**, across **13 frozen strategy records**: 8 single-pair
+  FX screens, 2 ETHVolTrendH4 crypto records (2022–2024 in-sample and the 2025 holdout),
+  and 3 ten-pair basket experiments (40 demo backtests).
 - **1 separate control** (`RandomEntryD1`): one ten-pair record (10 demo backtests).
-- **1 strategy not tested**: `CrossSectionalMomentumD1` is declared but blocked
-  before a run.
+- **1 registered strategy not yet tested**: `CrossSectionalMomentumD1` remains blocked.
 
 `SessionRangeBreakH1` accounts for two strategy records because it was screened on
-EURUSD and GBPUSD. There are 46 underlying demo backtests total when the control is
-included.
+EURUSD and GBPUSD. There are **50 underlying demo backtests** total when the control
+is included.
 
 The **Code** links point to each bot's source mirror on GitHub's default branch.
-The exact source used for a result remains in its frozen repro folder. The current
-`NR7BreakoutD1` source has not been published to GitHub yet; its local source is
-linked until that happens.
+The exact source used for a result remains in its frozen repro folder. The
+`NR7BreakoutD1`, `FxFixDriftM15`, and `TokyoFixDriftM5` sources have not been
+published to GitHub yet; their local source mirrors are linked until that happens.
 
 `review.md` is the cross-run analysis. The first six rows are single-pair screens: five
 had negative gross, and the one positive gross (`TrendPullbackH4`, +€5.41/trade) was
@@ -33,7 +34,24 @@ bill (96% swap). `MeanRevBasketD1` then tested the one holding period the cost m
 allows — a 3-day cap at the same stop distance — and cut the bill to €1.90/trade; the
 gross edge still did not appear (`review.md` §11). `NR7BreakoutD1` was rejected at
 gross −€0.40/trade and net −€5,743.05 (`review.md` §12); the volatility-contraction
-family is closed.
+family is closed. The FX benchmark-fix order-flow family is also closed: `FxFixDriftM15`
+and `TokyoFixDriftM5` were both gross-negative at their €10,000 reference tiers
+(−€7,174.38 and −€4,005.01) with 0/10 positive years each, so both preregistered
+capital ladders stopped.
+`ETHVolTrendH4` passed in-sample review with 122 trades and positive gross in all three
+years. Its +€974.31 three-cluster bound is degenerate, not independent evidence. The
+engine converts each run at the EURUSD rate at the end of that window: 1.0400 for the
+2022–2024 in-sample run and 1.1745 for the 2025 holdout. EUR amounts are comparable only
+within each run; normalise to USD before comparing runs. Historical trade-time repricing
+gives in-sample gross €2,405.49 and holdout gross €56.50; frozen figures remain unchanged.
+The reviewer-authorized €1,000 holdout completed once and passed all four gates: 36
+trades, gross +€55.58, net +€55.52, PF 1.694, balance DD −2.05%, equity DD −4.18%.
+Concentration uses positive trade-level gross €135.61: best month 31.4%, best trade
+34.5%. One trade is 84% of net; excluding it leaves +€8.76. Longs netted +€56.47,
+shorts −€0.95, so the short side is not validated out of sample. The holdout ran at
+about 46% of the 2024 rate in USD. After reviewer approval, a 4–8 week €1,000 demo
+execution audit is in progress; P&L is not a criterion. No capital ladder above €1,000
+or batch is authorized. 2025 is consumed.
 
 | Bot | Pair | TF | Period | Trades | Net | Gross | PF | Max DD | Fees | Verdict | Code | Repro |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---|---|---|
@@ -46,6 +64,10 @@ family is closed.
 | TrendBasketD1 (Donchian 55/20, 2×ATR trail, 0.6% risk) | 10 FX pairs (basket) | D1 | 2015–2024 | 689 | −€5,836.21 | −€2,463.27 | 0.614 | 6.09% | −€3,372.94 | Rejected — aggregate gross negative, 1/10 positive years; 2025 not run | [GitHub](https://github.com/hermogenesII/trading-bot-lab/blob/main/lab/bots/TrendBasketD1/src/TrendBasketD1.cs) | `TrendBasketD1/repro/2015-2024-basket/` |
 | MeanRevBasketD1 (Bollinger 20/2.0 + ADX<25, 3-bar cap) | 10 FX pairs (basket) | D1 | 2015–2024 | 1044 | −€2,412.56 | −€431.48 | 0.825 | 2.50% | −€1,981.08 | Rejected — gross flat, CI [−€2.28, +€1.46]/trade, 2/10 positive years; cost bar €1.90/trade | [GitHub](https://github.com/hermogenesII/trading-bot-lab/blob/main/lab/bots/MeanRevBasketD1/src/MeanRevBasketD1.cs) | `MeanRevBasketD1/repro/2015-2024-basket/` |
 | NR7BreakoutD1 (NR7(7), 2×ATR(20) stop/trail, 5-bar cap) | 10 FX pairs (basket) | D1 | 2015–2024 | 1945 | −€5,743.05 | −€783.36 | 0.813 | 6.34% | −€4,959.69 | Rejected — negative gross, 3/10 positive years; 2025 not run | [local source — pending GitHub](../bots/NR7BreakoutD1/src/NR7BreakoutD1.cs) | `NR7BreakoutD1/repro/2015-2024-basket/` |
+| FxFixDriftM15 (London fix: short before, long after) | EURUSD | M15 | 2015–2024, €10,000 reference | 5187 | −€9,762.68 | −€7,174.38 | 0.682 | 97.83% | −€2,588.30 | Rejected — negative gross, 0/10 positive years; capital ladder stopped | [local source — pending GitHub](../bots/FxFixDriftM15/src/FxFixDriftM15.cs) | `FxFixDriftM15/repro/2015-2024-eurusd-m15-eur10000/` |
+| TokyoFixDriftM5 (Tokyo fix: long into 09:55) | USDJPY | M5 | 2015–2024, €10,000 reference | 2596 | −€8,473.11 | −€4,005.01 | 0.709 | 85.62% | −€4,468.10 | Rejected — negative gross, 0/10 positive years; capital ladder stopped; family closed | [local source — pending GitHub](../bots/TokyoFixDriftM5/src/TokyoFixDriftM5.cs) | `TokyoFixDriftM5/repro/2015-2024-usdjpy-m5-eur10000/` |
+| ETHVolTrendH4 (ATR expansion + 20-bar breakout) | ETHUSD | H4 | 2022–2024, €10,000 | 122 | +€2,448.48 | +€2,467.70 | 1.716 | 7.34% | −€19.22 | In-sample passed; 2025 holdout now separately recorded; conversion caveat, degenerate bootstrap, and exposure audit documented | [local source — pending GitHub](../bots/ETHVolTrendH4/src/ETHVolTrendH4.cs) | `ETHVolTrendH4/repro/2022-2024-ethusd-h4-eur10000/` |
+| ETHVolTrendH4 (ATR expansion + 20-bar breakout) | ETHUSD | H4 | 2025 holdout, €1,000 | 36 | +€55.52 | +€55.58 | 1.694 | 2.05% balance / 4.18% equity | −€0.06 | Holdout passed; 4–8 week €1,000 demo execution audit approved and in progress; one trade = 84% of net; short side not validated OOS | [local source — pending GitHub](../bots/ETHVolTrendH4/src/ETHVolTrendH4.cs) | `ETHVolTrendH4/repro/2025-ethusd-h4-eur1000-holdout/` |
 
 Basket row note: net, gross and fees are the **sum of ten independent €10,000 silos**
 (€100,000 total), not one account. Max DD is the equal-weight €10,000 portfolio
@@ -83,6 +105,15 @@ in the results table above.
 | Bot | Session | Config | Status | Next check |
 |---|---|---|---|---|
 | — | — | — | — | — |
+
+## Execution attempts without a frozen result
+
+These are operational records, not strategy results. They do not add to the tested
+strategy tally or satisfy a strategy gate.
+
+| Bot | Run ID | Requested configuration | Outcome | Record |
+|---|---|---|---|---|
+| ETHVolTrendH4 | `20261212T150000Z-ETHVolTrendH4-HOLDOUT` | ETHUSD H4, 2025-01-01–2025-12-31, €1,000, spread 8.0, commission 30.0 | No report or metrics were produced because the demo account was disconnected; the 2025 window was not loaded and this attempt did not consume the holdout. The false `done.txt error=None` later written on child termination is not completion. Connection recovered, the sizing smoke passed, and attempt 2 is separately listed as a frozen result above. | [`README.md`](../bots/ETHVolTrendH4/README.md) · [incident post-mortem](incident-2026-12-12-holdout-wedge.md) |
 
 ## How to read this
 

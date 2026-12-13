@@ -23,6 +23,7 @@ Exit codes
 import argparse
 import datetime
 import os
+import re
 import subprocess
 import sys
 import time
@@ -30,8 +31,26 @@ import time
 HOME = os.path.expanduser("~")
 LAB_ROOT = os.path.join(HOME, "cAlgo", "Data", "LabRunner")
 CONFIG = os.path.join(LAB_ROOT, "run.txt")
+STATE = os.path.join(LAB_ROOT, "state.txt")
 RUNS = os.path.join(LAB_ROOT, "runs")
 BOT_SOURCE_ROOT = os.path.join(HOME, "cAlgo", "Sources", "Robots")
+
+# cTrader display labels and CLI shorthands map to LabRunner.cs tokens here.
+TIMEFRAME_TOKENS = {
+    "d1": "d1",
+    "daily": "d1",
+    "h4": "h4",
+    "hour4": "h4",
+    "h1": "h1",
+    "hour1": "h1",
+    "hour": "h1",
+    "m30": "m30",
+    "minute30": "m30",
+    "m15": "m15",
+    "minute15": "m15",
+    "m5": "m5",
+    "minute5": "m5",
+}
 
 
 def atomic_write(path, text):
@@ -40,6 +59,50 @@ def atomic_write(path, text):
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(text)
     os.replace(tmp, path)
+
+
+def normalize_timeframe(display_name):
+    key = display_name.strip().lower()
+    try:
+        return TIMEFRAME_TOKENS[key]
+    except KeyError as exc:
+        accepted = "d1|daily|h4|h1|hour|m30|m15|m5"
+        raise ValueError(
+            f"unsupported timeframe {display_name!r}; accepted runner tokens: {accepted}"
+        ) from exc
+
+
+def validate_run_id_format(run_id):
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", run_id or ""):
+        raise ValueError("run ID must contain only letters, digits, dot, underscore, or hyphen")
+    return run_id
+
+
+def validate_run_id(run_id, state_path=STATE, runs_dir=RUNS):
+    validate_run_id_format(run_id)
+    if os.path.exists(state_path):
+        with open(state_path, encoding="utf-8") as f:
+            if f.read().strip() == run_id:
+                raise ValueError(f"run ID {run_id!r} was already consumed by LabRunner")
+    if os.path.exists(os.path.join(runs_dir, run_id)):
+        raise ValueError(f"run ID {run_id!r} already has a LabRunner run folder")
+    return run_id
+
+
+def build_run_config(run_id, robot, symbol, timeframe, start, end, balance, spread, commission):
+    validate_run_id_format(run_id)
+    token = normalize_timeframe(timeframe)
+    return (
+        f"id={run_id}\n"
+        f"robot={robot}\n"
+        f"symbol={symbol}\n"
+        f"timeframe={token}\n"
+        f"start={start}\n"
+        f"end={end}\n"
+        f"balance={float(balance)}\n"
+        f"spread={float(spread)}\n"
+        f"commission={float(commission)}\n"
+    )
 
 
 def build(bot):
@@ -59,7 +122,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--robot", required=True, help="cBot class name")
     ap.add_argument("--symbol", default="EURUSD")
-    ap.add_argument("--timeframe", default="Daily")
+    ap.add_argument("--timeframe", default="Daily",
+                    help="display label or LabRunner token; run.txt always gets the normalized token")
+    ap.add_argument("--run-id", help="explicit unique LabRunner run ID")
     ap.add_argument("--start", default="2015-01-01")
     ap.add_argument("--end", default="2025-12-31")
     ap.add_argument("--balance", type=float, default=10000)
@@ -70,14 +135,39 @@ def main():
     ap.add_argument("--freeze", action="store_true", help="freeze with freeze_run.py")
     ap.add_argument("--out", help="freeze output folder")
     ap.add_argument("--force", action="store_true", help="overwrite freeze folder")
+    ap.add_argument("--metadata-file",
+                    help="JSON artifact to clear before the run and include when freezing")
+    ap.add_argument("--metadata-name",
+                    help="frozen artifact filename (default: costprobe.json)")
     ap.add_argument("--no-start", action="store_true",
                     help="do not auto-start the LabRunner plugin")
     ap.add_argument("--restart", action="store_true",
                     help="restart cTrader first (needed for a brand-new bot)")
     args = ap.parse_args()
 
+    stamp = datetime.datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
+    requested_run_id = args.run_id or f"{stamp}-{args.robot}"
+    try:
+        run_id = validate_run_id(requested_run_id)
+        config = build_run_config(
+            run_id, args.robot, args.symbol, args.timeframe, args.start, args.end,
+            args.balance, args.spread, args.commission,
+        )
+    except ValueError as error:
+        ap.error(str(error))
+
     if args.build:
         build(args.robot)
+
+    metadata_file = None
+    if args.metadata_file:
+        if not args.freeze:
+            raise SystemExit("--metadata-file requires --freeze")
+        metadata_file = os.path.abspath(os.path.expanduser(args.metadata_file))
+        if os.path.exists(metadata_file):
+            os.remove(metadata_file)
+    elif args.metadata_name:
+        raise SystemExit("--metadata-name requires --metadata-file")
 
     if args.restart:
         pid = subprocess.run(["pgrep", "-f", "Applications/cTrader.app/Contents/MacOS/cTrader.Mac"],
@@ -96,23 +186,9 @@ def main():
             print("could not start the LabRunner plugin")
             return 3
 
-    stamp = datetime.datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
-    run_id = f"{stamp}-{args.robot}"
-    config = (
-        f"id={run_id}\n"
-        f"robot={args.robot}\n"
-        f"symbol={args.symbol}\n"
-        f"timeframe={args.timeframe}\n"
-        f"start={args.start}\n"
-        f"end={args.end}\n"
-        f"balance={args.balance}\n"
-        f"spread={args.spread}\n"
-        f"commission={args.commission}\n"
-    )
-
     atomic_write(CONFIG, config)
     print(f"queued {run_id}")
-    print(f"  {args.robot} {args.symbol} {args.timeframe} "
+    print(f"  {args.robot} {args.symbol} {normalize_timeframe(args.timeframe)} "
           f"{args.start} -> {args.end} balance {args.balance}")
 
     done = os.path.join(RUNS, run_id, "done.txt")
@@ -147,6 +223,10 @@ def main():
         ]
         if args.out:
             cmd += ["--out", args.out]
+        if metadata_file:
+            cmd += ["--metadata-file", metadata_file]
+            if args.metadata_name:
+                cmd += ["--metadata-name", args.metadata_name]
         if args.force:
             cmd += ["--force"]
         r = subprocess.run(cmd)

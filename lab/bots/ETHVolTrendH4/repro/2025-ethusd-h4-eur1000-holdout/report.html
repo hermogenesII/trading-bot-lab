@@ -1,0 +1,1359 @@
+
+<!DOCTYPE html>
+<html data-app-version="4.8.2">
+    <head>
+        <title>Historical Replay Report | cTrader</title>
+
+        <meta name="title" content="Historical Replay Report | cTrader">
+        <meta name="description" content="Backtesting report of a cBot from cTrader Algo: equity, trade statistics, parameters, used symbols, positions, orders, history.">
+
+        <meta name="author" content="Spotware Systems Ltd">
+
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+
+        <meta http-equiv="Content-type" content="text/html; charset=utf-8"/>
+        <meta http-equiv="Content-Security-Policy" content="default-src * 'self' 'unsafe-eval' 'unsafe-inline' data: https: http: gap: ws: wss: blob: filesystem: file:">
+        <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <meta name="format-detection" content="telephone=no">
+
+        <style type="text/css" data-fela-rehydration="58" data-fela-type="KEYFRAME">@-webkit-keyframes spinner-k1{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}@-moz-keyframes spinner-k1{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}@keyframes spinner-k1{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}@-webkit-keyframes spinner-k2{0%{transform:rotate(0deg)}100%{transform:rotate(-360deg)}}@-moz-keyframes spinner-k2{0%{transform:rotate(0deg)}100%{transform:rotate(-360deg)}}@keyframes spinner-k2{0%{transform:rotate(0deg)}100%{transform:rotate(-360deg)}}</style><style type="text/css" data-fela-rehydration="58" data-fela-type="RULE">.spinner-a{position:absolute}.spinner-b{margin-left:auto}.spinner-c{margin-bottom:auto}.spinner-d{margin-right:auto}.spinner-e{margin-top:auto}.spinner-f{top:0}.spinner-g{bottom:0}.spinner-h{left:0}.spinner-i{right:0}.spinner-j{width:50px}.spinner-k{height:50px}.spinner-l{display:flex}.spinner-m{z-index:200}.spinner-n:before{content:""}.spinner-o:before{position:absolute}.spinner-p:before{border-style:solid}.spinner-q:before{border-top-left-radius:50%}.spinner-r:before{border-top-right-radius:50%}.spinner-s:before{border-bottom-right-radius:50%}.spinner-t:before{border-bottom-left-radius:50%}.spinner-u:before{display:inline-block}.spinner-v:before{box-sizing:border-box}.spinner-w:before{border-width:7px}.spinner-x:before{border-top-color:transparent}.spinner-y:before{border-left-color:transparent}.spinner-z:before{margin-top:7px}.spinner-ab:before{margin-right:7px}.spinner-ac:before{margin-bottom:7px}.spinner-ae:before{margin-left:7px}.spinner-af:before{width:calc(100% - 14px)}.spinner-ag:before{height:calc(100% - 14px)}.spinner-ah:before{border-right-color:#e75731}.spinner-ai:before{border-bottom-color:#e75731}.spinner-aj:before{animation-iteration-count:infinite}.spinner-ak:before{animation-timing-function:linear}.spinner-al:before{animation-duration:0.6s}.spinner-am:before{animation-name:spinner-k2}.spinner-an:after{content:""}.spinner-ao:after{position:absolute}.spinner-ap:after{border-style:solid}.spinner-aq:after{border-top-left-radius:50%}.spinner-ar:after{border-top-right-radius:50%}.spinner-as:after{border-bottom-right-radius:50%}.spinner-at:after{border-bottom-left-radius:50%}.spinner-au:after{display:inline-block}.spinner-av:after{box-sizing:border-box}.spinner-aw:after{border-width:7px}.spinner-ax:after{border-top-color:transparent}.spinner-ay:after{border-left-color:transparent}.spinner-az:after{width:100%}.spinner-ba:after{height:100%}.spinner-bb:after{border-right-color:rgba(36, 150, 73, 0.9)}.spinner-bc:after{border-bottom-color:rgba(36, 150, 73, 0.9)}.spinner-bd:after{animation-iteration-count:infinite}.spinner-be:after{animation-timing-function:linear}.spinner-bf:after{animation-duration:0.9s}.spinner-bg:after{animation-name:spinner-k1}</style>
+
+        <style>
+            html {
+                height: 100%;
+            }
+
+            body {
+                height: 100%;
+                margin: 0;
+                padding: 0;
+                overflow: hidden;
+                background-color: #292929;
+            }
+
+            #root {
+                width: 100%;
+                height: 100%;
+            }
+        </style>
+
+        <!-- startBacktestingReport -->
+        <script type="application/json" id="backtesting-report">{
+  "main": {
+    "utcOffset": 0,
+    "language": "en",
+    "depositAsset": "EUR",
+    "depositAssetDigits": 2,
+    "period": "h4",
+    "symbol": "ETHUSD",
+    "brokerTitle": "",
+    "cBotName": "ETHVolTrendH4",
+    "roi": 5.55,
+    "netProfit": 55.52,
+    "startingCapital": 1000,
+    "endingEquity": 1055.5200000000004,
+    "endingBalance": 1055.5200000000004,
+    "testingPeriod": {
+      "duration": "11m 30d",
+      "startDate": 1735689600000,
+      "endDate": 1767139200000,
+      "formatted": "11m 30d (01/01/2025 - 31/12/2025)"
+    },
+    "accountType": "hedging",
+    "accountLeverage": 100,
+    "data": {
+      "type": "m1BarsFromServer",
+      "isCustom": false,
+      "customName": null
+    },
+    "spread": {
+      "type": "fixed",
+      "min": null,
+      "max": null,
+      "value": 8
+    },
+    "commissions": {
+      "type": "usdPerMillionUsdVolume",
+      "value": 30,
+      "applyCommissionAutomatically": false
+    },
+    "theme": "dark",
+    "titleKind": "backtesting",
+    "authorNickName": "hermogenesmagsinoii",
+    "authorLink": null,
+    "cBotLink": null,
+    "embedded": false
+  },
+  "equity": {
+    "points": [
+      {
+        "balance": 1000,
+        "minEquity": 1000,
+        "maxEquity": 1000,
+        "timestamp": 1735689600000
+      },
+      {
+        "balance": 1004.83,
+        "minEquity": 999.42,
+        "maxEquity": 1016.71,
+        "timestamp": 1736949600000
+      },
+      {
+        "balance": 1000.6600000000001,
+        "minEquity": 1000.89,
+        "maxEquity": 1005.49,
+        "timestamp": 1737038880000
+      },
+      {
+        "balance": 997.69,
+        "minEquity": 997.7900000000001,
+        "maxEquity": 1002.2500000000001,
+        "timestamp": 1737299040000
+      },
+      {
+        "balance": 1004.7800000000001,
+        "minEquity": 997.36,
+        "maxEquity": 1016.82,
+        "timestamp": 1739239200000
+      },
+      {
+        "balance": 1005.2400000000001,
+        "minEquity": 1003.5300000000001,
+        "maxEquity": 1019.0100000000001,
+        "timestamp": 1740938400000
+      },
+      {
+        "balance": 1001.2600000000001,
+        "minEquity": 1001.4400000000002,
+        "maxEquity": 1005.7200000000001,
+        "timestamp": 1740984720000
+      },
+      {
+        "balance": 997.8500000000001,
+        "minEquity": 997.9700000000001,
+        "maxEquity": 1002.0400000000001,
+        "timestamp": 1741167180000
+      },
+      {
+        "balance": 994.1800000000002,
+        "minEquity": 994.3800000000001,
+        "maxEquity": 998.5300000000001,
+        "timestamp": 1741717320000
+      },
+      {
+        "balance": 997.7600000000002,
+        "minEquity": 994.1100000000001,
+        "maxEquity": 1005.2700000000002,
+        "timestamp": 1743498000000
+      },
+      {
+        "balance": 993.1900000000002,
+        "minEquity": 993.5700000000002,
+        "maxEquity": 999.2300000000002,
+        "timestamp": 1743632160000
+      },
+      {
+        "balance": 996.7600000000002,
+        "minEquity": 989.9700000000001,
+        "maxEquity": 1008.8700000000001,
+        "timestamp": 1744232400000
+      },
+      {
+        "balance": 992.2400000000002,
+        "minEquity": 992.7200000000003,
+        "maxEquity": 997.2600000000002,
+        "timestamp": 1744750380000
+      },
+      {
+        "balance": 997.0500000000002,
+        "minEquity": 991.7900000000002,
+        "maxEquity": 1001.8100000000003,
+        "timestamp": 1745802000000
+      },
+      {
+        "balance": 1026.7300000000002,
+        "minEquity": 996.9100000000002,
+        "maxEquity": 1046.9800000000002,
+        "timestamp": 1747602000000
+      },
+      {
+        "balance": 1021.7200000000003,
+        "minEquity": 1022.2100000000003,
+        "maxEquity": 1030.1200000000003,
+        "timestamp": 1748133840000
+      },
+      {
+        "balance": 1016.9200000000003,
+        "minEquity": 1017.0400000000003,
+        "maxEquity": 1021.8900000000002,
+        "timestamp": 1749217560000
+      },
+      {
+        "balance": 1011.8700000000003,
+        "minEquity": 1012.1200000000003,
+        "maxEquity": 1022.5700000000003,
+        "timestamp": 1749760800000
+      },
+      {
+        "balance": 1007.9700000000004,
+        "minEquity": 1007.2800000000003,
+        "maxEquity": 1012.1200000000003,
+        "timestamp": 1750410000000
+      },
+      {
+        "balance": 1005.7100000000004,
+        "minEquity": 1004.7000000000004,
+        "maxEquity": 1015.0700000000004,
+        "timestamp": 1750712400000
+      },
+      {
+        "balance": 1005.9100000000004,
+        "minEquity": 1003.1800000000004,
+        "maxEquity": 1009.6200000000003,
+        "timestamp": 1751648400000
+      },
+      {
+        "balance": 1052.6700000000005,
+        "minEquity": 1005.8000000000004,
+        "maxEquity": 1062.9500000000005,
+        "timestamp": 1753160400000
+      },
+      {
+        "balance": 1048.2700000000004,
+        "minEquity": 1048.5100000000004,
+        "maxEquity": 1054.3000000000006,
+        "timestamp": 1753369260000
+      },
+      {
+        "balance": 1048.1100000000004,
+        "minEquity": 1047.9900000000005,
+        "maxEquity": 1052.8900000000003,
+        "timestamp": 1754269200000
+      },
+      {
+        "balance": 1057.2300000000002,
+        "minEquity": 1046.7900000000004,
+        "maxEquity": 1066.6800000000003,
+        "timestamp": 1755277200000
+      },
+      {
+        "balance": 1053.4600000000003,
+        "minEquity": 1053.7400000000002,
+        "maxEquity": 1058.5200000000002,
+        "timestamp": 1755711960000
+      },
+      {
+        "balance": 1050.9700000000003,
+        "minEquity": 1050.2900000000002,
+        "maxEquity": 1057.0000000000002,
+        "timestamp": 1756112400000
+      },
+      {
+        "balance": 1046.6200000000003,
+        "minEquity": 1046.7700000000002,
+        "maxEquity": 1056.9000000000003,
+        "timestamp": 1759099560000
+      },
+      {
+        "balance": 1047.8400000000004,
+        "minEquity": 1046.2300000000002,
+        "maxEquity": 1062.4100000000003,
+        "timestamp": 1760000400000
+      },
+      {
+        "balance": 1052.1500000000003,
+        "minEquity": 1044.8400000000004,
+        "maxEquity": 1067.9700000000005,
+        "timestamp": 1760288400000
+      },
+      {
+        "balance": 1049.7800000000004,
+        "minEquity": 1049.4900000000002,
+        "maxEquity": 1054.8600000000004,
+        "timestamp": 1760893200000
+      },
+      {
+        "balance": 1058.7500000000005,
+        "minEquity": 1047.3100000000004,
+        "maxEquity": 1069.1800000000005,
+        "timestamp": 1762552800000
+      },
+      {
+        "balance": 1069.7000000000005,
+        "minEquity": 1058.3100000000004,
+        "maxEquity": 1074.7000000000005,
+        "timestamp": 1763877600000
+      },
+      {
+        "balance": 1068.7900000000004,
+        "minEquity": 1067.9000000000005,
+        "maxEquity": 1075.7200000000005,
+        "timestamp": 1764957600000
+      },
+      {
+        "balance": 1064.1700000000005,
+        "minEquity": 1064.4000000000003,
+        "maxEquity": 1070.5800000000004,
+        "timestamp": 1765422180000
+      },
+      {
+        "balance": 1061.1900000000005,
+        "minEquity": 1061.0500000000006,
+        "maxEquity": 1065.2300000000005,
+        "timestamp": 1765792800000
+      },
+      {
+        "balance": 1055.5200000000004,
+        "minEquity": 1056.1900000000005,
+        "maxEquity": 1063.4500000000005,
+        "timestamp": 1766157420000
+      },
+      {
+        "balance": 1055.5200000000004,
+        "minEquity": 1055.5200000000004,
+        "maxEquity": 1055.5200000000004,
+        "timestamp": 1767225540000
+      }
+    ],
+    "maxBalanceDrawdownPercent": 2.047276304383807,
+    "maxEquityDrawdownPercent": 4.183461002120368,
+    "maxBalanceDrawdownAbsolute": 21.019999999999868,
+    "maxEquityDrawdownAbsolute": 43.79999999999984
+  },
+  "tradeStatistics": {
+    "netProfit": {
+      "all": 55.52,
+      "long": 56.47,
+      "short": -0.95
+    },
+    "profitFactor": {
+      "all": 1.69,
+      "long": 2.6,
+      "short": 0.98
+    },
+    "commissions": {
+      "all": -0.06,
+      "long": -0.04,
+      "short": -0.02
+    },
+    "swaps": {
+      "all": 0,
+      "long": 0,
+      "short": 0
+    },
+    "totalTrades": {
+      "all": 36,
+      "long": 15,
+      "short": 21
+    },
+    "winningTrades": {
+      "all": 14,
+      "long": 6,
+      "short": 8
+    },
+    "maxConsecutiveWinningTrades": {
+      "all": 2,
+      "long": 3,
+      "short": 2
+    },
+    "largestWinningTrade": {
+      "all": 46.76,
+      "long": 46.76,
+      "short": 10.95
+    },
+    "losingTrades": {
+      "all": 22,
+      "long": 9,
+      "short": 13
+    },
+    "maxConsecutiveLosingTrades": {
+      "all": 5,
+      "long": 4,
+      "short": 7
+    },
+    "largestLosingTrade": {
+      "all": -5.67,
+      "long": -5.05,
+      "short": -5.67
+    },
+    "averageTrade": {
+      "all": 1.54,
+      "long": 3.76,
+      "short": -0.05
+    }
+  },
+  "usedSymbols": [
+    {
+      "symbol": "ETHUSD",
+      "period": "h4",
+      "swapTime": "21:30",
+      "baseAsset": "ETH",
+      "baseAssetDigits": 8,
+      "quoteAsset": "USD",
+      "quoteAssetDigits": 2,
+      "commissions": {
+        "type": "usdPerMillionUsdVolume",
+        "value": 30,
+        "applyCommissionAutomatically": false
+      },
+      "swapLong": 0,
+      "swapShort": 0,
+      "threeDaySwaps": null,
+      "weekendSwaps": false,
+      "swapPeriods": 24,
+      "gracePeriods": 0,
+      "digits": 3,
+      "lotSize": 1,
+      "stepVolume": 0.01,
+      "pipPosition": 1,
+      "swapCalculationType": "pips"
+    },
+    {
+      "symbol": "EURUSD",
+      "period": "h4",
+      "swapTime": "21:30",
+      "baseAsset": "EUR",
+      "baseAssetDigits": 2,
+      "quoteAsset": "USD",
+      "quoteAssetDigits": 2,
+      "commissions": {
+        "type": "usdPerMillionUsdVolume",
+        "value": 30,
+        "applyCommissionAutomatically": false
+      },
+      "swapLong": -2.445,
+      "swapShort": -0.105,
+      "threeDaySwaps": "wednesday",
+      "weekendSwaps": false,
+      "swapPeriods": 24,
+      "gracePeriods": 0,
+      "digits": 5,
+      "lotSize": 100000,
+      "stepVolume": 1000,
+      "pipPosition": 4,
+      "swapCalculationType": "pips"
+    }
+  ],
+  "positions": {
+    "columns": [
+      "id",
+      "symbol",
+      "quantity",
+      "volume",
+      "direction",
+      "entryPrice",
+      "tp",
+      "sl",
+      "commissions",
+      "closingCommissions",
+      "created",
+      "label",
+      "comment",
+      "pips",
+      "net",
+      "gross",
+      "swaps"
+    ],
+    "items": [],
+    "marginUsed": 0,
+    "freeMargin": 1055.5200000000004,
+    "marginLevel": null,
+    "unrealizedNet": 0,
+    "unrealizedGross": 0
+  },
+  "orders": {
+    "columns": [
+      "id",
+      "symbol",
+      "direction",
+      "created",
+      "quantity",
+      "volume",
+      "orderType",
+      "submittedPrice",
+      "distance",
+      "tp",
+      "sl",
+      "expiryDate",
+      "currentPrice",
+      "limitRange",
+      "comment",
+      "label"
+    ],
+    "items": []
+  },
+  "history": {
+    "columns": [
+      "id",
+      "symbol",
+      "direction",
+      "net",
+      "gross",
+      "entryTime",
+      "closeTime",
+      "entryPrice",
+      "closePrice",
+      "swaps",
+      "commissions",
+      "volume",
+      "label",
+      "comment",
+      "quantity",
+      "pips",
+      "balanceDrawdownAbsolute",
+      "balanceDrawdownPercent",
+      "equityDrawdownAbsolute",
+      "equityDrawdownPercent"
+    ],
+    "items": [
+      {
+        "symbol": "ETHUSD",
+        "direction": "sell",
+        "id": 2,
+        "net": 4.83,
+        "gross": 4.83,
+        "entryTime": 1736272800000,
+        "closeTime": 1736949600000,
+        "entryPrice": 3442.439,
+        "closePrice": 3300.608,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.04,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1004.83,
+        "quantity": 0.04,
+        "pips": 1418.3099999999997,
+        "balanceDrawdownPercent": 0,
+        "equityDrawdownPercent": 1.1684747863205824,
+        "balanceDrawdownAbsolute": 0,
+        "equityDrawdownAbsolute": 11.879999999999995
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "buy",
+        "id": 4,
+        "net": -4.17,
+        "gross": -4.17,
+        "entryTime": 1736978400000,
+        "closeTime": 1737038880000,
+        "entryPrice": 3433.899,
+        "closePrice": 3270.692,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.03,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1000.6600000000001,
+        "quantity": 0.03,
+        "pips": -1632.07,
+        "balanceDrawdownPercent": 0,
+        "equityDrawdownPercent": 1.5559992524908823,
+        "balanceDrawdownAbsolute": 0,
+        "equityDrawdownAbsolute": 15.82000000000005
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "sell",
+        "id": 6,
+        "net": -2.97,
+        "gross": -2.97,
+        "entryTime": 1737280800000,
+        "closeTime": 1737299040000,
+        "entryPrice": 3227.363,
+        "closePrice": 3401.817,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.02,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 997.69,
+        "quantity": 0.02,
+        "pips": -1744.54,
+        "balanceDrawdownPercent": 0.41499557139018145,
+        "equityDrawdownPercent": 1.8609042893253689,
+        "balanceDrawdownAbsolute": 4.169999999999959,
+        "equityDrawdownAbsolute": 18.91999999999996
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "sell",
+        "id": 8,
+        "net": 7.09,
+        "gross": 7.09,
+        "entryTime": 1738519200000,
+        "closeTime": 1739239200000,
+        "entryPrice": 2974.318,
+        "closePrice": 2696.918,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.03,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1004.7800000000001,
+        "quantity": 0.03,
+        "pips": 2773.9999999999995,
+        "balanceDrawdownPercent": 0.7105679567688057,
+        "equityDrawdownPercent": 1.9031975686282245,
+        "balanceDrawdownAbsolute": 7.139999999999986,
+        "equityDrawdownAbsolute": 19.350000000000023
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "sell",
+        "id": 10,
+        "net": 0.46,
+        "gross": 0.46,
+        "entryTime": 1740448800000,
+        "closeTime": 1740938400000,
+        "entryPrice": 2496.746,
+        "closePrice": 2483.284,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.04,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1005.2400000000001,
+        "quantity": 0.04,
+        "pips": 134.61999999999998,
+        "balanceDrawdownPercent": 0.004975966083810645,
+        "equityDrawdownPercent": 1.440613929205804,
+        "balanceDrawdownAbsolute": 0.049999999999954525,
+        "equityDrawdownAbsolute": 14.680000000000064
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "buy",
+        "id": 12,
+        "net": -3.98,
+        "gross": -3.98,
+        "entryTime": 1740952800000,
+        "closeTime": 1740984720000,
+        "entryPrice": 2527.004,
+        "closePrice": 2371.274,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.03,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1001.2600000000001,
+        "quantity": 0.03,
+        "pips": -1557.2999999999997,
+        "balanceDrawdownPercent": 0,
+        "equityDrawdownPercent": 1.7242225297102023,
+        "balanceDrawdownAbsolute": 0,
+        "equityDrawdownAbsolute": 17.569999999999936
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "sell",
+        "id": 14,
+        "net": -3.41,
+        "gross": -3.41,
+        "entryTime": 1741053600000,
+        "closeTime": 1741167180000,
+        "entryPrice": 2057.004,
+        "closePrice": 2257.103,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.02,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 997.8500000000001,
+        "quantity": 0.02,
+        "pips": -2000.9899999999998,
+        "balanceDrawdownPercent": 0.3959253511599121,
+        "equityDrawdownPercent": 2.0647491192431833,
+        "balanceDrawdownAbsolute": 3.9799999999999045,
+        "equityDrawdownAbsolute": 21.039999999999964
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "sell",
+        "id": 16,
+        "net": -3.67,
+        "gross": -3.67,
+        "entryTime": 1741654800000,
+        "closeTime": 1741717320000,
+        "entryPrice": 1813.251,
+        "closePrice": 1956.788,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.03,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 994.1800000000002,
+        "quantity": 0.03,
+        "pips": -1435.37,
+        "balanceDrawdownPercent": 0.7351478253949175,
+        "equityDrawdownPercent": 2.417051844437247,
+        "balanceDrawdownAbsolute": 7.389999999999873,
+        "equityDrawdownAbsolute": 24.629999999999995
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "sell",
+        "id": 18,
+        "net": 3.58,
+        "gross": 3.6,
+        "entryTime": 1743138000000,
+        "closeTime": 1743498000000,
+        "entryPrice": 1938.411,
+        "closePrice": 1885.568,
+        "commissions": -0.02,
+        "swaps": 0,
+        "volume": 0.08,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 997.7600000000002,
+        "quantity": 0.08,
+        "pips": 528.43,
+        "balanceDrawdownPercent": 1.1002347698061956,
+        "equityDrawdownPercent": 2.443548149674682,
+        "balanceDrawdownAbsolute": 11.059999999999832,
+        "equityDrawdownAbsolute": 24.899999999999977
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "buy",
+        "id": 20,
+        "net": -4.57,
+        "gross": -4.57,
+        "entryTime": 1743526800000,
+        "closeTime": 1743632160000,
+        "entryPrice": 1916.111,
+        "closePrice": 1826.643,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.06,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 993.1900000000002,
+        "quantity": 0.06,
+        "pips": -894.68,
+        "balanceDrawdownPercent": 0.7441009112251592,
+        "equityDrawdownPercent": 2.496540760149551,
+        "balanceDrawdownAbsolute": 7.479999999999791,
+        "equityDrawdownAbsolute": 25.43999999999994
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "sell",
+        "id": 22,
+        "net": 3.57,
+        "gross": 3.57,
+        "entryTime": 1743685200000,
+        "closeTime": 1744232400000,
+        "entryPrice": 1759.31,
+        "closePrice": 1675.5149999999999,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.05,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 996.7600000000002,
+        "quantity": 0.05,
+        "pips": 837.9499999999999,
+        "balanceDrawdownPercent": 1.19871871393894,
+        "equityDrawdownPercent": 2.8498248299820372,
+        "balanceDrawdownAbsolute": 12.04999999999984,
+        "equityDrawdownAbsolute": 29.039999999999964
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "buy",
+        "id": 24,
+        "net": -4.52,
+        "gross": -4.52,
+        "entryTime": 1744635600000,
+        "closeTime": 1744750380000,
+        "entryPrice": 1678.098,
+        "closePrice": 1589.654,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.06,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 992.2400000000002,
+        "quantity": 0.06,
+        "pips": -884.4399999999999,
+        "balanceDrawdownPercent": 0.8435796426723757,
+        "equityDrawdownPercent": 2.579955054415545,
+        "balanceDrawdownAbsolute": 8.47999999999979,
+        "equityDrawdownAbsolute": 26.28999999999985
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "buy",
+        "id": 26,
+        "net": 4.8100000000000005,
+        "gross": 4.83,
+        "entryTime": 1745341200000,
+        "closeTime": 1745802000000,
+        "entryPrice": 1692.85,
+        "closePrice": 1773.895,
+        "commissions": -0.02,
+        "swaps": 0,
+        "volume": 0.07,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 997.0500000000002,
+        "quantity": 0.07,
+        "pips": 810.4499999999999,
+        "balanceDrawdownPercent": 1.2932235088137958,
+        "equityDrawdownPercent": 2.6712201057889433,
+        "balanceDrawdownAbsolute": 12.999999999999773,
+        "equityDrawdownAbsolute": 27.219999999999914
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "buy",
+        "id": 28,
+        "net": 29.68,
+        "gross": 29.7,
+        "entryTime": 1746680400000,
+        "closeTime": 1747602000000,
+        "entryPrice": 1895.035,
+        "closePrice": 2393.221,
+        "commissions": -0.02,
+        "swaps": 0,
+        "volume": 0.07,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1026.7300000000002,
+        "quantity": 0.07,
+        "pips": 4981.86,
+        "balanceDrawdownPercent": 0.8147308105526869,
+        "equityDrawdownPercent": 2.188198437410464,
+        "balanceDrawdownAbsolute": 8.189999999999827,
+        "equityDrawdownAbsolute": 22.910000000000082
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "buy",
+        "id": 30,
+        "net": -5.01,
+        "gross": -5.01,
+        "entryTime": 1747890000000,
+        "closeTime": 1748133840000,
+        "entryPrice": 2629.573,
+        "closePrice": 2482.416,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.04,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1021.7200000000003,
+        "quantity": 0.04,
+        "pips": -1471.57,
+        "balanceDrawdownPercent": 0,
+        "equityDrawdownPercent": 2.3658522607881696,
+        "balanceDrawdownAbsolute": 0,
+        "equityDrawdownAbsolute": 24.769999999999982
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "sell",
+        "id": 32,
+        "net": -4.8,
+        "gross": -4.8,
+        "entryTime": 1749157200000,
+        "closeTime": 1749217560000,
+        "entryPrice": 2399.219,
+        "closePrice": 2511.876,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.05,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1016.9200000000003,
+        "quantity": 0.05,
+        "pips": -1126.57,
+        "balanceDrawdownPercent": 0.4879569117489272,
+        "equityDrawdownPercent": 2.859653479531599,
+        "balanceDrawdownAbsolute": 5.0099999999997635,
+        "equityDrawdownAbsolute": 29.93999999999994
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "buy",
+        "id": 34,
+        "net": -5.05,
+        "gross": -5.05,
+        "entryTime": 1749560400000,
+        "closeTime": 1749760800000,
+        "entryPrice": 2765.358,
+        "closePrice": 2666.559,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.06,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1011.8700000000003,
+        "quantity": 0.06,
+        "pips": -987.99,
+        "balanceDrawdownPercent": 0.9554605397718698,
+        "equityDrawdownPercent": 3.329576496208131,
+        "balanceDrawdownAbsolute": 9.809999999999718,
+        "equityDrawdownAbsolute": 34.8599999999999
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "sell",
+        "id": 36,
+        "net": -3.9,
+        "gross": -3.9,
+        "entryTime": 1750179600000,
+        "closeTime": 1750410000000,
+        "entryPrice": 2461.668,
+        "closePrice": 2553.223,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.05,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1007.9700000000004,
+        "quantity": 0.05,
+        "pips": -915.5500000000001,
+        "balanceDrawdownPercent": 1.4473133150876765,
+        "equityDrawdownPercent": 3.791858488223263,
+        "balanceDrawdownAbsolute": 14.859999999999673,
+        "equityDrawdownAbsolute": 39.69999999999993
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "sell",
+        "id": 38,
+        "net": -2.26,
+        "gross": -2.26,
+        "entryTime": 1750554000000,
+        "closeTime": 1750712400000,
+        "entryPrice": 2293.552,
+        "closePrice": 2346.5260000000003,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.05,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1005.7100000000004,
+        "quantity": 0.05,
+        "pips": -529.7399999999999,
+        "balanceDrawdownPercent": 1.8271600128563108,
+        "equityDrawdownPercent": 4.0382815335536355,
+        "balanceDrawdownAbsolute": 18.75999999999965,
+        "equityDrawdownAbsolute": 42.27999999999986
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "buy",
+        "id": 40,
+        "net": 0.2,
+        "gross": 0.2,
+        "entryTime": 1750784400000,
+        "closeTime": 1751648400000,
+        "entryPrice": 2478.46,
+        "closePrice": 2486.156,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.03,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1005.9100000000004,
+        "quantity": 0.03,
+        "pips": 76.96,
+        "balanceDrawdownPercent": 2.047276304383782,
+        "equityDrawdownPercent": 4.183461002120368,
+        "balanceDrawdownAbsolute": 21.01999999999964,
+        "equityDrawdownAbsolute": 43.79999999999984
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "buy",
+        "id": 42,
+        "net": 46.76,
+        "gross": 46.76,
+        "entryTime": 1752094800000,
+        "closeTime": 1753160400000,
+        "entryPrice": 2737.431,
+        "closePrice": 3652.672,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.06,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1052.6700000000005,
+        "quantity": 0.06,
+        "pips": 9152.41,
+        "balanceDrawdownPercent": 2.0277969865494923,
+        "equityDrawdownPercent": 3.9332174444592853,
+        "balanceDrawdownAbsolute": 20.819999999999595,
+        "equityDrawdownAbsolute": 41.179999999999836
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "sell",
+        "id": 44,
+        "net": -4.4,
+        "gross": -4.4,
+        "entryTime": 1753290000000,
+        "closeTime": 1753369260000,
+        "entryPrice": 3569.614,
+        "closePrice": 3742.0280000000002,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.03,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1048.2700000000004,
+        "quantity": 0.03,
+        "pips": -1724.1399999999999,
+        "balanceDrawdownPercent": 0,
+        "equityDrawdownPercent": 1.3584834658262428,
+        "balanceDrawdownAbsolute": 0,
+        "equityDrawdownAbsolute": 14.440000000000055
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "sell",
+        "id": 46,
+        "net": -0.16,
+        "gross": -0.16,
+        "entryTime": 1754082000000,
+        "closeTime": 1754269200000,
+        "entryPrice": 3539.129,
+        "closePrice": 3545.226,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.03,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1048.1100000000004,
+        "quantity": 0.03,
+        "pips": -60.97,
+        "balanceDrawdownPercent": 0.41798474355682597,
+        "equityDrawdownPercent": 1.4074039230443605,
+        "balanceDrawdownAbsolute": 4.399999999999636,
+        "equityDrawdownAbsolute": 14.960000000000036
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "buy",
+        "id": 48,
+        "net": 9.12,
+        "gross": 9.12,
+        "entryTime": 1754686800000,
+        "closeTime": 1755277200000,
+        "entryPrice": 4056.171,
+        "closePrice": 4413.292,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.03,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1057.2300000000002,
+        "quantity": 0.03,
+        "pips": 3571.2099999999996,
+        "balanceDrawdownPercent": 0.4331841887770831,
+        "equityDrawdownPercent": 1.5202972858554094,
+        "balanceDrawdownAbsolute": 4.559999999999718,
+        "equityDrawdownAbsolute": 16.160000000000082
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "sell",
+        "id": 50,
+        "net": -3.77,
+        "gross": -3.77,
+        "entryTime": 1755622800000,
+        "closeTime": 1755711960000,
+        "entryPrice": 4140.128,
+        "closePrice": 4361.518,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.02,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1053.4600000000003,
+        "quantity": 0.02,
+        "pips": -2213.8999999999996,
+        "balanceDrawdownPercent": 0,
+        "equityDrawdownPercent": 1.2131098361270531,
+        "balanceDrawdownAbsolute": 0,
+        "equityDrawdownAbsolute": 12.940000000000055
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "buy",
+        "id": 52,
+        "net": -2.49,
+        "gross": -2.49,
+        "entryTime": 1755882000000,
+        "closeTime": 1756112400000,
+        "entryPrice": 4743.827,
+        "closePrice": 4597.799,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.02,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1050.9700000000003,
+        "quantity": 0.02,
+        "pips": -1460.2799999999997,
+        "balanceDrawdownPercent": 0.3565922268569517,
+        "equityDrawdownPercent": 1.5365432932088439,
+        "balanceDrawdownAbsolute": 3.7699999999997544,
+        "equityDrawdownAbsolute": 16.3900000000001
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "sell",
+        "id": 54,
+        "net": -4.35,
+        "gross": -4.35,
+        "entryTime": 1758776400000,
+        "closeTime": 1759099560000,
+        "entryPrice": 4002.609,
+        "closePrice": 4130.303,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.04,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1046.6200000000003,
+        "quantity": 0.04,
+        "pips": -1276.94,
+        "balanceDrawdownPercent": 0.592113352818191,
+        "equityDrawdownPercent": 1.866539168260404,
+        "balanceDrawdownAbsolute": 6.2599999999997635,
+        "equityDrawdownAbsolute": 19.910000000000082
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "buy",
+        "id": 56,
+        "net": 1.22,
+        "gross": 1.22,
+        "entryTime": 1759309200000,
+        "closeTime": 1760000400000,
+        "entryPrice": 4293.005,
+        "closePrice": 4328.763,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.04,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1047.8400000000004,
+        "quantity": 0.04,
+        "pips": 357.58,
+        "balanceDrawdownPercent": 1.0035659222685414,
+        "equityDrawdownPercent": 1.9171635354558105,
+        "balanceDrawdownAbsolute": 10.609999999999673,
+        "equityDrawdownAbsolute": 20.450000000000045
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "sell",
+        "id": 58,
+        "net": 4.31,
+        "gross": 4.31,
+        "entryTime": 1760029200000,
+        "closeTime": 1760288400000,
+        "entryPrice": 4278.716,
+        "closePrice": 4109.834,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.03,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1052.1500000000003,
+        "quantity": 0.03,
+        "pips": 1688.82,
+        "balanceDrawdownPercent": 0.8881700292272863,
+        "equityDrawdownPercent": 2.0474744065699095,
+        "balanceDrawdownAbsolute": 9.389999999999645,
+        "equityDrawdownAbsolute": 21.839999999999918
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "sell",
+        "id": 60,
+        "net": -2.37,
+        "gross": -2.37,
+        "entryTime": 1760648400000,
+        "closeTime": 1760893200000,
+        "entryPrice": 3843.807,
+        "closePrice": 3983.1600000000003,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.02,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1049.7800000000004,
+        "quantity": 0.02,
+        "pips": -1393.53,
+        "balanceDrawdownPercent": 0.48050093167992775,
+        "equityDrawdownPercent": 1.7303856849911738,
+        "balanceDrawdownAbsolute": 5.0799999999997,
+        "equityDrawdownAbsolute": 18.480000000000246
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "sell",
+        "id": 62,
+        "net": 8.97,
+        "gross": 8.97,
+        "entryTime": 1761829200000,
+        "closeTime": 1762552800000,
+        "entryPrice": 3818.279,
+        "closePrice": 3467.146,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.03,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1058.7500000000005,
+        "quantity": 0.03,
+        "pips": 3511.3299999999995,
+        "balanceDrawdownPercent": 0.7046716419321803,
+        "equityDrawdownPercent": 1.9345112690431445,
+        "balanceDrawdownAbsolute": 7.449999999999591,
+        "equityDrawdownAbsolute": 20.660000000000082
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "sell",
+        "id": 64,
+        "net": 10.95,
+        "gross": 10.95,
+        "entryTime": 1763056800000,
+        "closeTime": 1763877600000,
+        "entryPrice": 3253.267,
+        "closePrice": 2824.818,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.03,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1069.7000000000005,
+        "quantity": 0.03,
+        "pips": 4284.49,
+        "balanceDrawdownPercent": 0,
+        "equityDrawdownPercent": 1.01666697843208,
+        "balanceDrawdownAbsolute": 0,
+        "equityDrawdownAbsolute": 10.870000000000118
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "buy",
+        "id": 66,
+        "net": -0.91,
+        "gross": -0.91,
+        "entryTime": 1764741600000,
+        "closeTime": 1764957600000,
+        "entryPrice": 3059.857,
+        "closePrice": 3033.188,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.04,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1068.7900000000004,
+        "quantity": 0.04,
+        "pips": -266.69,
+        "balanceDrawdownPercent": 0,
+        "equityDrawdownPercent": 0.7269549696947099,
+        "balanceDrawdownAbsolute": 0,
+        "equityDrawdownAbsolute": 7.819999999999936
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "buy",
+        "id": 68,
+        "net": -4.62,
+        "gross": -4.62,
+        "entryTime": 1765303200000,
+        "closeTime": 1765422180000,
+        "entryPrice": 3375.421,
+        "closePrice": 3194.57,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.03,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1064.1700000000005,
+        "quantity": 0.03,
+        "pips": -1808.51,
+        "balanceDrawdownPercent": 0.08507058053656417,
+        "equityDrawdownPercent": 1.0523184471795783,
+        "balanceDrawdownAbsolute": 0.9099999999996271,
+        "equityDrawdownAbsolute": 11.320000000000164
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "sell",
+        "id": 70,
+        "net": -2.98,
+        "gross": -2.98,
+        "entryTime": 1765562400000,
+        "closeTime": 1765792800000,
+        "entryPrice": 3066.706,
+        "closePrice": 3154.222,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.04,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1061.1900000000005,
+        "quantity": 0.04,
+        "pips": -875.16,
+        "balanceDrawdownPercent": 0.5169673740300571,
+        "equityDrawdownPercent": 1.363737775629331,
+        "balanceDrawdownAbsolute": 5.529999999999518,
+        "equityDrawdownAbsolute": 14.669999999999845
+      },
+      {
+        "symbol": "ETHUSD",
+        "direction": "sell",
+        "id": 72,
+        "net": -5.67,
+        "gross": -5.67,
+        "entryTime": 1765994400000,
+        "closeTime": 1766157420000,
+        "entryPrice": 2846.107,
+        "closePrice": 3012.549,
+        "commissions": 0,
+        "swaps": 0,
+        "volume": 0.04,
+        "label": "ETHVolTrendH4",
+        "comment": null,
+        "balance": 1055.5200000000004,
+        "quantity": 0.04,
+        "pips": -1664.42,
+        "balanceDrawdownPercent": 0.7955501542488119,
+        "equityDrawdownPercent": 1.815528204365445,
+        "balanceDrawdownAbsolute": 8.509999999999536,
+        "equityDrawdownAbsolute": 19.529999999999973
+      }
+    ]
+  }
+}</script>
+        <!-- endBacktestingReport -->
+    </head>
+    <body>
+        <div class="spinner-a spinner-b spinner-c spinner-d spinner-e spinner-f spinner-g spinner-h spinner-i spinner-j spinner-k spinner-l spinner-m spinner-n spinner-o spinner-p spinner-q spinner-r spinner-s spinner-t spinner-u spinner-v spinner-w spinner-x spinner-y spinner-z spinner-ab spinner-ac spinner-ae spinner-af spinner-ag spinner-ah spinner-ai spinner-aj spinner-ak spinner-al spinner-am spinner-an spinner-ao spinner-ap spinner-aq spinner-ar spinner-as spinner-at spinner-au spinner-av spinner-aw spinner-ax spinner-ay spinner-az spinner-ba spinner-bb spinner-bc spinner-bd spinner-be spinner-bf spinner-bg waitingIndicator" data-test-id="loader"></div>
+        <div id="root"></div>
+
+            <script id="init" defer src="https://backtesting.ctrader.com/v5.0.0/bundle/index-31bd62a5e13b796fd66a.js"></script>
+
+        <script type="text/javascript" id="app-init">
+            var script = document.getElementById('init');
+            script.onload = () => {
+                initApp('root');
+
+                script.remove();
+                document.getElementById('app-init').remove();
+            }
+        </script>
+    </body>
+</html>

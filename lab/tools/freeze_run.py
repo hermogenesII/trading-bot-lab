@@ -23,6 +23,7 @@ Writes
         parameters.cbotset
         log.txt
         events.json
+        run.txt                # exact LabRunner request consumed for this run
         params.json          # effective parameter values, when the plugin wrote them
         source.cs            # the exact .cs that produced the run, if found
         trades.csv
@@ -38,7 +39,9 @@ import datetime
 import glob
 import hashlib
 import json
+import math
 import os
+import random
 import re
 import shutil
 import sys
@@ -77,6 +80,123 @@ def sha256(path):
 
 def dt(ms):
     return datetime.datetime.utcfromtimestamp(ms / 1000)
+
+
+def yearly_pnl(hist, first_year, last_year):
+    yearly = {
+        str(year): {
+            "trades": 0,
+            "net": 0.0,
+            "wins": 0,
+            "commissions": 0.0,
+            "swaps": 0.0,
+            "gross_before_costs": 0.0,
+        }
+        for year in range(first_year, last_year + 1)
+    }
+    for trade in hist:
+        year = dt(trade["closeTime"]).strftime("%Y")
+        result = yearly.setdefault(year, {
+            "trades": 0,
+            "net": 0.0,
+            "wins": 0,
+            "commissions": 0.0,
+            "swaps": 0.0,
+            "gross_before_costs": 0.0,
+        })
+        net = float(trade["net"])
+        commission = float(trade.get("commissions") or 0)
+        swap = float(trade.get("swaps") or 0)
+        result["trades"] += 1
+        result["net"] += net
+        result["wins"] += int(net > 0)
+        result["commissions"] += commission
+        result["swaps"] += swap
+        result["gross_before_costs"] += net - commission - swap
+
+    for result in yearly.values():
+        result["net"] = round(result["net"], 2)
+        result["commissions"] = round(result["commissions"], 2)
+        result["swaps"] = round(result["swaps"], 2)
+        result["gross_before_costs"] = round(result["gross_before_costs"], 2)
+        result["win_rate_pct"] = round(
+            result["wins"] / result["trades"] * 100, 1
+        ) if result["trades"] else None
+    return yearly
+
+
+def year_cluster_bootstrap_lower(gross_by_year, replicates=10000, seed=20261212):
+    if len(gross_by_year) != 3:
+        return None
+    rng = random.Random(seed)
+    samples = sorted(
+        sum(rng.choice(gross_by_year) for _ in gross_by_year)
+        for _ in range(replicates)
+    )
+    percentile = 0.0125  # lower end of a two-sided 97.5% interval
+    position = percentile * (len(samples) - 1)
+    lower = math.floor(position)
+    upper = math.ceil(position)
+    value = samples[lower] + (position - lower) * (samples[upper] - samples[lower])
+    return round(value, 2)
+
+
+def execution_summary(metadata):
+    if not isinstance(metadata, dict):
+        return None
+    positions = metadata.get("positions")
+    if not isinstance(positions, list):
+        return None
+    first = positions[0] if positions else None
+    first_trade = None
+    if first is not None:
+        first_trade = {
+            key: first.get(key)
+            for key in (
+                "side", "volume_units", "volume_lots",
+                "margin_used_account_currency",
+            )
+        }
+    return {
+        "symbol_leverage": metadata.get("symbol_leverage"),
+        "position_count": metadata.get("position_count", len(positions)),
+        "first_trade": first_trade,
+        "max_single_position_margin_used": metadata.get(
+            "max_single_position_margin_used"
+        ),
+        "skipped_below_minimum_count": metadata.get(
+            "skipped_below_minimum_count", 0
+        ),
+    }
+
+
+SKIPPED_SIGNAL_RE = re.compile(
+    r"Skipped\s+(Buy|Sell)\s+signal\s+at\s+(.+?):\s*"
+    r"risk-sized volume\s+([0-9]+(?:\.[0-9]+)?)\s+is below 0\.02 ETH"
+)
+
+
+def find_cbot_backtesting_log(bot):
+    pattern = os.path.join(DATA_ROOT, bot, "**", "Backtesting", "log.txt")
+    candidates = glob.glob(pattern, recursive=True)
+    candidates = [path for path in candidates if os.path.isfile(path)]
+    return max(candidates, key=os.path.getmtime) if candidates else None
+
+
+def censored_signals_from_log(path):
+    signals = []
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            match = SKIPPED_SIGNAL_RE.search(line)
+            if not match:
+                continue
+            side, timestamp, volume = match.groups()
+            signals.append({
+                "side": side.lower(),
+                "signal_time_utc": timestamp.strip(),
+                "target_volume_eth": float(volume),
+            })
+    return signals
 
 
 def money(value, cur="\u20ac"):
@@ -211,16 +331,10 @@ def analyse(d, starting_capital=None):
         m["net"] = round(m["net"], 2)
         m["win_rate_pct"] = round(m["wins"] / m["trades"] * 100, 1) if m["trades"] else None
 
-    yearly = {}
-    for t in hist:
-        key = dt(t["closeTime"]).strftime("%Y")
-        y = yearly.setdefault(key, {"trades": 0, "net": 0.0, "wins": 0})
-        y["trades"] += 1
-        y["net"] += t["net"]
-        y["wins"] += 1 if t["net"] > 0 else 0
-    for y in yearly.values():
-        y["net"] = round(y["net"], 2)
-        y["win_rate_pct"] = round(y["wins"] / y["trades"] * 100, 1) if y["trades"] else None
+    first_year = dt(main["testingPeriod"]["startDate"]).year
+    last_year = dt(main["testingPeriod"]["endDate"]).year
+    yearly = yearly_pnl(hist, first_year, last_year)
+    gross_by_year = [yearly[key]["gross_before_costs"] for key in sorted(yearly)]
 
     green_months = [k for k, m in monthly.items() if m["net"] > 0]
     best_month = max(monthly.items(), key=lambda kv: kv[1]["net"], default=(None, None))
@@ -279,6 +393,14 @@ def analyse(d, starting_capital=None):
         "shorts": side(shorts),
         "monthly": monthly,
         "yearly": yearly,
+        "gross_year_cluster_bootstrap_97_5": {
+            "cluster_years": sorted(yearly),
+            "replicates": 10000,
+            "seed": 20261212,
+            "confidence_level_pct": 97.5,
+            "lower_percentile": 1.25,
+            "lower_bound_total_gross": year_cluster_bootstrap_lower(gross_by_year),
+        },
         "green_months": len(green_months),
         "total_months": len(monthly),
         "best_month": {"month": best_month[0], "net": best_month[1]["net"]}
@@ -381,7 +503,7 @@ def write_cbotset(out, parameters, summary):
         f.write("\n")
 
 
-def write_run_md(out, summary, report_path, source_path, run_folder):
+def write_run_md(out, summary, report_path, source_path, run_folder, metadata_name=None):
     cur = CURRENCY.get(summary["currency"], summary["currency"] + " ")
     s = summary
     lines = []
@@ -464,11 +586,11 @@ def write_run_md(out, summary, report_path, source_path, run_folder):
     if s.get("yearly"):
         a("## Yearly")
         a("")
-        a("| Year | Trades | Wins | Win rate | Net |")
-        a("|---|---:|---:|---:|---:|")
+        a("| Year | Trades | Wins | Win rate | Gross | Net |")
+        a("|---|---:|---:|---:|---:|---:|")
         for key in sorted(s["yearly"]):
             y = s["yearly"][key]
-            a(f"| {key} | {y['trades']} | {y['wins']} | {y['win_rate_pct'] or 0:.1f}% | {money(y['net'], cur)} |")
+            a(f"| {key} | {y['trades']} | {y['wins']} | {y['win_rate_pct'] or 0:.1f}% | {money(y['gross_before_costs'], cur)} | {money(y['net'], cur)} |")
         a("")
 
     a("## Parameters")
@@ -513,11 +635,15 @@ def write_run_md(out, summary, report_path, source_path, run_folder):
     a("")
     a("## Files")
     a("")
-    for name in (
-        "report.html", "parameters.cbotset", "log.txt", "events.json",
+    file_names = (
+        "report.html", "parameters.cbotset", "log.txt", "cbot-log.txt",
+        "events.json", "run.txt",
         "params.json", "source.cs", "trades.csv", "monthly.csv", "summary.json",
         "costprobe.json",
-    ):
+    )
+    if metadata_name and metadata_name not in file_names:
+        file_names += (metadata_name,)
+    for name in file_names:
         if os.path.exists(os.path.join(out, name)):
             a(f"- `{name}`")
     a("- `RUN.md` \u2014 this file")
@@ -536,7 +662,9 @@ def main():
     ap.add_argument("--report", help="exact report.html; default: newest for the bot")
     ap.add_argument("--out", help="output folder; default: <bot>/repro/<label>")
     ap.add_argument("--balance", type=float, help="override starting capital")
-    ap.add_argument("--metadata-file", help="JSON artifact to include as costprobe.json")
+    ap.add_argument("--metadata-file", help="JSON artifact to include in the frozen run")
+    ap.add_argument("--metadata-name", default="costprobe.json",
+                    help="frozen artifact filename (default: costprobe.json)")
     ap.add_argument("--force", action="store_true", help="overwrite an existing folder")
     args = ap.parse_args()
 
@@ -558,10 +686,16 @@ def main():
     os.makedirs(out, exist_ok=True)
 
     metadata_file = None
+    metadata = None
+    cbot_log = None
+    censored_signals = []
     if args.metadata_file:
         metadata_file = os.path.abspath(os.path.expanduser(args.metadata_file))
         if not os.path.exists(metadata_file):
             raise SystemExit(f"metadata JSON not found: {metadata_file}")
+        metadata_name = os.path.basename(args.metadata_name)
+        if metadata_name != args.metadata_name or metadata_name in ("", ".", ".."):
+            raise SystemExit("--metadata-name must be a plain filename")
         with open(metadata_file, encoding="utf-8") as f:
             metadata = json.load(f)
         if metadata.get("symbol") != summary["symbol"]:
@@ -569,15 +703,38 @@ def main():
                 f"metadata symbol {metadata.get('symbol')!r} does not match "
                 f"report symbol {summary['symbol']!r}"
             )
-        if metadata.get("trade", {}).get("success") is not True:
+        if metadata_name == "costprobe.json" and metadata.get("trade", {}).get("success") is not True:
             raise SystemExit("cost-probe JSON does not confirm a successful position")
-        shutil.copy2(metadata_file, os.path.join(out, "costprobe.json"))
+        if metadata_name != "costprobe.json" and metadata.get("run_complete") is not True:
+            raise SystemExit("run metadata does not confirm successful cBot completion")
+        summary_execution = execution_summary(metadata)
+        if metadata_name == "ethvoltrend.json" and summary["trades"] and (
+            not summary_execution or not summary_execution["first_trade"]
+        ):
+            raise SystemExit("ETH trade history has no first-position margin/volume metadata")
+        if metadata_name == "ethvoltrend.json":
+            cbot_log = find_cbot_backtesting_log(args.bot)
+            if not cbot_log:
+                raise SystemExit("ETH execution metadata requires the cBot Backtesting/log.txt")
+            censored_signals = censored_signals_from_log(cbot_log)
+            recorded_skips = int(metadata.get("skipped_below_minimum_count", 0))
+            if recorded_skips != len(censored_signals):
+                raise SystemExit(
+                    "ETH skipped-signal count in metadata does not match cBot log: "
+                    f"{recorded_skips} vs {len(censored_signals)}"
+                )
+            summary_execution["censored_signals"] = censored_signals
+        shutil.copy2(metadata_file, os.path.join(out, metadata_name))
+    else:
+        metadata_name = None
 
     src_dir = os.path.dirname(report)
-    for name in ("report.html", "parameters.cbotset", "log.txt", "events.json"):
+    for name in ("report.html", "parameters.cbotset", "log.txt", "events.json", "run.txt"):
         p = os.path.join(src_dir, name)
         if os.path.exists(p):
             shutil.copy2(p, os.path.join(out, name))
+    if cbot_log:
+        shutil.copy2(cbot_log, os.path.join(out, "cbot-log.txt"))
 
     parameters = None
     params_path = os.path.join(src_dir, "params.json")
@@ -599,16 +756,23 @@ def main():
     summary["source_sha256"] = sha256(source_path) if source_path else None
     summary["parameters"] = parameters
     summary["frozen_at_utc"] = datetime.datetime.utcnow().isoformat() + "Z"
+    if metadata_name:
+        summary["run_metadata_file"] = metadata_name
+    if metadata_name == "ethvoltrend.json":
+        summary["execution_metadata"] = summary_execution
     with open(os.path.join(out, "summary.json"), "w") as f:
         json.dump(summary, f, indent=2)
 
-    write_run_md(out, summary, report, source_path, summary["run_folder"])
+    write_run_md(out, summary, report, source_path, summary["run_folder"], metadata_name)
 
     names = [
-        "report.html", "parameters.cbotset", "log.txt", "events.json",
+        "report.html", "parameters.cbotset", "log.txt", "cbot-log.txt",
+        "events.json", "run.txt",
         "params.json", "source.cs", "trades.csv", "monthly.csv", "summary.json",
         "costprobe.json", "RUN.md", "video.json", "bars.csv",
     ]
+    if metadata_name and metadata_name not in names:
+        names.append(metadata_name)
     with open(os.path.join(out, "SHA256SUMS"), "w") as f:
         for name in names:
             p = os.path.join(out, name)

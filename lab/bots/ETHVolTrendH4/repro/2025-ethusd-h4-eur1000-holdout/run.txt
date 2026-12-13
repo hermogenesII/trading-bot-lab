@@ -1,0 +1,9 @@
+id=20261213T120000Z-ETHVolTrendH4-HOLDOUT2
+robot=ETHVolTrendH4
+symbol=ETHUSD
+timeframe=h4
+start=2025-01-01
+end=2025-12-31
+balance=1000.0
+spread=8.0
+commission=30.0

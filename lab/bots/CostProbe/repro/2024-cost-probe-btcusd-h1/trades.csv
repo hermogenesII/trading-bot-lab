@@ -1,0 +1,2 @@
+id,direction,entry_time,close_time,entry_price,close_price,volume,pips,gross,commission,swap,net,balance
+2,buy,2024-12-03T00:00:00,2024-12-05T23:59:00,96372.18,96957.78,0.01,5856,5.53,-0.06,0,5.470000000000001,10005.47

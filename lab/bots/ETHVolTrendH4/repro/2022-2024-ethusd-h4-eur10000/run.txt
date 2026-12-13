@@ -1,0 +1,9 @@
+id=20261212T090000Z-ETHVolTrendH4
+robot=ETHVolTrendH4
+symbol=ETHUSD
+timeframe=h4
+start=2022-01-01
+end=2024-12-31
+balance=10000.0
+spread=8.0
+commission=30.0

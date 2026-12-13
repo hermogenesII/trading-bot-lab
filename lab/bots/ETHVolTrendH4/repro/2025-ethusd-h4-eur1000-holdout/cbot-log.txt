@@ -1,0 +1,154 @@
+Info | CBot instance [ETHVolTrendH4, ETHUSD, h4] started.
+01/01/2025 00:00:00.000 | Info | ETHVolTrendH4 started | ETHUSD Hour4 | balance 1000.00 EUR | symbol leverage 3 | risk 0.5% | ATR 14 | expansion median 100 | breakout 20 | exit 10
+07/01/2025 18:00:00.000 | Trade | Executing Market Order to Sell 0.04 ETHUSD (SL: 1147.75)
+07/01/2025 18:00:00.000 | Trade | → Executing Market Order to Sell 0.04 ETHUSD (SL: 1147.75) SUCCEEDED, Position PID1
+07/01/2025 18:00:00.000 | Info | Opened Sell | volume 0.0400 ETH | stop 1147.7 pips | margin used 33.77 EUR | symbol leverage 3
+15/01/2025 14:00:00.000 | Trade | Closing position PID1 (Volume: 0.04)
+15/01/2025 14:00:00.000 | Trade | → Closing position PID1 (Volume: 0.04) SUCCEEDED
+15/01/2025 22:00:00.000 | Trade | Executing Market Order to Buy 0.03 ETHUSD (SL: 1576.26)
+15/01/2025 22:00:00.000 | Trade | → Executing Market Order to Buy 0.03 ETHUSD (SL: 1576.26) SUCCEEDED, Position PID2
+15/01/2025 22:00:00.000 | Info | Opened Buy | volume 0.0300 ETH | stop 1576.3 pips | margin used 25.33 EUR | symbol leverage 3
+19/01/2025 10:00:00.000 | Trade | Executing Market Order to Sell 0.02 ETHUSD (SL: 1718.49)
+19/01/2025 10:00:00.000 | Trade | → Executing Market Order to Sell 0.02 ETHUSD (SL: 1718.49) SUCCEEDED, Position PID3
+19/01/2025 10:00:00.000 | Info | Opened Sell | volume 0.0200 ETH | stop 1718.5 pips | margin used 16.88 EUR | symbol leverage 3
+02/02/2025 18:00:00.000 | Trade | Executing Market Order to Sell 0.03 ETHUSD (SL: 1572.29)
+02/02/2025 18:00:00.000 | Trade | → Executing Market Order to Sell 0.03 ETHUSD (SL: 1572.29) SUCCEEDED, Position PID4
+02/02/2025 18:00:00.000 | Info | Opened Sell | volume 0.0300 ETH | stop 1572.3 pips | margin used 25.33 EUR | symbol leverage 3
+11/02/2025 02:00:00.000 | Trade | Closing position PID4 (Volume: 0.03)
+11/02/2025 02:00:00.000 | Trade | → Closing position PID4 (Volume: 0.03) SUCCEEDED
+25/02/2025 02:00:00.000 | Trade | Executing Market Order to Sell 0.04 ETHUSD (SL: 1144.94)
+25/02/2025 02:00:00.000 | Trade | → Executing Market Order to Sell 0.04 ETHUSD (SL: 1144.94) SUCCEEDED, Position PID5
+25/02/2025 02:00:00.000 | Info | Opened Sell | volume 0.0400 ETH | stop 1144.9 pips | margin used 33.77 EUR | symbol leverage 3
+02/03/2025 18:00:00.000 | Trade | Closing position PID5 (Volume: 0.04)
+02/03/2025 18:00:00.000 | Trade | → Closing position PID5 (Volume: 0.04) SUCCEEDED
+02/03/2025 22:00:00.000 | Trade | Executing Market Order to Buy 0.03 ETHUSD (SL: 1547.98)
+02/03/2025 22:00:00.000 | Trade | → Executing Market Order to Buy 0.03 ETHUSD (SL: 1547.98) SUCCEEDED, Position PID6
+02/03/2025 22:00:00.000 | Info | Opened Buy | volume 0.0300 ETH | stop 1548.0 pips | margin used 25.33 EUR | symbol leverage 3
+04/03/2025 02:00:00.000 | Trade | Executing Market Order to Sell 0.02 ETHUSD (SL: 1993.25)
+04/03/2025 02:00:00.000 | Trade | → Executing Market Order to Sell 0.02 ETHUSD (SL: 1993.25) SUCCEEDED, Position PID7
+04/03/2025 02:00:00.000 | Info | Opened Sell | volume 0.0200 ETH | stop 1993.3 pips | margin used 16.88 EUR | symbol leverage 3
+11/03/2025 01:00:00.000 | Trade | Executing Market Order to Sell 0.03 ETHUSD (SL: 1412.68)
+11/03/2025 01:00:00.000 | Trade | → Executing Market Order to Sell 0.03 ETHUSD (SL: 1412.68) SUCCEEDED, Position PID8
+11/03/2025 01:00:00.000 | Info | Opened Sell | volume 0.0300 ETH | stop 1412.7 pips | margin used 25.33 EUR | symbol leverage 3
+28/03/2025 05:00:00.000 | Trade | Executing Market Order to Sell 0.08 ETHUSD (SL: 654.57)
+28/03/2025 05:00:00.000 | Trade | → Executing Market Order to Sell 0.08 ETHUSD (SL: 654.57) SUCCEEDED, Position PID9
+28/03/2025 05:00:00.000 | Info | Opened Sell | volume 0.0800 ETH | stop 654.6 pips | margin used 67.55 EUR | symbol leverage 3
+01/04/2025 09:00:00.000 | Trade | Closing position PID9 (Volume: 0.08)
+01/04/2025 09:00:00.000 | Trade | → Closing position PID9 (Volume: 0.08) SUCCEEDED
+01/04/2025 17:00:00.000 | Trade | Executing Market Order to Buy 0.06 ETHUSD (SL: 848.03)
+01/04/2025 17:00:00.000 | Trade | → Executing Market Order to Buy 0.06 ETHUSD (SL: 848.03) SUCCEEDED, Position PID10
+01/04/2025 17:00:00.000 | Info | Opened Buy | volume 0.0600 ETH | stop 848.0 pips | margin used 50.66 EUR | symbol leverage 3
+03/04/2025 13:00:00.000 | Trade | Executing Market Order to Sell 0.05 ETHUSD (SL: 993.88)
+03/04/2025 13:00:00.000 | Trade | → Executing Market Order to Sell 0.05 ETHUSD (SL: 993.88) SUCCEEDED, Position PID11
+03/04/2025 13:00:00.000 | Info | Opened Sell | volume 0.0500 ETH | stop 993.9 pips | margin used 42.22 EUR | symbol leverage 3
+09/04/2025 21:00:00.000 | Trade | Closing position PID11 (Volume: 0.05)
+09/04/2025 21:00:00.000 | Trade | → Closing position PID11 (Volume: 0.05) SUCCEEDED
+14/04/2025 13:00:00.000 | Trade | Executing Market Order to Buy 0.06 ETHUSD (SL: 859.84)
+14/04/2025 13:00:00.000 | Trade | → Executing Market Order to Buy 0.06 ETHUSD (SL: 859.84) SUCCEEDED, Position PID12
+14/04/2025 13:00:00.000 | Info | Opened Buy | volume 0.0600 ETH | stop 859.8 pips | margin used 50.66 EUR | symbol leverage 3
+22/04/2025 17:00:00.000 | Trade | Executing Market Order to Buy 0.07 ETHUSD (SL: 762.01)
+22/04/2025 17:00:00.000 | Trade | → Executing Market Order to Buy 0.07 ETHUSD (SL: 762.01) SUCCEEDED, Position PID13
+22/04/2025 17:00:00.000 | Info | Opened Buy | volume 0.0700 ETH | stop 762.0 pips | margin used 59.10 EUR | symbol leverage 3
+28/04/2025 01:00:00.000 | Trade | Closing position PID13 (Volume: 0.07)
+28/04/2025 01:00:00.000 | Trade | → Closing position PID13 (Volume: 0.07) SUCCEEDED
+08/05/2025 05:00:00.000 | Trade | Executing Market Order to Buy 0.07 ETHUSD (SL: 743.31)
+08/05/2025 05:00:00.000 | Trade | → Executing Market Order to Buy 0.07 ETHUSD (SL: 743.31) SUCCEEDED, Position PID14
+08/05/2025 05:00:00.000 | Info | Opened Buy | volume 0.0700 ETH | stop 743.3 pips | margin used 59.10 EUR | symbol leverage 3
+18/05/2025 21:00:00.000 | Trade | Closing position PID14 (Volume: 0.07)
+18/05/2025 21:00:00.000 | Trade | → Closing position PID14 (Volume: 0.07) SUCCEEDED
+22/05/2025 05:00:00.000 | Trade | Executing Market Order to Buy 0.04 ETHUSD (SL: 1437.11)
+22/05/2025 05:00:00.000 | Trade | → Executing Market Order to Buy 0.04 ETHUSD (SL: 1437.11) SUCCEEDED, Position PID15
+22/05/2025 05:00:00.000 | Info | Opened Buy | volume 0.0400 ETH | stop 1437.1 pips | margin used 33.77 EUR | symbol leverage 3
+05/06/2025 21:00:00.000 | Trade | Executing Market Order to Sell 0.05 ETHUSD (SL: 1106.73)
+05/06/2025 21:00:00.000 | Trade | → Executing Market Order to Sell 0.05 ETHUSD (SL: 1106.73) SUCCEEDED, Position PID16
+05/06/2025 21:00:00.000 | Info | Opened Sell | volume 0.0500 ETH | stop 1106.7 pips | margin used 42.22 EUR | symbol leverage 3
+10/06/2025 13:00:00.000 | Trade | Executing Market Order to Buy 0.06 ETHUSD (SL: 959.26)
+10/06/2025 13:00:00.000 | Trade | → Executing Market Order to Buy 0.06 ETHUSD (SL: 959.26) SUCCEEDED, Position PID17
+10/06/2025 13:00:00.000 | Info | Opened Buy | volume 0.0600 ETH | stop 959.3 pips | margin used 50.66 EUR | symbol leverage 3
+17/06/2025 17:00:00.000 | Trade | Executing Market Order to Sell 0.05 ETHUSD (SL: 1160.45)
+17/06/2025 17:00:00.000 | Trade | → Executing Market Order to Sell 0.05 ETHUSD (SL: 1160.45) SUCCEEDED, Position PID18
+17/06/2025 17:00:00.000 | Info | Opened Sell | volume 0.0500 ETH | stop 1160.5 pips | margin used 42.22 EUR | symbol leverage 3
+20/06/2025 09:00:00.000 | Trade | Closing position PID18 (Volume: 0.05)
+20/06/2025 09:00:00.000 | Trade | → Closing position PID18 (Volume: 0.05) SUCCEEDED
+22/06/2025 01:00:00.000 | Trade | Executing Market Order to Sell 0.05 ETHUSD (SL: 1074.14)
+22/06/2025 01:00:00.000 | Trade | → Executing Market Order to Sell 0.05 ETHUSD (SL: 1074.14) SUCCEEDED, Position PID19
+22/06/2025 01:00:00.000 | Info | Opened Sell | volume 0.0500 ETH | stop 1074.1 pips | margin used 42.22 EUR | symbol leverage 3
+23/06/2025 21:00:00.000 | Trade | Closing position PID19 (Volume: 0.05)
+23/06/2025 21:00:00.000 | Trade | → Closing position PID19 (Volume: 0.05) SUCCEEDED
+24/06/2025 17:00:00.000 | Trade | Executing Market Order to Buy 0.03 ETHUSD (SL: 1516.82)
+24/06/2025 17:00:00.000 | Trade | → Executing Market Order to Buy 0.03 ETHUSD (SL: 1516.82) SUCCEEDED, Position PID20
+24/06/2025 17:00:00.000 | Info | Opened Buy | volume 0.0300 ETH | stop 1516.8 pips | margin used 25.33 EUR | symbol leverage 3
+04/07/2025 17:00:00.000 | Trade | Closing position PID20 (Volume: 0.03)
+04/07/2025 17:00:00.000 | Trade | → Closing position PID20 (Volume: 0.03) SUCCEEDED
+09/07/2025 21:00:00.000 | Trade | Executing Market Order to Buy 0.06 ETHUSD (SL: 936.81)
+09/07/2025 21:00:00.000 | Trade | → Executing Market Order to Buy 0.06 ETHUSD (SL: 936.81) SUCCEEDED, Position PID21
+09/07/2025 21:00:00.000 | Info | Opened Buy | volume 0.0600 ETH | stop 936.8 pips | margin used 50.66 EUR | symbol leverage 3
+22/07/2025 05:00:00.000 | Trade | Closing position PID21 (Volume: 0.06)
+22/07/2025 05:00:00.000 | Trade | → Closing position PID21 (Volume: 0.06) SUCCEEDED
+23/07/2025 17:00:00.000 | Trade | Executing Market Order to Sell 0.03 ETHUSD (SL: 1710.86)
+23/07/2025 17:00:00.000 | Trade | → Executing Market Order to Sell 0.03 ETHUSD (SL: 1710.86) SUCCEEDED, Position PID22
+23/07/2025 17:00:00.000 | Info | Opened Sell | volume 0.0300 ETH | stop 1710.9 pips | margin used 25.33 EUR | symbol leverage 3
+01/08/2025 21:00:00.000 | Trade | Executing Market Order to Sell 0.03 ETHUSD (SL: 1720.28)
+01/08/2025 21:00:00.000 | Trade | → Executing Market Order to Sell 0.03 ETHUSD (SL: 1720.28) SUCCEEDED, Position PID23
+01/08/2025 21:00:00.000 | Info | Opened Sell | volume 0.0300 ETH | stop 1720.3 pips | margin used 25.33 EUR | symbol leverage 3
+04/08/2025 01:00:00.000 | Trade | Closing position PID23 (Volume: 0.03)
+04/08/2025 01:00:00.000 | Trade | → Closing position PID23 (Volume: 0.03) SUCCEEDED
+08/08/2025 21:00:00.000 | Trade | Executing Market Order to Buy 0.03 ETHUSD (SL: 1546.37)
+08/08/2025 21:00:00.000 | Trade | → Executing Market Order to Buy 0.03 ETHUSD (SL: 1546.37) SUCCEEDED, Position PID24
+08/08/2025 21:00:00.000 | Info | Opened Buy | volume 0.0300 ETH | stop 1546.4 pips | margin used 25.33 EUR | symbol leverage 3
+15/08/2025 17:00:00.000 | Trade | Closing position PID24 (Volume: 0.03)
+15/08/2025 17:00:00.000 | Trade | → Closing position PID24 (Volume: 0.03) SUCCEEDED
+19/08/2025 17:00:00.000 | Trade | Executing Market Order to Sell 0.02 ETHUSD (SL: 2156.64)
+19/08/2025 17:00:00.000 | Trade | → Executing Market Order to Sell 0.02 ETHUSD (SL: 2156.64) SUCCEEDED, Position PID25
+19/08/2025 17:00:00.000 | Info | Opened Sell | volume 0.0200 ETH | stop 2156.6 pips | margin used 16.88 EUR | symbol leverage 3
+22/08/2025 17:00:00.000 | Trade | Executing Market Order to Buy 0.02 ETHUSD (SL: 2490.33)
+22/08/2025 17:00:00.000 | Trade | → Executing Market Order to Buy 0.02 ETHUSD (SL: 2490.33) SUCCEEDED, Position PID26
+22/08/2025 17:00:00.000 | Info | Opened Buy | volume 0.0200 ETH | stop 2490.3 pips | margin used 16.88 EUR | symbol leverage 3
+25/08/2025 09:00:00.000 | Trade | Closing position PID26 (Volume: 0.02)
+25/08/2025 09:00:00.000 | Trade | → Closing position PID26 (Volume: 0.02) SUCCEEDED
+25/09/2025 05:00:00.000 | Trade | Executing Market Order to Sell 0.04 ETHUSD (SL: 1256.17)
+25/09/2025 05:00:00.000 | Trade | → Executing Market Order to Sell 0.04 ETHUSD (SL: 1256.17) SUCCEEDED, Position PID27
+25/09/2025 05:00:00.000 | Info | Opened Sell | volume 0.0400 ETH | stop 1256.2 pips | margin used 33.77 EUR | symbol leverage 3
+01/10/2025 09:00:00.000 | Trade | Executing Market Order to Buy 0.04 ETHUSD (SL: 1482.53)
+01/10/2025 09:00:00.000 | Trade | → Executing Market Order to Buy 0.04 ETHUSD (SL: 1482.53) SUCCEEDED, Position PID28
+01/10/2025 09:00:00.000 | Info | Opened Buy | volume 0.0400 ETH | stop 1482.5 pips | margin used 33.77 EUR | symbol leverage 3
+09/10/2025 09:00:00.000 | Trade | Closing position PID28 (Volume: 0.04)
+09/10/2025 09:00:00.000 | Trade | → Closing position PID28 (Volume: 0.04) SUCCEEDED
+09/10/2025 17:00:00.000 | Trade | Executing Market Order to Sell 0.03 ETHUSD (SL: 1995.64)
+09/10/2025 17:00:00.000 | Trade | → Executing Market Order to Sell 0.03 ETHUSD (SL: 1995.64) SUCCEEDED, Position PID29
+09/10/2025 17:00:00.000 | Info | Opened Sell | volume 0.0300 ETH | stop 1995.6 pips | margin used 25.33 EUR | symbol leverage 3
+12/10/2025 17:00:00.000 | Trade | Closing position PID29 (Volume: 0.03)
+12/10/2025 17:00:00.000 | Trade | → Closing position PID29 (Volume: 0.03) SUCCEEDED
+16/10/2025 21:00:00.000 | Trade | Executing Market Order to Sell 0.02 ETHUSD (SL: 2371.37)
+16/10/2025 21:00:00.000 | Trade | → Executing Market Order to Sell 0.02 ETHUSD (SL: 2371.37) SUCCEEDED, Position PID30
+16/10/2025 21:00:00.000 | Info | Opened Sell | volume 0.0200 ETH | stop 2371.4 pips | margin used 16.88 EUR | symbol leverage 3
+19/10/2025 17:00:00.000 | Trade | Closing position PID30 (Volume: 0.02)
+19/10/2025 17:00:00.000 | Trade | → Closing position PID30 (Volume: 0.02) SUCCEEDED
+30/10/2025 13:00:00.000 | Trade | Executing Market Order to Sell 0.03 ETHUSD (SL: 1832.81)
+30/10/2025 13:00:00.000 | Trade | → Executing Market Order to Sell 0.03 ETHUSD (SL: 1832.81) SUCCEEDED, Position PID31
+30/10/2025 13:00:00.000 | Info | Opened Sell | volume 0.0300 ETH | stop 1832.8 pips | margin used 25.33 EUR | symbol leverage 3
+07/11/2025 22:00:00.000 | Trade | Closing position PID31 (Volume: 0.03)
+07/11/2025 22:00:00.000 | Trade | → Closing position PID31 (Volume: 0.03) SUCCEEDED
+13/11/2025 18:00:00.000 | Trade | Executing Market Order to Sell 0.03 ETHUSD (SL: 2042)
+13/11/2025 18:00:00.000 | Trade | → Executing Market Order to Sell 0.03 ETHUSD (SL: 2042) SUCCEEDED, Position PID32
+13/11/2025 18:00:00.000 | Info | Opened Sell | volume 0.0300 ETH | stop 2042.0 pips | margin used 25.33 EUR | symbol leverage 3
+23/11/2025 06:00:00.000 | Trade | Closing position PID32 (Volume: 0.03)
+23/11/2025 06:00:00.000 | Trade | → Closing position PID32 (Volume: 0.03) SUCCEEDED
+03/12/2025 06:00:00.000 | Trade | Executing Market Order to Buy 0.04 ETHUSD (SL: 1496.69)
+03/12/2025 06:00:00.000 | Trade | → Executing Market Order to Buy 0.04 ETHUSD (SL: 1496.69) SUCCEEDED, Position PID33
+03/12/2025 06:00:00.000 | Info | Opened Buy | volume 0.0400 ETH | stop 1496.7 pips | margin used 33.77 EUR | symbol leverage 3
+05/12/2025 18:00:00.000 | Trade | Closing position PID33 (Volume: 0.04)
+05/12/2025 18:00:00.000 | Trade | → Closing position PID33 (Volume: 0.04) SUCCEEDED
+09/12/2025 18:00:00.000 | Trade | Executing Market Order to Buy 0.03 ETHUSD (SL: 1746.33)
+09/12/2025 18:00:00.000 | Trade | → Executing Market Order to Buy 0.03 ETHUSD (SL: 1746.33) SUCCEEDED, Position PID34
+09/12/2025 18:00:00.000 | Info | Opened Buy | volume 0.0300 ETH | stop 1746.3 pips | margin used 25.33 EUR | symbol leverage 3
+12/12/2025 18:00:00.000 | Trade | Executing Market Order to Sell 0.04 ETHUSD (SL: 1529.84)
+12/12/2025 18:00:00.000 | Trade | → Executing Market Order to Sell 0.04 ETHUSD (SL: 1529.84) SUCCEEDED, Position PID35
+12/12/2025 18:00:00.000 | Info | Opened Sell | volume 0.0400 ETH | stop 1529.8 pips | margin used 33.77 EUR | symbol leverage 3
+15/12/2025 10:00:00.000 | Trade | Closing position PID35 (Volume: 0.04)
+15/12/2025 10:00:00.000 | Trade | → Closing position PID35 (Volume: 0.04) SUCCEEDED
+17/12/2025 18:00:00.000 | Trade | Executing Market Order to Sell 0.04 ETHUSD (SL: 1521.68)
+17/12/2025 18:00:00.000 | Trade | → Executing Market Order to Sell 0.04 ETHUSD (SL: 1521.68) SUCCEEDED, Position PID36
+17/12/2025 18:00:00.000 | Info | Opened Sell | volume 0.0400 ETH | stop 1521.7 pips | margin used 33.77 EUR | symbol leverage 3
+31/12/2025 23:59:00.000 | Info | ETHVolTrendH4 run metadata written to /Users/hermogenesii/cAlgo/Data/cBots/ETHVolTrendH4/ETHVolTrendH4.json
+Info | CBot instance [ETHVolTrendH4, ETHUSD, h4] stopped.

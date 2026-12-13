@@ -1,0 +1,138 @@
+{
+  "period": {
+    "start": "2024-12-03T00:00:00",
+    "end": "2024-12-05T00:00:00"
+  },
+  "symbol": "GERMANY 40",
+  "timeframe": "h1",
+  "broker": "",
+  "cbot_name": "CostProbe",
+  "currency": "EUR",
+  "starting_capital": 10000.0,
+  "ending_balance": 10388.98,
+  "ending_equity": 10381.48,
+  "net": 388.98,
+  "roi_pct": 3.89,
+  "trades": 1,
+  "wins": 1,
+  "losses": 0,
+  "win_rate_pct": 100.0,
+  "profit_factor": null,
+  "expectancy": 388.98,
+  "average_win": 388.98,
+  "average_loss": null,
+  "payoff_ratio": null,
+  "commissions": -1.22,
+  "swaps": -7.5,
+  "fees": -8.72,
+  "fees_pct_of_abs_net": 2.2,
+  "gross_before_costs": 397.7,
+  "max_drawdown_pct": 0.0,
+  "report_max_equity_drawdown_pct": 1.08,
+  "max_losing_streak": 0,
+  "max_winning_streak": 1,
+  "longest_losing_streak_dates": null,
+  "longest_winning_streak_dates": {
+    "trades": 1,
+    "start": "2024-12-05T23:59:00",
+    "end": "2024-12-05T23:59:00",
+    "net": 388.98
+  },
+  "longs": {
+    "trades": 1,
+    "wins": 1,
+    "losses": 0,
+    "net": 388.98,
+    "gross_win": 388.98,
+    "gross_loss": 0,
+    "profit_factor": null,
+    "max_losing_streak": 0,
+    "max_winning_streak": 1,
+    "max_losing_streak_dates": null,
+    "max_winning_streak_dates": {
+      "trades": 1,
+      "start": "2024-12-05T23:59:00",
+      "end": "2024-12-05T23:59:00",
+      "net": 388.98
+    },
+    "largest_win": 388.98,
+    "largest_loss": null,
+    "average_trade": 388.98
+  },
+  "shorts": {
+    "trades": 0,
+    "wins": 0,
+    "losses": 0,
+    "net": 0,
+    "gross_win": 0,
+    "gross_loss": 0,
+    "profit_factor": null,
+    "max_losing_streak": 0,
+    "max_winning_streak": 0,
+    "max_losing_streak_dates": null,
+    "max_winning_streak_dates": null,
+    "largest_win": null,
+    "largest_loss": null,
+    "average_trade": null
+  },
+  "monthly": {
+    "2024-12": {
+      "trades": 1,
+      "net": 388.98,
+      "wins": 1,
+      "win_rate_pct": 100.0
+    }
+  },
+  "yearly": {
+    "2024": {
+      "trades": 1,
+      "net": 388.98,
+      "wins": 1,
+      "win_rate_pct": 100.0
+    }
+  },
+  "green_months": 1,
+  "total_months": 1,
+  "best_month": {
+    "month": "2024-12",
+    "net": 388.98
+  },
+  "worst_month": {
+    "month": "2024-12",
+    "net": 388.98
+  },
+  "top3_wins_pct_of_gross_profit": 100.0,
+  "largest_win": 388.98,
+  "largest_loss": 388.98,
+  "data_source": {
+    "type": "m1BarsFromServer",
+    "isCustom": false,
+    "customName": null
+  },
+  "spread": {
+    "type": "fixed",
+    "min": null,
+    "max": null,
+    "value": 0.5
+  },
+  "commission_model": {
+    "type": "usdPerMillionUsdVolume",
+    "value": 30,
+    "applyCommissionAutomatically": false
+  },
+  "account_type": "hedging",
+  "leverage": 100,
+  "utc_offset": 0,
+  "checks": {
+    "trades_match_report": true,
+    "net_match_report": true,
+    "profit_factor_match_report": false,
+    "losing_streak_match_report": true
+  },
+  "report_path": "/Users/hermogenesii/cAlgo/Data/LabRunner/runs/20261210T105614Z-CostProbe/report.html",
+  "run_folder": "20261210T105614Z-CostProbe",
+  "source_path": "/Users/hermogenesii/cAlgo/Sources/Robots/CostProbe/CostProbe/CostProbe.cs",
+  "source_sha256": "9ecc35ba104ba4e1458abb33e2f4c88974b37b66516970895beb5d4c2ed8168d",
+  "parameters": {},
+  "frozen_at_utc": "2026-12-10T10:57:47.401793Z"
+}

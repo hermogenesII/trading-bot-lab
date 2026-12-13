@@ -1,9 +1,11 @@
-# Lab review — eight runs, one pattern
+# Lab review — what the frozen runs show
 
-Date: 2026-12-06; last updated 2026-12-08
-Scope: the eight frozen runs and one control in `research/index.md`. §1–§7 were written
-after the first six screens; §8–§11 were appended as the first basket, its control, the
-cost study and the mean-reversion basket landed. This is a review, not a new result.
+Date: 2026-12-06; last updated 2026-12-10
+Scope: every frozen run in `research/index.md`, plus the control. §1–§7 were written after
+the first six screens; §8–§11 were appended as the first basket, its control, the cost
+study and the mean-reversion basket landed; §12 closed volatility contraction; §13 closed
+the benchmark-fix family; §14 records the minimum-volume gate that the six-symbol survey
+established. This is a review, not a new result.
 
 ## 1. The results, per trade
 
@@ -383,3 +385,89 @@ The two-row sweep then reached `CrossSectionalMomentumD1`, which remains blocked
 the lab has no synchronized multi-symbol ranking and portfolio engine. The batch stopped
 there without a build or run for row #11. Current status and future queue are in
 `strategies.md`.
+
+## 13. The benchmark-fix family — costs were never the suspect
+
+`SWEEP-2026-12-09-01` ran two pre-registered rows on the €10,000 reference rung. Both
+froze, both were rejected, and both were rejected on **gross**, which makes them a
+different kind of failure from `TrendPullbackH4`.
+
+| Metric | #12 `FxFixDriftM15` EURUSD M15 | #13 `TokyoFixDriftM5` USDJPY M5 |
+|---|---:|---:|
+| Trades | 5,187 | 2,596 |
+| Gross | −€7,174.38 | −€4,005.01 |
+| Commission / swap | −€2,588.30 / €0.00 | −€4,468.10 / €0.00 |
+| Net | −€9,762.68 | −€8,473.11 |
+| Gross per trade | −€1.38 | −€1.54 |
+| Cost per trade | €0.50 | €1.72 |
+| Year-clustered 95% CI, gross/trade | [−€2.71, −€0.06] | [−€2.80, −€0.28] |
+| Gross-positive years | 0 / 10 | 1 / 10 (2017, +€86) |
+| Net-positive years | 0 / 10 | 0 / 10 |
+| Fees ÷ gross profit | 0.12× | 0.20× |
+
+Three readings, in order of importance.
+
+**The cost bill was never reachable.** Fees consumed 12% and 20% of the gross profit that
+winning trades did generate. Zero commission would leave #12 at −€7,174 and #13 at
+−€4,005. Contrast `TrendPullbackH4`, where swap converted a +€405 gross into a loss: that
+was a cost kill. These are signal kills, and the benchmark-fix family is closed on that
+basis, not on friction.
+
+**Both intervals exclude zero on the negative side.** This is not the ambiguous outcome of
+§9 — it is a measured negative expectancy. For #12 the bound is narrow ([−€2.71, −€0.06])
+because one year dominates the variance; for #13 it is unambiguous.
+
+**The decay is the actual finding.** Gross per trade by year for #12:
+
+```
+2015 −6.59   2016 −0.99   2017 −3.78   2018 −1.18   2019 −0.57
+2020 −0.34   2021 −0.13   2022 −0.09   2023 −0.09   2024 −0.09
+```
+
+By 2021 the residual is a few cents per trade, and it stays there. That is the shape of an
+anomaly that was arbitraged out, not of a rule that never worked. #13 shows the same decay
+on M5 with a single gross-positive year.
+
+That distinction matters for what happens next, and it cuts **against** re-opening the
+family. The only window left in which the effect could plausibly be alive is pre-2015 —
+and choosing that window *after* observing this decay is precisely the post-hoc selection
+the protocol forbids. A decayed effect cannot be traded now regardless of what an older
+window would show. Family closed; no older-data retest without an independent,
+pre-registered reason that does not reference this table.
+
+## 14. The €10,000 rung is itself a filter — what the six-symbol survey changed
+
+Every family tested so far has been FX, where €10,000 sizes without difficulty. Moving to
+indices, crypto and metals introduces a constraint that was never binding before and can
+disqualify an instrument **before any signal is measured**: minimum tradable notional. The
+survey in `universe.md` measured it directly through the Local MCP Server.
+
+| Symbol | Notional at minimum volume | Margin at min volume | Widest stop for €75 risk | Verdict |
+|---|---:|---:|---:|---|
+| US 500 | €6,629 | 3.31% of equity | 1.13% | daily-capable |
+| US TECH 100 | €24,431 | 12.19% | 0.31% (~82 pts) | intraday only |
+| GERMANY 40 | €25,930 | 12.95% | 0.29% (~75 pts) | intraday only |
+| BTCUSD | €459 (0.01 BTC) | 0.18% | 16.3% | sizes correctly at 0.02–0.03 BTC |
+| ETHUSD | €14 (0.01 ETH) | 0.05% | 551% | sizes correctly at 0.05–0.07 ETH |
+| XAUUSD | €346,613 | **34.71%** | **0.022% (~$0.83)** | not tradable at €10,000 |
+
+Two consequences that constrain the next batch.
+
+**Gold is excluded by arithmetic, not by opinion.** One lot is 100 oz; the smallest
+possible position is 34.7× the account. Keeping the 0.5–1% rule means an $0.83 stop, which
+is inside the spread. No pre-registration for XAUUSD can be written honestly at this rung.
+
+**The declared "three families in three asset classes" does not survive the survey.** At
+€10,000 the only index that carries a daily family is US 500. GERMANY 40 and US TECH 100
+can only be registered with a declared stop under 0.3% of price, i.e. intraday mechanisms.
+Crypto sizes correctly but its financing is still unmeasured, so it cannot be registered
+until the cost probe reports.
+
+**Recommended gate for `protocol.md`.** Before a pre-registration is written for a non-FX
+instrument, compute minimum-volume risk at the reference rung: the widest stop that keeps
+one minimum-size position inside €50–€100 must be *wider* than the family's typical stop.
+If it is not, the row is not written — it is not written and then rejected, because a
+rejection spends a frozen run to prove arithmetic.
+
+The 2025 holdout remains untouched. No batch has been declared for the cross-asset
+tranche.

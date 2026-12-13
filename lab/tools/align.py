@@ -34,6 +34,7 @@ import argparse
 import glob
 import hashlib
 import os
+import re
 import shutil
 import sys
 
@@ -74,10 +75,27 @@ def frozen_sources(bot):
     return out
 
 
+def implementation_not_authorized(bot):
+    """Whether the registration explicitly forbids creating a cBot source."""
+    readme = os.path.join(BOTS, bot, "README.md")
+    if not os.path.isfile(readme):
+        return False
+    with open(readme, encoding="utf-8") as f:
+        contents = f.read().lower()
+    status_forbids_implementation = "blocked before implementation" in contents
+    opening = "\n".join(contents.splitlines()[:8])
+    explicit_no_source = re.search(r"\bdo not\b.{0,120}\bwrite a cbot\b", opening, re.DOTALL)
+    return status_forbids_implementation or explicit_no_source
+
+
 def check(only=None):
     drift = missing = 0
     for bot in bots(only):
         mirror, dep = mirror_path(bot), deployed_path(bot)
+
+        if not os.path.exists(mirror) and not os.path.exists(dep) and implementation_not_authorized(bot):
+            print(f"{bot:22} expected absent  implementation blocked/rejected; no source on either side")
+            continue
 
         if not os.path.exists(mirror):
             print(f"{bot:22} MISSING mirror  {mirror}")
