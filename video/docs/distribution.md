@@ -64,12 +64,16 @@ are not publishing.
 
 ## First run
 
+Done once, on 2026-12-18:
+
 1. `docker compose up -d`, wait for `postiz` to report healthy (~2 min on a
    cold image pull).
-2. Open <http://localhost:4007> and register the one account.
-3. Set `DISABLE_REGISTRATION: 'true'` in `docker-compose.yaml`, then
-   `docker compose up -d` again. Without this, anyone who reaches port 4007 can
-   create an account on your instance.
+2. The one account is `owner@botautopsy.local` (role `SUPERADMIN`, org
+   *Bot Autopsy*), created against `POST /api/auth/register`. Its password is
+   in `~/postiz/.account` (chmod 600, outside the repo).
+3. `DISABLE_REGISTRATION: 'true'` is set in `docker-compose.yaml`, so
+   `/api/auth/can-register` now returns `{"register":false}`. Without this,
+   anyone who reaches port 4007 can create an account on your instance.
 
 Secrets — client IDs, client secrets, `JWT_SECRET` — live in
 `~/postiz/docker-compose.yaml` and nowhere else. They are not in this repo, and
