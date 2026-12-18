@@ -26,6 +26,10 @@ copy in `docs/publish-kit-2025.md`.
 Links are filled in when an episode goes live, together with the README Watch
 table.
 
+**Draft:** Episode 01 is on YouTube as **Private** (video id `gRo_2uUZzCU`,
+uploaded 2026-12-18, copy from `upload-sheet-2024.md`). It stays out of the
+table until a posting time is chosen.
+
 ## Before posting
 
 - The run must be frozen and its `SHA256SUMS` must verify.

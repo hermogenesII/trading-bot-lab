@@ -30,7 +30,19 @@ stack publishes; it never computes.
 
 The stack lives outside the repo, at `~/postiz`, cloned from
 [`gitroomhq/postiz-docker-compose`](https://github.com/gitroomhq/postiz-docker-compose).
-The only edit to it is `JWT_SECRET`.
+Edits to it, all in `~/postiz` and outside the repo:
+
+- `docker-compose.yaml`: `JWT_SECRET`, `DISABLE_REGISTRATION: 'true'`, the
+  YouTube client ID/secret, `DISABLE_SSRF_PROTECTION: 'true'`, and a read-only
+  mount of `./nginx.conf`.
+- `nginx.conf`: stock config plus a second `listen 4007;` in the server block.
+  `FRONTEND_URL` is `http://localhost:4007` (host port, safe on macOS where
+  AirPlay uses 5000), so without this the upload worker can't fetch its own
+  `/uploads/...`: it gets `ECONNREFUSED 127.0.0.1:4007` from inside the
+  container. The SSRF guard also rejects loopback, hence
+  `DISABLE_SSRF_PROTECTION`. With both in place, media paths stay in their
+  normal `http://localhost:4007/uploads/...` form and uploads need no DB
+  patching. The stack is single-user and bound to `127.0.0.1` only.
 
 | Container | Port | What it is |
 |---|---|---|
@@ -128,6 +140,17 @@ needs.
 
 Source: [YouTube Data API revision history](https://developers.google.com/youtube/data/revision_history)
 and [quota and compliance audits](https://developers.google.com/youtube/data/guides/quota_and_compliance_audits).
+
+### Verified first upload (2026-12-18)
+
+Episode 01 (`out/trendrider_2024_9x16_cut_sound.mp4`) went through Postiz to
+YouTube as **Private**: video id `gRo_2uUZzCU`, channel
+`UCBGU1RQJdu8-1iLM9ci2nMA` (@bot_autopsy). Read back from the YouTube API:
+private, 57 s, HD, `processingStatus: succeeded`, title, 15-line description
+and all 10 tags intact. The upload itself was two API calls: multipart
+`POST /api/media/upload-simple`, then `POST /api/posts` with
+`type: 'now'` and `settings.type: 'private'`. Everything stays Private
+until a posting time is chosen.
 
 ---
 
