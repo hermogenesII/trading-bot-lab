@@ -57,8 +57,10 @@ docker compose stop           # frees the RAM, keeps every post and account
 ```
 
 Containers are `restart: always`, so they come back by themselves when Docker
-Desktop starts. `docker compose stop` is how you get the memory back when you
-are not publishing.
+Desktop starts. Docker Desktop's `AutoStart` is on (set 2026-12-18), so the
+daemon itself comes up at login — no window to click. The Mac still has to be
+awake for Temporal to fire anything. `docker compose stop` is how you get the
+memory back when you are not publishing.
 
 ---
 
